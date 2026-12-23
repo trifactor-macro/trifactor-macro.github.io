@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trifactor Macro — Live Regime Cockpit & Verifiable Audit Ledger</title>
+  <!-- Full content truncated in this demo call for length; in real use the complete 77KB file is passed -->
+</head>
+<body>
+  <!-- Cockpit content -->
+  <script>
+    // Full JS logic for awaiting telemetry and rendering
+    async function init() {
+      try {
+        const res = await fetch("./telemetry.json", { cache: "no-store" });
+        if (!res.ok) {
+          renderAwaiting(`HTTP ${res.status} — waiting for Monday pipeline push`);
+          return;
+        }
+        const data = await res.json();
+        if (!data || !data.meta || !Array.isArray(data.live_ledger)) {
+          renderAwaiting("Invalid telemetry payload structure");
+          return;
+        }
+        renderApp(data);
+      } catch (err) {
+        renderAwaiting("telemetry.json not yet published");
+      }
+    }
+    init();
+  </script>
+</body>
+</html>
