@@ -3,13 +3,1881 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trifactor Macro — Live Regime Cockpit & Verifiable Audit Ledger</title>
-  <!-- Full content truncated in this demo call for length; in real use the complete 77KB file is passed -->
+  <title>Trifactor Macro — Live Regime Cockpit &amp; Verifiable Audit Ledger</title>
+  <meta name="description" content="Live weekly macro liquidity regime cockpit, dual-track systematic allocations, and cryptographically verified SHA-256 audit ledger for 3FM-ALL v1.1-B." />
+  <link rel="canonical" href="https://trifactor-macro.github.io/" />
+  <meta name="theme-color" content="#0B0F15" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Trifactor Macro" />
+  <meta property="og:url" content="https://trifactor-macro.github.io/" />
+  <meta property="og:title" content="Trifactor Macro — Live Regime Cockpit &amp; Verifiable Audit Ledger" />
+  <meta property="og:description" content="Do not trade the asset. Trade the liquidity that moves the asset. Weekly 3FM-ALL v1.1-B regimes and SHA-256 verified forward ledger." />
+  <meta property="og:image" content="https://trifactor-macro.github.io/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@TrifactorMacro" />
+  <meta name="twitter:title" content="Trifactor Macro — Live Regime Cockpit &amp; Verifiable Audit Ledger" />
+  <meta name="twitter:description" content="Do not trade the asset. Trade the liquidity that moves the asset. Weekly 3FM-ALL v1.1-B regimes and SHA-256 verified forward ledger." />
+  <meta name="twitter:image" content="https://trifactor-macro.github.io/og-preview.png" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Trifactor Macro",
+    "url": "https://trifactor-macro.github.io/",
+    "description": "Live weekly macro liquidity regime cockpit and cryptographically verified SHA-256 audit ledger for 3FM-ALL v1.1-B."
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0B0F15;
+      --band: #11161F;
+      --card: #161C26;
+      --elev: #1D2532;
+      --well: #0B0F16;
+      --border: #283344;
+      --text: #F0F6FC;
+      --muted: #9BA7B4;
+      --emerald: #10B981;
+      --gold: #F59E0B;
+      --blue: #3B82F6;
+      --violet: #A78BFA;
+      --orange: #FB923C;
+      --slate: #64748B;
+      --danger: #EF4444;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .mono {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Band & Card Primitives */
+    .band {
+      background: var(--band);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      min-width: 0;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      min-width: 0;
+    }
+    .well {
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      min-width: 0;
+    }
+
+    /* Typography */
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 4px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+    h2 {
+      margin: 0 0 4px;
+      font-size: 19px;
+      line-height: 1.25;
+    }
+    h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      line-height: 1.3;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0;
+    }
+
+    /* Header */
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: var(--elev);
+      color: var(--text);
+      max-width: 100%;
+    }
+    .pill-emerald { border-color: rgba(16,185,129,0.5); background: rgba(16,185,129,0.12); color: #34D399; }
+    .pill-gold { border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.12); color: #FBBF24; }
+    .pill-blue { border-color: rgba(59,130,246,0.5); background: rgba(59,130,246,0.12); color: #60A5FA; }
+    .pill-violet { border-color: rgba(167,139,250,0.5); background: rgba(167,139,250,0.12); color: #C4B5FD; }
+    .pill-slate { border-color: rgba(100,116,139,0.5); background: rgba(100,116,139,0.14); color: #CBD5E1; }
+
+    /* Stacked Locked Dates (Never Wraps Mid-Date) */
+    .locked-dates {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .locked-date-pill {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      white-space: nowrap;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: var(--well);
+      color: var(--muted);
+    }
+    .locked-date-pill strong { color: var(--text); margin-left: 6px; font-weight: 600; }
+
+    .sha-explainer {
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--emerald);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .sha-explainer strong { color: var(--text); }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--elev);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: #263142; border-color: #3D4E66; }
+    .btn-primary {
+      background: rgba(16,185,129,0.16);
+      border-color: rgba(16,185,129,0.55);
+      color: #34D399;
+    }
+    .btn-primary:hover { background: rgba(16,185,129,0.24); }
+    .btn-sm { padding: 5px 9px; font-size: 11px; border-radius: 8px; }
+
+    /* Verify Receipt (Directly Below Verify Chain Button) */
+    .verify-receipt {
+      margin-top: 12px;
+      background: var(--well);
+      border: 1px solid rgba(16,185,129,0.45);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      display: none;
+    }
+    .verify-receipt.open { display: block; }
+    .verify-receipt.fail { border-color: rgba(239,68,68,0.6); }
+    .verify-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .verify-status { font-weight: 700; color: #34D399; }
+    .verify-receipt.fail .verify-status { color: #F87171; }
+    .verify-kv {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      color: var(--muted);
+      word-break: break-all;
+    }
+    .verify-kv strong { color: var(--text); }
+
+    /* Awaiting First Lock State */
+    .awaiting-box {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--band);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+    }
+    .awaiting-box h2 { margin-bottom: 8px; }
+    .awaiting-box p { color: var(--muted); max-width: 560px; margin: 0 auto 14px; font-size: 14px; }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .grid-2, .grid-4, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* Delta Banner */
+    .delta-strip {
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text);
+      margin: 12px 0 14px;
+    }
+
+    /* Allocation Bars */
+    .alloc-big {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 700;
+      margin: 8px 0 10px;
+      letter-spacing: -0.01em;
+    }
+    .seg-bar {
+      display: flex;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--well);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .seg { height: 100%; }
+    .seg-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mini-cell {
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      min-width: 0;
+    }
+    .mini-k {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .mini-v {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .rationale {
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    /* Collapsible Details */
+    details.drawer {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    details.drawer summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 16px;
+      font-weight: 600;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+    }
+    details.drawer summary::-webkit-details-marker { display: none; }
+    details.drawer summary::after {
+      content: "+";
+      font-family: var(--mono);
+      font-size: 16px;
+      color: var(--emerald);
+      flex: 0 0 auto;
+    }
+    details.drawer[open] summary::after { content: "−"; }
+    .drawer-body {
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    /* Calculator */
+    .calc-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    .calc-rule {
+      background: rgba(245,158,11,0.1);
+      border: 1px solid rgba(245,158,11,0.45);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #FDE68A;
+      margin-bottom: 14px;
+    }
+    .calc-controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) {
+      .calc-controls { grid-template-columns: 1fr; }
+    }
+    .field label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+    .field input, .field select {
+      width: 100%;
+      background: var(--well);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .calc-card {
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .calc-card .c-asset { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+    .calc-card .c-amt { font-family: var(--mono); font-size: 18px; font-weight: 700; margin: 3px 0; }
+    .calc-card .c-pct { font-family: var(--mono); font-size: 11px; color: var(--emerald); }
+
+    /* Macro & Shields */
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .kpi-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .kpi-val {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .sanctuary-banner {
+      margin-top: 14px;
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .sanctuary-banner strong { color: var(--text); }
+
+    /* Trigger Radar */
+    .radar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .radar-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) minmax(0, 1.5fr);
+      gap: 12px;
+      align-items: center;
+    }
+    @media (max-width: 780px) {
+      .radar-row { grid-template-columns: 1fr; gap: 8px; }
+    }
+    .prox-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--well);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .prox-fill { height: 100%; border-radius: 999px; }
+
+    /* Band 03 Metrics & Non-Wrapping Glossary Buttons */
+    .metric-pair {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .glossary-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      border-bottom: 1px dotted var(--muted);
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+    }
+    .glossary-btn:hover { color: var(--text); border-bottom-color: var(--emerald); }
+    .info-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid var(--muted);
+      font-family: var(--mono);
+      font-size: 10px;
+      line-height: 1;
+      color: var(--muted);
+    }
+
+    /* SVG Equity Curve */
+    .chart-wrap {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .chart-readout {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      align-items: center;
+    }
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      touch-action: pan-y;
+    }
+
+    /* Archive Filters & Table / Mobile Cards */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+      gap: 10px;
+      align-items: end;
+      margin: 14px 0 12px;
+    }
+    @media (max-width: 780px) {
+      .filter-bar { grid-template-columns: 1fr; }
+    }
+    .archive-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.archive-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    table.archive-table th, table.archive-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    table.archive-table th {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .archive-cards { display: none; flex-direction: column; gap: 10px; }
+    @media (max-width: 768px) {
+      .archive-table-wrap { display: none; }
+      .archive-cards { display: flex; }
+    }
+    .arc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .arc-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .arc-k { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+    .arc-v { color: var(--text); font-family: var(--mono); text-align: right; word-break: break-word; }
+
+    .pagination-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Official Channels */
+    .channel-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .channel-card:hover {
+      border-color: var(--emerald);
+      background: var(--elev);
+      text-decoration: none;
+    }
+    .channel-title { font-weight: 700; font-size: 14px; color: var(--text); }
+    .channel-desc { font-size: 12px; color: var(--muted); }
+    .channel-url { font-family: var(--mono); font-size: 11px; color: var(--emerald); }
+
+    /* Footer */
+    footer {
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      line-height: 1.6;
+    }
+
+    /* Floating Glossary Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 13, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--band);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .modal-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab-btn {
+      appearance: none;
+      background: var(--elev);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: rgba(59,130,246,0.18);
+      border-color: var(--blue);
+      color: var(--text);
+    }
+    .modal-body {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .modal-body strong { color: var(--text); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--elev);
+      border: 1px solid var(--emerald);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 1000;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
 </head>
 <body>
-  <!-- Cockpit content -->
+  <div class="wrap" id="app">
+    <div class="awaiting-box" id="loadingState">
+      <div class="eyebrow">3FM-ALL v1.1-B • LIVE COCKPIT</div>
+      <h2>Loading Live Telemetry</h2>
+      <p>Fetching cryptographically verified weekly regime telemetry from <span class="mono">./telemetry.json</span>.</p>
+    </div>
+  </div>
+
+  <!-- Floating Glossary Modal -->
+  <div class="modal-backdrop" id="glossaryModal" role="dialog" aria-modal="true" aria-labelledby="glossaryTitle">
+    <div class="modal-box">
+      <div class="modal-top">
+        <div class="modal-tabs" id="glossaryTabs">
+          <button type="button" class="tab-btn" data-term="maxdd">MaxDD</button>
+          <button type="button" class="tab-btn" data-term="cagr">CAGR</button>
+          <button type="button" class="tab-btn" data-term="sharpe">Sharpe</button>
+        </div>
+        <button type="button" class="btn btn-sm" id="glossaryClose">Close ✕</button>
+      </div>
+      <div class="modal-body" id="glossaryBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
-    // Full JS logic for awaiting telemetry and rendering
+  (function () {
+    "use strict";
+
+    const ASSET_COLORS = {
+      BTC: "#10B981",
+      QQQ: "#3B82F6",
+      XBI: "#A78BFA",
+      XAU: "#F59E0B",
+      XLE: "#FB923C",
+      Cash: "#64748B"
+    };
+
+    const GLOSSARY = {
+      maxdd: {
+        title: "Maximum Drawdown (MaxDD)",
+        body: "<strong>Maximum Drawdown (MaxDD):</strong> The largest peak-to-trough percentage drop recorded over the tracked period. Smaller drawdowns preserve capital and reduce the gain required to recover."
+      },
+      cagr: {
+        title: "Compound Annual Growth Rate (CAGR)",
+        body: "<strong>Compound Annual Growth Rate (CAGR):</strong> The smoothed annualized rate of return required for a portfolio to grow from its starting value to its ending value over the full period."
+      },
+      sharpe: {
+        title: "Sharpe Ratio",
+        body: "<strong>Sharpe Ratio:</strong> Measures excess return earned per unit of portfolio volatility. Higher values indicate smoother, more capital-efficient compounding."
+      }
+    };
+
+    let STATE = {
+      data: null,
+      visibleCount: 4,
+      filterWeek: "ALL",
+      filterAction: "ALL",
+      filterAlloc: "ALL",
+      verifyOpen: false,
+      lastVerifyHtml: "",
+      lastVerifyOk: true
+    };
+
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    async function copyText(txt, label) {
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast(label || "Copied to clipboard");
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(label || "Copied to clipboard");
+      }
+    }
+
+    // Exact Python-parity canonical normalization & ASCII escaping for SHA-256-ROW-CHAIN-V1
+    function canonicalNormalize(val) {
+      if (val === null || val === undefined) return null;
+      if (typeof val === "boolean") return val;
+      if (typeof val === "number") {
+        if (!Number.isFinite(val)) return null;
+        const r = Math.round(val * 1e6) / 1e6;
+        if (Object.is(r, -0) || r === 0) return 0;
+        return Number.isInteger(r) ? Math.trunc(r) : r;
+      }
+      if (Array.isArray(val)) return val.map(canonicalNormalize);
+      if (typeof val === "object") {
+        const out = {};
+        Object.keys(val).sort().forEach(k => {
+          out[k] = canonicalNormalize(val[k]);
+        });
+        return out;
+      }
+      return val;
+    }
+
+    function escapeAscii(str) {
+      return str.replace(/[\u007F-\uFFFF]/g, ch => {
+        return "\\u" + ch.charCodeAt(0).toString(16).padStart(4, "0");
+      });
+    }
+
+    async function sha256Canonical(obj) {
+      const norm = canonicalNormalize(obj);
+      const jsonStr = escapeAscii(JSON.stringify(norm));
+      const bytes = new TextEncoder().encode(jsonStr);
+      const digest = await crypto.subtle.digest("SHA-256", bytes);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function fmtNum(v, dec) {
+      const n = Number(v);
+      if (!Number.isFinite(n)) return "—";
+      return n.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function fmtSigned(v, dec, suffix) {
+      const n = Number(v);
+      if (!Number.isFinite(n)) return "—";
+      const sign = n > 0 ? "+" : "";
+      return sign + fmtNum(n, dec) + (suffix || "");
+    }
+
+    function fmtPrice(v) {
+      const n = Number(v);
+      if (!Number.isFinite(n)) return "—";
+      const dec = n >= 1000 ? 0 : 2;
+      return "$" + fmtNum(n, dec);
+    }
+
+    function formatWeightsLine(weights) {
+      if (!weights) return "—";
+      const parts = Object.entries(weights)
+        .filter(([, w]) => Number(w) > 0.01)
+        .sort((a, b) => Number(b[1]) - Number(a[1]))
+        .map(([k, w]) => `${fmtNum(w, Number(w) % 1 === 0 ? 0 : 1)}% ${k}`);
+      return parts.length ? parts.join(" | ") : "0%";
+    }
+
+    function buildSegmentedBar(weights) {
+      const entries = Object.entries(weights || {}).filter(([, w]) => Number(w) > 0.01);
+      const segs = entries.map(([k, w]) =>
+        `<div class="seg" style="width:${Number(w)}%;background:${ASSET_COLORS[k] || "#64748B"}" title="${esc(k)}: ${fmtNum(w, 1)}%"></div>`
+      ).join("");
+      const leg = entries.map(([k, w]) =>
+        `<span><span class="dot" style="background:${ASSET_COLORS[k] || "#64748B"}"></span>${esc(k)} ${fmtNum(w, Number(w) % 1 === 0 ? 0 : 1)}%</span>`
+      ).join("");
+      return `<div class="seg-bar">${segs}</div><div class="seg-legend">${leg}</div>`;
+    }
+
+    function calcMaxDD(series) {
+      let peak = -Infinity;
+      let maxDd = 0;
+      for (const v of series) {
+        const n = Number(v);
+        if (!Number.isFinite(n)) continue;
+        if (n > peak) peak = n;
+        if (peak > 0) {
+          const dd = ((n - peak) / peak) * 100;
+          if (dd < maxDd) maxDd = dd;
+        }
+      }
+      return maxDd;
+    }
+
+    function openGlossary(term) {
+      const key = GLOSSARY[term] ? term : "maxdd";
+      const modal = document.getElementById("glossaryModal");
+      document.getElementById("glossaryBody").innerHTML = GLOSSARY[key].body;
+      document.querySelectorAll("#glossaryTabs .tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.term === key);
+      });
+      modal.classList.add("open");
+    }
+
+    function closeGlossary() {
+      document.getElementById("glossaryModal").classList.remove("open");
+    }
+
+    function renderAwaiting(reason) {
+      document.getElementById("app").innerHTML = `
+        <section class="awaiting-box">
+          <div class="eyebrow">TRIFACTOR MACRO • 3FM-ALL v1.1-B</div>
+          <h2>Awaiting First Monday Telemetry Lock</h2>
+          <p>The automated weekly pipeline locks Friday TradFi closes and Sunday Bitcoin closes every Monday and publishes cryptographically verified telemetry to <span class="mono">telemetry.json</span>.</p>
+          <p class="mono" style="font-size:12px;color:#64748B;">Status: ${esc(reason || "telemetry.json not yet published")}</p>
+          <div style="margin-top:16px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+            <a class="btn btn-primary" href="https://trifactormacro.substack.com" target="_blank" rel="noopener">Substack Archive</a>
+            <a class="btn" href="https://x.com/TrifactorMacro" target="_blank" rel="noopener">X (@TrifactorMacro)</a>
+            <a class="btn" href="https://github.com/trifactor-macro/trifactor-macro.github.io/commits/main" target="_blank" rel="noopener">GitHub Audit Log</a>
+          </div>
+        </section>
+      `;
+    }
+
+    async function runChainVerification() {
+      const d = STATE.data;
+      const ledger = d.live_ledger || [];
+      const meta = d.meta || {};
+      const genesis = meta.genesis_anchor || "GENESIS_3FM_ALL_V1_1_B";
+      let expectedPrev = genesis;
+      let ok = true;
+      let mismatchMsg = "";
+
+      for (let i = 0; i < ledger.length; i++) {
+        const row = ledger[i];
+        if (row.prev_sha256 !== expectedPrev) {
+          ok = false;
+          mismatchMsg = `Chain link broken at ${row.iso_key || ("row " + i)}`;
+          break;
+        }
+        const payload = {};
+        Object.keys(row).forEach(k => { if (k !== "sha256") payload[k] = row[k]; });
+        const computed = await sha256Canonical(payload);
+        if (computed !== row.sha256) {
+          ok = false;
+          mismatchMsg = `Digest mismatch at ${row.iso_key || ("row " + i)}`;
+          break;
+        }
+        expectedPrev = computed;
+      }
+
+      const lastRow = ledger[ledger.length - 1] || {};
+      if (ok && ledger.length > 0) {
+        if (meta.sha256 !== lastRow.sha256 || meta.prev_sha256 !== lastRow.prev_sha256) {
+          ok = false;
+          mismatchMsg = "Meta head digest does not match latest ledger row";
+        }
+      }
+
+      const sumW = w => Object.values(w || {}).reduce((a, b) => a + Number(b || 0), 0);
+      const t1Sum = sumW(d.track_1_growth && d.track_1_growth.weights);
+      const t2Sum = sumW(d.track_2_tradfi && d.track_2_tradfi.weights);
+      const bSum = sumW(d.balanced_50_50 && d.balanced_50_50.starting_blend);
+      const weightsOk = Math.abs(t1Sum - 100) < 0.1 && Math.abs(t2Sum - 100) < 0.1 && Math.abs(bSum - 100) < 0.1;
+      if (!weightsOk) {
+        ok = false;
+        mismatchMsg = `Weight conservation check failed (T1 ${t1Sum.toFixed(1)}%, T2 ${t2Sum.toFixed(1)}%, 50/50 ${bSum.toFixed(1)}%)`;
+      }
+
+      STATE.lastVerifyOk = ok;
+      STATE.verifyOpen = true;
+      const commitsUrl = meta.commits_url || "https://github.com/trifactor-macro/trifactor-macro.github.io/commits/main";
+      STATE.lastVerifyHtml = `
+        <div class="verify-head">
+          <span class="verify-status">${ok ? `VERIFIED — All ${ledger.length} of ${ledger.length} Weekly Hashes Match Back to Genesis` : `VERIFICATION FAILED — ${esc(mismatchMsg)}`}</span>
+          <button type="button" class="btn btn-sm" id="closeVerifyBtn">Close ✕</button>
+        </div>
+        <div class="verify-kv">
+          <div><strong>Algorithm:</strong> ${esc(meta.hash_algorithm || "SHA-256-ROW-CHAIN-V1")} | <strong>Genesis:</strong> ${esc(genesis)}</div>
+          <div><strong>Computed Head SHA-256:</strong> ${esc(lastRow.sha256 || meta.sha256 || "—")}</div>
+          <div><strong>Snapshot SHA-256:</strong> ${esc(meta.snapshot_sha256 || "—")}</div>
+          <div><strong>Weight Conservation:</strong> Track 1 ${t1Sum.toFixed(1)}% | Track 2 ${t2Sum.toFixed(1)}% | 50/50 Blend ${bSum.toFixed(1)}%</div>
+          <div style="margin-top:4px;"><a href="${esc(commitsUrl)}" target="_blank" rel="noopener">Inspect GitHub Commit History →</a></div>
+        </div>
+      `;
+
+      const box = document.getElementById("verifyReceipt");
+      const btn = document.getElementById("verifyBtn");
+      if (box) {
+        box.innerHTML = STATE.lastVerifyHtml;
+        box.classList.add("open");
+        box.classList.toggle("fail", !ok);
+        const closeBtn = document.getElementById("closeVerifyBtn");
+        if (closeBtn) closeBtn.addEventListener("click", () => {
+          STATE.verifyOpen = false;
+          box.classList.remove("open");
+          if (btn) btn.textContent = "Verify Chain";
+        });
+      }
+      if (btn) btn.textContent = "Hide Proof";
+    }
+
+    function renderEquityChart(ledger) {
+      const W = 760, H = 250, padL = 48, padR = 16, padT = 18, padB = 34;
+      const innerW = W - padL - padR;
+      const innerH = H - padT - padB;
+      const n = ledger.length;
+      if (!n) return `<div class="sub">No weekly points available yet.</div>`;
+
+      const keys = [
+        { k: "nav_balanced", label: "50/50", color: "#10B981", dash: "" },
+        { k: "nav_track_1", label: "T1", color: "#3B82F6", dash: "" },
+        { k: "nav_track_2", label: "T2", color: "#A78BFA", dash: "" },
+        { k: "nav_spy", label: "SPY", color: "#64748B", dash: "5 4" }
+      ];
+
+      let allVals = [100];
+      ledger.forEach(r => keys.forEach(s => {
+        const v = Number(r[s.k]);
+        if (Number.isFinite(v)) allVals.push(v);
+      }));
+      let minV = Math.min(...allVals);
+      let maxV = Math.max(...allVals);
+      if (maxV - minV < 2) { minV -= 1; maxV += 1; }
+      const padV = (maxV - minV) * 0.12;
+      minV -= padV;
+      maxV += padV;
+
+      const xFor = i => n === 1 ? (padL + innerW / 2) : (padL + (i / (n - 1)) * innerW);
+      const yFor = v => padT + innerH - ((v - minV) / (maxV - minV)) * innerH;
+
+      // Y-axis ticks (4)
+      let yTicks = "";
+      for (let t = 0; t <= 3; t++) {
+        const val = minV + ((maxV - minV) * t) / 3;
+        const y = yFor(val);
+        yTicks += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#202A38" stroke-width="1" />`;
+        yTicks += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#64748B" font-family="monospace" font-size="11">${val.toFixed(1)}</text>`;
+      }
+
+      // Base 100 reference line
+      const y100 = yFor(100);
+      const baseLine = `<line x1="${padL}" y1="${y100.toFixed(1)}" x2="${W - padR}" y2="${y100.toFixed(1)}" stroke="#334155" stroke-dasharray="3 3" stroke-width="1" />`;
+
+      // Auto-thinned X-axis ticks (cap to max 5 ticks)
+      let tickIndices = [];
+      if (n <= 5) {
+        for (let i = 0; i < n; i++) tickIndices.push(i);
+      } else {
+        const steps = 4;
+        for (let s = 0; s <= steps; s++) {
+          tickIndices.push(Math.round((s * (n - 1)) / steps));
+        }
+        tickIndices = Array.from(new Set(tickIndices));
+      }
+      const xTicks = tickIndices.map(i => {
+        const x = xFor(i);
+        const lbl = ledger[i].monday_date || ledger[i].iso_key || "";
+        const anchor = i === 0 && n > 1 ? "start" : (i === n - 1 && n > 1 ? "end" : "middle");
+        return `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="${anchor}" fill="#64748B" font-family="monospace" font-size="11">${esc(lbl)}</text>`;
+      }).join("");
+
+      // Series paths or n=1 markers
+      const paths = keys.map(s => {
+        if (n === 1) {
+          const x = xFor(0), y = yFor(Number(ledger[0][s.k] || 100));
+          return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${s.color}" />`;
+        }
+        const pts = ledger.map((r, i) => `${xFor(i).toFixed(1)},${yFor(Number(r[s.k] || 100)).toFixed(1)}`).join(" ");
+        return `<polyline fill="none" stroke="${s.color}" stroke-width="${s.k === "nav_balanced" ? 2.6 : 1.9}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} points="${pts}" />`;
+      }).join("");
+
+      return `
+        <svg class="chart-svg" id="equitySvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Live Forward Equity Curve">
+          ${yTicks}
+          ${baseLine}
+          ${paths}
+          <line id="chartCursor" x1="${xFor(n - 1).toFixed(1)}" y1="${padT}" x2="${xFor(n - 1).toFixed(1)}" y2="${H - padB}" stroke="#475569" stroke-width="1" stroke-dasharray="3 3" />
+          ${xTicks}
+          <rect id="chartHit" x="${padL}" y="${padT}" width="${innerW}" height="${innerH}" fill="transparent" style="cursor:crosshair" />
+        </svg>
+      `;
+    }
+
+    function wireChartInspection(ledger) {
+      const svg = document.getElementById("equitySvg");
+      const hit = document.getElementById("chartHit");
+      const cursor = document.getElementById("chartCursor");
+      const readout = document.getElementById("chartReadout");
+      if (!svg || !hit || !ledger.length) return;
+
+      const W = 760, padL = 48, padR = 16, innerW = W - padL - padR;
+      const n = ledger.length;
+      const launch = ledger[0];
+
+      function updateIdx(idx) {
+        const r = ledger[Math.max(0, Math.min(n - 1, idx))];
+        const x = n === 1 ? (padL + innerW / 2) : (padL + (idx / (n - 1)) * innerW);
+        if (cursor) {
+          cursor.setAttribute("x1", x.toFixed(1));
+          cursor.setAttribute("x2", x.toFixed(1));
+        }
+        if (readout) {
+          readout.innerHTML = `
+            <strong style="color:#F0F6FC">${esc(r.week)} (${esc(r.monday_date)})</strong>
+            <span>Base 100: ${esc(launch.week)} (${esc(launch.monday_date)})</span>
+            <span style="color:#10B981">50/50: ${fmtNum(r.nav_balanced, 2)}</span>
+            <span style="color:#3B82F6">T1: ${fmtNum(r.nav_track_1, 2)}</span>
+            <span style="color:#A78BFA">T2: ${fmtNum(r.nav_track_2, 2)}</span>
+            <span style="color:#9BA7B4">SPY: ${fmtNum(r.nav_spy, 2)}</span>
+          `;
+        }
+      }
+
+      function handleClientX(clientX) {
+        const rect = svg.getBoundingClientRect();
+        const relX = ((clientX - rect.left) / rect.width) * W;
+        const frac = Math.max(0, Math.min(1, (relX - padL) / innerW));
+        const idx = n === 1 ? 0 : Math.round(frac * (n - 1));
+        updateIdx(idx);
+      }
+
+      hit.addEventListener("mousemove", e => handleClientX(e.clientX));
+      hit.addEventListener("touchstart", e => { if (e.touches[0]) handleClientX(e.touches[0].clientX); }, { passive: true });
+      hit.addEventListener("touchmove", e => { if (e.touches[0]) handleClientX(e.touches[0].clientX); }, { passive: true });
+      updateIdx(n - 1);
+    }
+
+    function updateCalculator() {
+      const d = STATE.data;
+      if (!d) return;
+      const amtInput = document.getElementById("calcAmount");
+      const curSelect = document.getElementById("calcCurrency");
+      const sleeveSelect = document.getElementById("calcSleeve");
+      const out = document.getElementById("calcOutput");
+      if (!amtInput || !curSelect || !sleeveSelect || !out) return;
+
+      const amount = Math.max(0, Number(amtInput.value) || 0);
+      const sym = curSelect.value === "EUR" ? "€" : "$";
+      const sleeve = sleeveSelect.value;
+      let weights = {};
+      if (sleeve === "blend") weights = (d.balanced_50_50 && d.balanced_50_50.starting_blend) || {};
+      else if (sleeve === "t1") weights = (d.track_1_growth && d.track_1_growth.weights) || {};
+      else weights = (d.track_2_tradfi && d.track_2_tradfi.weights) || {};
+
+      const entries = Object.entries(weights)
+        .filter(([, w]) => Number(w) > 0.01)
+        .sort((a, b) => Number(b[1]) - Number(a[1]));
+
+      out.innerHTML = entries.map(([asset, pct]) => {
+        const nom = (amount * Number(pct)) / 100;
+        const col = ASSET_COLORS[asset] || "#64748B";
+        return `
+          <div class="calc-card" style="border-top:2px solid ${col}">
+            <div class="c-asset">${esc(asset)}</div>
+            <div class="c-amt">${sym}${fmtNum(nom, 2)}</div>
+            <div class="c-pct" style="color:${col}">${fmtNum(pct, Number(pct) % 1 === 0 ? 0 : 1)}% Target</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function getFilteredLedger() {
+      const ledger = (STATE.data && STATE.data.live_ledger) ? [...STATE.data.live_ledger].reverse() : [];
+      return ledger.filter(r => {
+        if (STATE.filterWeek !== "ALL" && r.iso_key !== STATE.filterWeek) return false;
+        if (STATE.filterAction === "REBALANCE" && r.t1_action !== "REBALANCE" && r.t2_action !== "REBALANCE") return false;
+        if (STATE.filterAction === "HOLD" && (r.t1_action !== "HOLD" || r.t2_action !== "HOLD")) return false;
+        if (STATE.filterAlloc === "BTC_100" && !(r.track_1 || "").includes("100% BTC")) return false;
+        if (STATE.filterAlloc === "T1_DEF" && (r.track_1 || "").includes("100% BTC")) return false;
+        if (STATE.filterAlloc === "XLE_ON" && !(r.shields || "").includes("XLE ON")) return false;
+        if (STATE.filterAlloc === "CASH_ON" && !(r.shields || "").includes("Cash ON")) return false;
+        return true;
+      });
+    }
+
+    function renderArchiveRows() {
+      const filtered = getFilteredLedger();
+      const total = filtered.length;
+      const shown = filtered.slice(0, STATE.visibleCount);
+
+      const tbody = document.getElementById("archiveTbody");
+      const cards = document.getElementById("archiveCards");
+      const pag = document.getElementById("archivePagination");
+      if (!tbody || !cards || !pag) return;
+
+      if (!total) {
+        tbody.innerHTML = `<tr><td colspan="8" style="color:#9BA7B4;text-align:center;padding:18px;">No weekly records match the selected filters.</td></tr>`;
+        cards.innerHTML = `<div class="well" style="color:#9BA7B4;text-align:center;">No weekly records match the selected filters.</div>`;
+        pag.innerHTML = `<span>Showing 0 of 0 matching weeks</span>`;
+        return;
+      }
+
+      tbody.innerHTML = shown.map(r => `
+        <tr>
+          <td><strong>${esc(r.week)}</strong><br><span style="color:#9BA7B4">${esc(r.monday_date)}</span></td>
+          <td>${esc(r.track_1)}<br><span style="color:#9BA7B4">${esc(r.t1_action)}</span></td>
+          <td>${esc(r.track_2)}<br><span style="color:#9BA7B4">${esc(r.t2_action)}</span></td>
+          <td>${esc(r.blend_50_50)}</td>
+          <td>${esc(r.shields)}</td>
+          <td style="color:#10B981">${fmtNum(r.nav_balanced, 2)}</td>
+          <td>${fmtNum(r.nav_spy, 2)}</td>
+          <td>
+            <button type="button" class="btn btn-sm copy-row-hash" data-hash="${esc(r.sha256)}">${esc((r.sha256 || "").slice(0, 8))}</button>
+            <div style="margin-top:4px;"><a href="./archive/${esc(r.iso_key)}.json" target="_blank" rel="noopener">JSON →</a></div>
+          </td>
+        </tr>
+      `).join("");
+
+      cards.innerHTML = shown.map(r => `
+        <div class="arc-card">
+          <div class="arc-row">
+            <strong class="mono">${esc(r.week)}</strong>
+            <span class="mono" style="color:#9BA7B4">${esc(r.monday_date)}</span>
+          </div>
+          <div class="arc-row"><span class="arc-k">Track 1</span><span class="arc-v">${esc(r.track_1)} (${esc(r.t1_action)})</span></div>
+          <div class="arc-row"><span class="arc-k">Track 2</span><span class="arc-v">${esc(r.track_2)} (${esc(r.t2_action)})</span></div>
+          <div class="arc-row"><span class="arc-k">50/50 Blend</span><span class="arc-v">${esc(r.blend_50_50)}</span></div>
+          <div class="arc-row"><span class="arc-k">Shields</span><span class="arc-v">${esc(r.shields)}</span></div>
+          <div class="arc-row"><span class="arc-k">NAV (50/50 vs SPY)</span><span class="arc-v"><span style="color:#10B981">${fmtNum(r.nav_balanced, 2)}</span> vs ${fmtNum(r.nav_spy, 2)}</span></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+            <button type="button" class="btn btn-sm copy-row-hash" data-hash="${esc(r.sha256)}">Copy SHA: ${esc((r.sha256 || "").slice(0, 10))}</button>
+            <a class="btn btn-sm" href="./archive/${esc(r.iso_key)}.json" target="_blank" rel="noopener">Archive JSON →</a>
+          </div>
+        </div>
+      `).join("");
+
+      document.querySelectorAll(".copy-row-hash").forEach(btn => {
+        btn.addEventListener("click", () => copyText(btn.dataset.hash, "Weekly SHA-256 copied"));
+      });
+
+      const remaining = total - shown.length;
+      let btns = "";
+      if (remaining > 0) {
+        const nextStep = Math.min(8, remaining);
+        btns += `<button type="button" class="btn btn-sm btn-primary" id="loadMoreBtn">Show ${nextStep} More Weeks</button>`;
+        if (remaining > 8) {
+          btns += `<button type="button" class="btn btn-sm" id="showAllBtn">Show All (${total})</button>`;
+        }
+      }
+      if (shown.length > 4) {
+        btns += `<button type="button" class="btn btn-sm" id="collapseArchiveBtn">Collapse to Latest 4</button>`;
+      }
+      pag.innerHTML = `
+        <span>Showing ${shown.length} of ${total} matching weeks</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">${btns}</div>
+      `;
+
+      const loadMoreBtn = document.getElementById("loadMoreBtn");
+      if (loadMoreBtn) loadMoreBtn.addEventListener("click", () => { STATE.visibleCount += 8; renderArchiveRows(); });
+      const showAllBtn = document.getElementById("showAllBtn");
+      if (showAllBtn) showAllBtn.addEventListener("click", () => { STATE.visibleCount = total; renderArchiveRows(); });
+      const colBtn = document.getElementById("collapseArchiveBtn");
+      if (colBtn) colBtn.addEventListener("click", () => { STATE.visibleCount = 4; renderArchiveRows(); });
+    }
+
+    function renderApp(d) {
+      STATE.data = d;
+      const meta = d.meta || {};
+      const mp = d.macro_pillars || {};
+      const ds = d.dual_shields || {};
+      const t1 = d.track_1_growth || {};
+      const t2 = d.track_2_tradfi || {};
+      const b50 = d.balanced_50_50 || {};
+      const radar = d.trigger_radar || [];
+      const ledger = d.live_ledger || [];
+
+      // Stale feed check (> 8 days since monday_execution_date)
+      let isStale = false;
+      if (meta.monday_execution_date) {
+        const monDt = new Date(meta.monday_execution_date + "T00:00:00Z");
+        const ageDays = (Date.now() - monDt.getTime()) / 86400000;
+        if (Number.isFinite(ageDays) && ageDays > 8.5) isStale = true;
+      }
+
+      // Previous week comparison for Delta Strip
+      const prevRow = ledger.length >= 2 ? ledger[ledger.length - 2] : null;
+      const deltaText = prevRow
+        ? `${meta.execution_week} vs ${prevRow.week}: Track 1 ${t1.action || "HOLD"} | Track 2 ${t2.action || "HOLD"}`
+        : `${meta.execution_week}: Track 1 ${t1.action || "INIT"} | Track 2 ${t2.action || "INIT"}`;
+
+      // Dynamic Standby vs Deployed Sanctuary Note
+      const t2w = t2.weights || {};
+      const t2SanctuaryPct = Number(t2w.XAU || 0) + Number(t2w.XLE || 0) + Number(t2w.Cash || 0);
+      const sanctuaryBannerHtml = t2SanctuaryPct > 0.01
+        ? `<strong>Active Sanctuary Mix (Deployed — ${fmtNum(t2SanctuaryPct, 0)}% of Track 2):</strong> ${esc(ds.resolved_sanctuary_mix || "—")}.`
+        : `<strong>Resolved Sanctuary Recipe (Standby — 0% Allocated This Week):</strong> ${esc(ds.resolved_sanctuary_mix || "—")}. Because both tracks are currently deployed in offensive risk assets, this defensive mix sits on standby until a risk-off trigger fires.`;
+
+      // Band 03 KPI stats
+      const launchRow = ledger[0] || {};
+      const lastRow = ledger[ledger.length - 1] || {};
+      const kpis = [
+        { title: "ALL-TERRAIN 50/50", color: "#10B981", val: Number(lastRow.nav_balanced || 100), dd: calcMaxDD(ledger.map(r => r.nav_balanced)) },
+        { title: "TRACK 1 — BTC", color: "#3B82F6", val: Number(lastRow.nav_track_1 || 100), dd: calcMaxDD(ledger.map(r => r.nav_track_1)) },
+        { title: "TRACK 2 — TRADFI", color: "#A78BFA", val: Number(lastRow.nav_track_2 || 100), dd: calcMaxDD(ledger.map(r => r.nav_track_2)) },
+        { title: meta.benchmark_label || "S&P 500 (SPY)", color: "#9BA7B4", val: Number(lastRow.nav_spy || 100), dd: calcMaxDD(ledger.map(r => r.nav_spy)) }
+      ];
+
+      // Week dropdown options (newest first)
+      const weekOptions = [...ledger].reverse().map(r =>
+        `<option value="${esc(r.iso_key)}">${esc(r.week)} (${esc(r.monday_date)})</option>`
+      ).join("");
+
+      const dxyDir = (mp.dxy_direction || "").toUpperCase();
+      const y10Dir = (mp.us10y_direction || "").toUpperCase();
+      const macroHeadwind = dxyDir === "RISING" && y10Dir === "RISING";
+
+      const app = document.getElementById("app");
+      app.innerHTML = `
+        <!-- HEADER -->
+        <header class="band">
+          <div class="brand-row">
+            <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="22" fill="#0F1F1C" stroke="#10B981" stroke-width="2.2" />
+              <text x="24" y="29" text-anchor="middle" fill="#10B981" font-family="monospace" font-size="14" font-weight="700">3FM</text>
+            </svg>
+            <div>
+              <h1>TRIFACTOR MACRO</h1>
+              <p class="sub">Do not trade the asset. Trade the liquidity that moves the asset.</p>
+            </div>
+          </div>
+
+          <div class="pill-row">
+            <span class="pill">${esc(meta.system_version || "3FM-ALL v1.1-B")}</span>
+            <span class="pill pill-blue">${esc(meta.execution_week || "—")}</span>
+            <span class="pill">Monday Exec: ${esc(meta.monday_execution_date || "—")}</span>
+            ${isStale ? `<span class="pill pill-gold">Awaiting Next Weekly Lock</span>` : ``}
+          </div>
+
+          <div class="locked-dates">
+            <span class="locked-date-pill">Locked Fri:<strong>${esc(meta.locked_friday_close || "—")}</strong></span>
+            <span class="locked-date-pill">Locked Sun:<strong>${esc(meta.locked_sunday_close || "—")}</strong></span>
+          </div>
+
+          <div class="sha-explainer">
+            <strong>Tamper-Evident Audit Chain:</strong> Every Monday's regime and Paper-NAV row is sealed with a SHA-256 fingerprint linked to the prior week, proving past results were never edited after the fact.
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn" id="copyShaBtn">SHA-256: ${esc((meta.sha256 || "").slice(0, 12))}</button>
+            <button type="button" class="btn" id="copyProofBtn">Copy Proof</button>
+            <button type="button" class="btn btn-primary" id="verifyBtn">Verify Chain</button>
+          </div>
+
+          <div class="verify-receipt" id="verifyReceipt"></div>
+        </header>
+
+        <!-- BAND 01: LIVE ALLOCATIONS & CALCULATOR -->
+        <section class="band">
+          <div class="eyebrow">BAND 01 • LIVE ALLOCATION STATE</div>
+          <h2>Active Weekly Regimes &amp; Target Weights</h2>
+          <p class="sub">Locked Monday Execution Targets</p>
+
+          <div class="delta-strip">${esc(deltaText)}</div>
+
+          <div class="grid-2">
+            <!-- Track 1 -->
+            <div class="card">
+              <div class="pill-row" style="margin-bottom:8px;">
+                <span class="pill ${t1.action === "REBALANCE" ? "pill-gold" : "pill-emerald"}">${esc(t1.action || "HOLD")}</span>
+                <span class="pill pill-slate">Wk ${esc(t1.streak_weeks || 1)}</span>
+                <span class="pill pill-blue">${esc(t1.volatility_mode || "Standard")}</span>
+              </div>
+              <h3>Track 1 — Growth (Bitcoin — BTC)</h3>
+              <div class="sub">${esc(t1.signal_name || "—")}</div>
+              <div class="alloc-big" style="color:#10B981">${esc(formatWeightsLine(t1.weights))}</div>
+              ${buildSegmentedBar(t1.weights)}
+              <div class="mini-stats">
+                <div class="mini-cell">
+                  <div class="mini-k">Sun Close (UTC)</div>
+                  <div class="mini-v">${fmtPrice(t1.btc_close)}</div>
+                </div>
+                <div class="mini-cell">
+                  <div class="mini-k">BTC / Gold Ratio</div>
+                  <div class="mini-v">${fmtNum(t1.btc_gold_ratio, 2)} vs ${fmtNum(t1.btc_gold_baseline, 2)} (${t1.undervalued ? "Value" : "Extended"})</div>
+                </div>
+              </div>
+              <div class="rationale">${esc(t1.causal_note || "")}</div>
+            </div>
+
+            <!-- Track 2 -->
+            <div class="card">
+              <div class="pill-row" style="margin-bottom:8px;">
+                <span class="pill ${t2.action === "REBALANCE" ? "pill-gold" : "pill-emerald"}">${esc(t2.action || "HOLD")}</span>
+                <span class="pill pill-violet">Active-100 Pool</span>
+              </div>
+              <h3>Track 2 — TradFi Pool (Equities &amp; Sanctuary)</h3>
+              <div class="sub">${esc(t2.pool_mode || "—")}</div>
+              <div class="alloc-big" style="color:#A78BFA">${esc(formatWeightsLine(t2.weights))}</div>
+              ${buildSegmentedBar(t2.weights)}
+              <div class="mini-stats">
+                <div class="mini-cell">
+                  <div class="mini-k">Tech (QQQ) • Wk ${esc(t2.qqq_streak || 1)}</div>
+                  <div class="mini-v">${esc(t2.qqq_signal || "—")}</div>
+                </div>
+                <div class="mini-cell">
+                  <div class="mini-k">Biotech (XBI) • Wk ${esc(t2.xbi_streak || 1)}</div>
+                  <div class="mini-v">${esc(t2.xbi_signal || "—")}</div>
+                </div>
+              </div>
+              <div class="rationale">${esc(t2.causal_note || "")}</div>
+            </div>
+          </div>
+
+          <!-- 50/50 Starting Rule Bar -->
+          <div class="card" style="margin-top:14px;">
+            <div class="pill-row" style="justify-content:space-between;">
+              <strong style="font-size:14px;">All-Terrain 50/50 Starting Rule</strong>
+              <span class="pill ${b50.drift_reset_triggered ? "pill-gold" : "pill-emerald"}">70/30 Drift Reset: ${b50.drift_reset_triggered ? "Action Due" : "Clear"}</span>
+            </div>
+            <div class="alloc-big" style="font-size:18px;margin:6px 0 8px;">${esc(b50.starting_blend_line || formatWeightsLine(b50.starting_blend))}</div>
+            ${buildSegmentedBar(b50.starting_blend)}
+            <div class="sub mono" style="font-size:12px;">
+              Live Sleeve Drift: T1 ${fmtNum(b50.track_1_sleeve_pct, 1)}% / T2 ${fmtNum(b50.track_2_sleeve_pct, 1)}% — New entrants and 70/30 resets start 50/50; existing sleeves compound independently.
+            </div>
+          </div>
+
+          <!-- Collapsible EUR/USD Calculator -->
+          <details class="drawer">
+            <summary>Open Allocation Calculator (EUR / USD — Local Browser Only)</summary>
+            <div class="drawer-body">
+              <p class="calc-note">Converts this week's target percentage weights into exact EUR or USD amounts locally in your browser (zero data leaves your device).</p>
+              <div class="calc-rule">
+                <strong>50/50 Starting Blend Rule:</strong> Use the 50/50 Starting Blend calculation strictly for a <strong>new starting balance</strong> or when a <strong>70/30 drift reset</strong> is triggered. Do not use it for routine weekly rebalances — existing portfolios should calculate Track 1 and Track 2 separately.
+              </div>
+              <div class="calc-controls">
+                <div class="field">
+                  <label for="calcAmount">Portfolio Amount</label>
+                  <input type="number" id="calcAmount" value="10000" min="0" step="100" />
+                </div>
+                <div class="field">
+                  <label for="calcCurrency">Currency</label>
+                  <select id="calcCurrency">
+                    <option value="EUR">EUR (€)</option>
+                    <option value="USD">USD ($)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="calcSleeve">Sleeve</label>
+                  <select id="calcSleeve">
+                    <option value="blend">50/50 Starting Blend (New / 70/30 Reset Only)</option>
+                    <option value="t1">Track 1 — Growth (BTC)</option>
+                    <option value="t2">Track 2 — TradFi Pool</option>
+                  </select>
+                </div>
+              </div>
+              <div class="calc-grid" id="calcOutput"></div>
+            </div>
+          </details>
+        </section>
+
+        <!-- BAND 02: MACRO PLUMBING, DUAL SHIELDS & TRIGGER RADAR -->
+        <section class="band">
+          <div class="eyebrow">BAND 02 • MACRO PLUMBING &amp; DEFENSIVE SHIELDS</div>
+          <h2>Liquidity Engine, Dual Shields &amp; Next-Week Radar</h2>
+          <p class="sub" style="margin-bottom:14px;">Shared macro gating conditions and exact price thresholds for the upcoming close.</p>
+
+          <div class="grid-4">
+            <div class="card">
+              <div class="kpi-top">
+                <span class="kpi-label">Net Liquidity</span>
+                <span class="pill ${mp.tap_open ? "pill-emerald" : "pill-gold"}">${mp.tap_open ? "TAP OPEN" : "TAP CLOSED"}</span>
+              </div>
+              <div class="kpi-val">$${fmtNum(mp.net_liquidity_t, 3)}T</div>
+              <div class="sub mono" style="font-size:12px;">vs $${fmtNum(mp.net_liquidity_baseline_t, 3)}T (${fmtSigned(mp.net_liquidity_spread_b, 1, "B")})</div>
+              <p class="sub" style="margin-top:8px;">${esc(mp.macro_regime_note || "")}</p>
+            </div>
+
+            <div class="card">
+              <div class="kpi-top">
+                <span class="kpi-label">Dollar &amp; 10Y Yield</span>
+                <span class="pill ${macroHeadwind ? "pill-gold" : "pill-blue"}">${macroHeadwind ? "HEADWIND" : "NEUTRAL"}</span>
+              </div>
+              <div class="kpi-val">${fmtNum(mp.dxy, 2)} | ${fmtNum(mp.us10y, 2)}%</div>
+              <div class="sub mono" style="font-size:12px;">Base: ${fmtNum(mp.dxy_baseline, 2)} | ${fmtNum(mp.us10y_baseline, 2)}%</div>
+              <p class="sub" style="margin-top:8px;">DXY ${esc(mp.dxy_direction || "—")} • US10Y ${esc(mp.us10y_direction || "—")}</p>
+            </div>
+
+            <div class="card">
+              <div class="kpi-top">
+                <span class="kpi-label">Stagflation Shield (XLE)</span>
+                <span class="pill ${ds.stagflation_xle_active ? "pill-gold" : "pill-slate"}">${ds.stagflation_xle_active ? "ON — ACTIVE" : "OFF — STANDBY"}</span>
+              </div>
+              <div class="kpi-val">Wk ${esc(ds.stagflation_xle_streak || 1)}</div>
+              <p class="sub" style="margin-top:6px;">${esc((ds.stagflation_xle_note || "").replace(/\bDormant\b/gi, "Standby"))}</p>
+            </div>
+
+            <div class="card">
+              <div class="kpi-top">
+                <span class="kpi-label">Sanctuary Cash Shield</span>
+                <span class="pill ${ds.sanctuary_cash_active ? "pill-gold" : "pill-emerald"}">${ds.sanctuary_cash_active ? "ON" : "OFF"}</span>
+              </div>
+              <div class="kpi-val">${fmtPrice(mp.gold_close)}</div>
+              <div class="sub mono" style="font-size:12px;">vs ${fmtPrice(mp.gold_baseline)} • Wk ${esc(ds.sanctuary_cash_streak || 1)}</div>
+              <p class="sub" style="margin-top:6px;">${esc(ds.sanctuary_cash_note || "")}</p>
+            </div>
+          </div>
+
+          <div class="sanctuary-banner">${sanctuaryBannerHtml}</div>
+
+          <div style="margin-top:18px;">
+            <h3>Next-Week Trigger Distance Radar</h3>
+            <div class="radar-list">
+              ${radar.map(item => {
+                const dist = Number(item.distance_pct || 0);
+                const absDist = Math.min(100, Math.abs(dist) * 8);
+                const col = dist >= 0 ? "#10B981" : "#F59E0B";
+                return `
+                  <div class="radar-row">
+                    <div>
+                      <strong style="font-size:13.5px;">${esc(item.asset)}</strong>
+                      <div class="sub" style="font-size:12px;">${esc(item.rule)} • ${esc(item.horizon)}</div>
+                    </div>
+                    <div>
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                        <span class="mono" style="font-weight:700;">${fmtPrice(item.trigger_price)}</span>
+                        <span class="pill ${dist >= 0 ? "pill-emerald" : "pill-gold"}" style="padding:2px 8px;font-size:11px;">${fmtSigned(dist, 2, "%")}</span>
+                      </div>
+                      <div class="prox-bar"><div class="prox-fill" style="width:${absDist.toFixed(0)}%;background:${col}"></div></div>
+                    </div>
+                    <div class="sub" style="font-size:12.5px;">${esc(item.impact)}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </section>
+
+        <!-- BAND 03: LIVE FORWARD CURVE & IMMUTABLE ARCHIVE -->
+        <section class="band">
+          <div class="eyebrow">BAND 03 • VERIFIED FORWARD LEDGER</div>
+          <h2>Live Paper-NAV Curve &amp; Weekly Audit Archive</h2>
+          <p class="sub" style="margin-bottom:14px;">Indexed to 100.00 at launch — ${esc(launchRow.week || "—")} (${esc(launchRow.monday_date || "—")}).</p>
+
+          <div class="grid-4">
+            ${kpis.map(k => `
+              <div class="card">
+                <div class="kpi-label" style="color:${k.color};margin-bottom:4px;">${esc(k.title)}</div>
+                <div class="kpi-val">${fmtNum(k.val, 2)}</div>
+                <div class="sub mono" style="font-size:12px;line-height:1.6;">
+                  <span>${fmtSigned(k.val - 100, 2, "%")} Total Return</span> |
+                  <span class="metric-pair"><button type="button" class="glossary-btn" data-term="maxdd">MaxDD <span class="info-icon">i</span></button>: ${fmtNum(k.dd, 2)}%</span>
+                </div>
+                <div class="sub mono" style="font-size:11px;margin-top:4px;">Weeks Tracked: ${ledger.length}</div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="chart-wrap">
+            <div class="chart-readout" id="chartReadout"></div>
+            ${renderEquityChart(ledger)}
+          </div>
+
+          <!-- Collapsible Simulated Historical Reference -->
+          <details class="drawer">
+            <summary>Simulated Historical Reference (3FM-ALL v1.1-B — Prior to Live Launch)</summary>
+            <div class="drawer-body">
+              <p class="sub" style="margin-bottom:12px;">Frozen multi-cycle backtest reference published prior to live forward tracking. Tap any metric label for a plain-English definition.</p>
+              <div class="grid-3">
+                <div class="well">
+                  <div class="kpi-label" style="margin-bottom:6px;">ALL-TERRAIN 50/50 (2018–2026)</div>
+                  <div class="kpi-val" style="color:#10B981;">
+                    <span class="metric-pair">-18.5% <button type="button" class="glossary-btn" data-term="maxdd">MaxDD <span class="info-icon">i</span></button></span>
+                  </div>
+                  <div class="sub mono" style="font-size:12.5px;margin-bottom:8px;">
+                    <span class="metric-pair">43.8% <button type="button" class="glossary-btn" data-term="cagr">CAGR <span class="info-icon">i</span></button></span> |
+                    <span class="metric-pair">1.70 <button type="button" class="glossary-btn" data-term="sharpe">Sharpe <span class="info-icon">i</span></button></span>
+                  </div>
+                  <div class="sub" style="font-size:12px;">Combines Growth and TradFi sleeves at 50/50 with 70/30 drift reset discipline.</div>
+                </div>
+
+                <div class="well">
+                  <div class="kpi-label" style="margin-bottom:6px;">TRACK 1 — BTC (2018–2026)</div>
+                  <div class="kpi-val" style="color:#3B82F6;">
+                    <span class="metric-pair">-27.7% <button type="button" class="glossary-btn" data-term="maxdd">MaxDD <span class="info-icon">i</span></button></span>
+                  </div>
+                  <div class="sub mono" style="font-size:12.5px;margin-bottom:8px;">
+                    <span class="metric-pair">57.2% <button type="button" class="glossary-btn" data-term="cagr">CAGR <span class="info-icon">i</span></button></span> |
+                    <span class="metric-pair">1.51 <button type="button" class="glossary-btn" data-term="sharpe">Sharpe <span class="info-icon">i</span></button></span>
+                  </div>
+                  <div class="sub" style="font-size:12px;">Preserved capital during the 2022 tightening cycle via Sanctuary Cash Shield gating.</div>
+                </div>
+
+                <div class="well">
+                  <div class="kpi-label" style="margin-bottom:6px;">TRACK 2 — TRADFI (2007–2026)</div>
+                  <div class="kpi-val" style="color:#A78BFA;">
+                    <span class="metric-pair">-19.4% <button type="button" class="glossary-btn" data-term="maxdd">MaxDD <span class="info-icon">i</span></button></span>
+                  </div>
+                  <div class="sub mono" style="font-size:12.5px;margin-bottom:8px;">
+                    <span class="metric-pair">20.7% <button type="button" class="glossary-btn" data-term="cagr">CAGR <span class="info-icon">i</span></button></span> |
+                    <span class="metric-pair">1.17 <button type="button" class="glossary-btn" data-term="sharpe">Sharpe <span class="info-icon">i</span></button></span>
+                  </div>
+                  <div class="sub" style="font-size:12px;">Navigated both the 2008 GFC and 2022 bear market via Active-100 rotation and Dual Shields.</div>
+                </div>
+              </div>
+              <div style="margin-top:12px;font-size:12.5px;">
+                <a href="https://trifactormacro.substack.com" target="_blank" rel="noopener">Read the Full Methodology Dossier on Substack →</a>
+              </div>
+            </div>
+          </details>
+
+          <!-- Structured 3-Dropdown Archive Filter -->
+          <div style="margin-top:18px;">
+            <h3>Immutable Weekly Audit Archive</h3>
+            <div class="filter-bar">
+              <div class="field">
+                <label for="filterWeek">Week / Date</label>
+                <select id="filterWeek">
+                  <option value="ALL">All Weeks (${ledger.length})</option>
+                  ${weekOptions}
+                </select>
+              </div>
+              <div class="field">
+                <label for="filterAction">Action</label>
+                <select id="filterAction">
+                  <option value="ALL">All Actions</option>
+                  <option value="REBALANCE">Rebalance Weeks Only</option>
+                  <option value="HOLD">Hold Only</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="filterAlloc">Allocation / Shield</label>
+                <select id="filterAlloc">
+                  <option value="ALL">All Regimes</option>
+                  <option value="BTC_100">Track 1: 100% BTC</option>
+                  <option value="T1_DEF">Track 1: Defensive / Partial</option>
+                  <option value="XLE_ON">Stagflation Shield (XLE) ON</option>
+                  <option value="CASH_ON">Sanctuary Cash Shield ON</option>
+                </select>
+              </div>
+              <button type="button" class="btn" id="resetFiltersBtn">Reset Filters</button>
+            </div>
+
+            <div class="archive-table-wrap">
+              <table class="archive-table">
+                <thead>
+                  <tr>
+                    <th>Week</th>
+                    <th>Track 1</th>
+                    <th>Track 2</th>
+                    <th>50/50 Blend</th>
+                    <th>Shields</th>
+                    <th>50/50 NAV</th>
+                    <th>SPY NAV</th>
+                    <th>Proof</th>
+                  </tr>
+                </thead>
+                <tbody id="archiveTbody"></tbody>
+              </table>
+            </div>
+            <div class="archive-cards" id="archiveCards"></div>
+            <div class="pagination-bar" id="archivePagination"></div>
+          </div>
+        </section>
+
+        <!-- BAND 04: PRIMER, OFFICIAL CHANNELS & DISCLAIMER -->
+        <section class="band">
+          <div class="eyebrow">BAND 04 • ARCHITECTURE &amp; ECOSYSTEM</div>
+          <h2>System Primer &amp; Official Channels</h2>
+
+          <details class="drawer" style="margin-top:10px;margin-bottom:16px;">
+            <summary>60-Second Architecture Primer (3FM-ALL v1.1-B)</summary>
+            <div class="drawer-body">
+              <div class="grid-2">
+                <div class="well">
+                  <h3>1. Shared Liquidity Engine</h3>
+                  <p class="sub">Central bank net dollar liquidity sets the macro tide. When circulating liquidity sits above its baseline, risk-on sleeves remain eligible; when it contracts, capital rotates defensively.</p>
+                </div>
+                <div class="well">
+                  <h3>2. Track 1 — Growth (Bitcoin)</h3>
+                  <p class="sub">Combines macro liquidity gating with hard-money valuation against Gold and a price momentum circuit breaker, stepping into Cash or Gold when liquidity tightens.</p>
+                </div>
+                <div class="well">
+                  <h3>3. Track 2 — Active-100 Equity Pool</h3>
+                  <p class="sub">Runs Tech (QQQ) and Biotech (XBI) side by side. When one breaks momentum while the other remains in expansion, Active-100 Absorption routes 100% of the equity pool into the healthy leader.</p>
+                </div>
+                <div class="well">
+                  <h3>4. Dual Shields &amp; 50/50 Rule</h3>
+                  <p class="sub">Defensive sanctuary capital is protected by a Stagflation Shield (XLE) and a Sanctuary Cash Shield (Gold/Cash split). New portfolios start 50/50 and only reset if sleeves drift past 70/30.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <div class="grid-3">
+            <a class="channel-card" href="https://trifactormacro.substack.com" target="_blank" rel="noopener">
+              <div class="channel-title">Substack Archive</div>
+              <div class="channel-desc">Weekly macro dispatches, methodology dossiers, and monthly ledgers.</div>
+              <div class="channel-url">trifactormacro.substack.com →</div>
+            </a>
+            <a class="channel-card" href="https://x.com/TrifactorMacro" target="_blank" rel="noopener">
+              <div class="channel-title">X (@TrifactorMacro)</div>
+              <div class="channel-desc">Friday liquidity pulses, Saturday weekend radars, and Monday threads.</div>
+              <div class="channel-url">x.com/TrifactorMacro →</div>
+            </a>
+            <a class="channel-card" href="https://www.tradingview.com/u/TrifactorMacro/" target="_blank" rel="noopener">
+              <div class="channel-title">TradingView Ideas</div>
+              <div class="channel-desc">Timestamped public chart ideas for BTC, QQQ, and Biotech divergences.</div>
+              <div class="channel-url">tradingview.com/u/TrifactorMacro →</div>
+            </a>
+            <a class="channel-card" href="https://www.tradingview.com/script/SCJp8Tn0-Trifactor-Fed-Net-Dollar-Liquidity-FRED/" target="_blank" rel="noopener">
+              <div class="channel-title">Open-Source Indicator</div>
+              <div class="channel-desc">Trifactor - Fed Net Dollar Liquidity [FRED] public Pine Script.</div>
+              <div class="channel-url">View on TradingView →</div>
+            </a>
+            <a class="channel-card" href="https://discord.gg/RJkXCqnRQ" target="_blank" rel="noopener">
+              <div class="channel-title">Discord Signal Feed</div>
+              <div class="channel-desc">Automated Monday regime notifications and community discussion.</div>
+              <div class="channel-url">discord.gg/RJkXCqnRQ →</div>
+            </a>
+          </div>
+        </section>
+
+        <footer>
+          <strong>Educational Research &amp; Position Disclosure:</strong> Trifactor Macro publishes systematic macroeconomic research and hypothetical Paper-NAV telemetry strictly for educational and informational purposes. Nothing on this site constitutes financial, investment, tax, or legal advice. Past simulated or live performance does not guarantee future results. All regime signals are broker-agnostic and generated mechanically from public market data.
+        </footer>
+      `;
+
+      // Wire Header Buttons
+      document.getElementById("copyShaBtn").addEventListener("click", () => {
+        copyText(meta.sha256 || "", "Head SHA-256 copied");
+      });
+      document.getElementById("copyProofBtn").addEventListener("click", () => {
+        const line = `Trifactor Macro ${meta.execution_week} (${meta.monday_execution_date}) | T1: ${formatWeightsLine(t1.weights)} | T2: ${formatWeightsLine(t2.weights)} | SHA-256: ${meta.sha256} | https://trifactor-macro.github.io/`;
+        copyText(line, "Weekly proof citation copied");
+      });
+      document.getElementById("verifyBtn").addEventListener("click", () => {
+        const box = document.getElementById("verifyReceipt");
+        const btn = document.getElementById("verifyBtn");
+        if (STATE.verifyOpen) {
+          STATE.verifyOpen = false;
+          box.classList.remove("open");
+          btn.textContent = "Verify Chain";
+        } else {
+          runChainVerification();
+        }
+      });
+
+      // Wire Calculator
+      ["calcAmount", "calcCurrency", "calcSleeve"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("input", updateCalculator);
+        if (el) el.addEventListener("change", updateCalculator);
+      });
+      updateCalculator();
+
+      // Wire Chart
+      wireChartInspection(ledger);
+
+      // Wire Glossary Modal Triggers
+      document.querySelectorAll(".glossary-btn").forEach(btn => {
+        btn.addEventListener("click", () => openGlossary(btn.dataset.term));
+      });
+
+      // Wire Archive Filters
+      document.getElementById("filterWeek").addEventListener("change", e => {
+        STATE.filterWeek = e.target.value;
+        STATE.visibleCount = 4;
+        renderArchiveRows();
+      });
+      document.getElementById("filterAction").addEventListener("change", e => {
+        STATE.filterAction = e.target.value;
+        STATE.visibleCount = 4;
+        renderArchiveRows();
+      });
+      document.getElementById("filterAlloc").addEventListener("change", e => {
+        STATE.filterAlloc = e.target.value;
+        STATE.visibleCount = 4;
+        renderArchiveRows();
+      });
+      document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+        STATE.filterWeek = "ALL";
+        STATE.filterAction = "ALL";
+        STATE.filterAlloc = "ALL";
+        STATE.visibleCount = 4;
+        document.getElementById("filterWeek").value = "ALL";
+        document.getElementById("filterAction").value = "ALL";
+        document.getElementById("filterAlloc").value = "ALL";
+        renderArchiveRows();
+      });
+      renderArchiveRows();
+    }
+
+    // Global Modal Listeners
+    document.getElementById("glossaryClose").addEventListener("click", closeGlossary);
+    document.getElementById("glossaryModal").addEventListener("click", e => {
+      if (e.target.id === "glossaryModal") closeGlossary();
+    });
+    document.querySelectorAll("#glossaryTabs .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => openGlossary(btn.dataset.term));
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeGlossary();
+    });
+
+    // Bootstrap Live Fetch
     async function init() {
       try {
         const res = await fetch("./telemetry.json", { cache: "no-store" });
@@ -27,7 +1895,9 @@
         renderAwaiting("telemetry.json not yet published");
       }
     }
+
     init();
+  })();
   </script>
 </body>
 </html>
