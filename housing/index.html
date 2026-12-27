@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trifactor Macro — EU26 Housing Plumbing Radar &amp; SHA-256 Audit Ledger</title>
+  <meta name="description" content="Track the bank credit and developer permit plumbing that moves European housing 6 to 15 months before official Eurostat house prices print. 26 EU markets, Lock vs. Float mortgage curves, and SHA-256 verified quarterly ledger." />
+  <link rel="canonical" href="https://trifactor-macro.github.io/housing/" />
+  <meta name="theme-color" content="#0B0F15" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Trifactor Macro" />
+  <meta property="og:url" content="https://trifactor-macro.github.io/housing/" />
+  <meta property="og:title" content="Trifactor Macro — EU26 Housing Plumbing Radar" />
+  <meta property="og:description" content="Track the credit and permit plumbing that moves European housing 6 to 15 months before official prices print. Live 26-country heatmap, Lock vs. Float curves, and SHA-256 ledger." />
+  <meta property="og:image" content="https://trifactor-macro.github.io/og-preview.png" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@TrifactorMacro" />
+  <meta name="twitter:title" content="Trifactor Macro — EU26 Housing Plumbing Radar" />
+  <meta name="twitter:description" content="26 EU housing markets tracked via keyless central-bank credit and permit plumbing ahead of lagging official house prices." />
+  <meta name="twitter:image" content="https://trifactor-macro.github.io/og-preview.png" />
+
+  <style>
+    :root {
+      --bg: #0B0F15;
+      --band: #11161F;
+      --card: #161C26;
+      --elev: #1D2532;
+      --well: #0B0F16;
+      --border: #283344;
+      --text: #F0F6FC;
+      --muted: #9BA7B4;
+      --emerald: #10B981;
+      --gold: #F59E0B;
+      --blue: #3B82F6;
+      --violet: #A78BFA;
+      --orange: #FB923C;
+      --slate: #64748B;
+      --danger: #EF4444;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+    .wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Unified 2-Tab Top Navigation */
+    .nav-tabs {
+      display: inline-flex;
+      gap: 6px;
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .nav-tab {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 9px;
+      color: var(--muted);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-tab:hover { color: var(--text); text-decoration: none; background: var(--elev); }
+    .nav-tab.active {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #34D399;
+    }
+
+    /* Band & Card Primitives */
+    .band {
+      background: var(--band);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      min-width: 0;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      min-width: 0;
+    }
+    .well {
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      min-width: 0;
+    }
+
+    /* Typography */
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 4px;
+    }
+    h1 { margin: 0; font-size: 22px; letter-spacing: 0.02em; line-height: 1.2; }
+    h2 { margin: 0 0 4px; font-size: 19px; line-height: 1.25; }
+    h3 { margin: 0 0 6px; font-size: 15px; line-height: 1.3; }
+    .sub { color: var(--muted); font-size: 13px; margin: 0; }
+
+    /* Header */
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .brand-mark { width: 44px; height: 44px; flex: 0 0 44px; }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: var(--elev);
+      color: var(--text);
+      max-width: 100%;
+    }
+    .pill-emerald { border-color: rgba(16,185,129,0.5); background: rgba(16,185,129,0.12); color: #34D399; }
+    .pill-gold { border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.12); color: #FBBF24; }
+    .pill-orange { border-color: rgba(251,146,60,0.55); background: rgba(251,146,60,0.13); color: #FDBA74; }
+    .pill-danger { border-color: rgba(239,68,68,0.55); background: rgba(239,68,68,0.14); color: #F87171; }
+    .pill-blue { border-color: rgba(59,130,246,0.5); background: rgba(59,130,246,0.12); color: #60A5FA; }
+    .pill-violet { border-color: rgba(167,139,250,0.5); background: rgba(167,139,250,0.12); color: #C4B5FD; }
+    .pill-slate { border-color: rgba(100,116,139,0.5); background: rgba(100,116,139,0.14); color: #CBD5E1; }
+
+    .sha-explainer {
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--emerald);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .sha-explainer strong { color: var(--text); }
+
+    .action-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--elev);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: #263142; border-color: #3D4E66; }
+    .btn-primary {
+      background: rgba(16,185,129,0.16);
+      border-color: rgba(16,185,129,0.55);
+      color: #34D399;
+    }
+    .btn-primary:hover { background: rgba(16,185,129,0.24); }
+    .btn-sm { padding: 5px 9px; font-size: 11px; border-radius: 8px; }
+    .btn.active-filter {
+      background: rgba(59,130,246,0.2);
+      border-color: var(--blue);
+      color: #93C5FD;
+    }
+
+    /* Verify Receipt */
+    .verify-receipt {
+      margin-top: 12px;
+      background: var(--well);
+      border: 1px solid rgba(16,185,129,0.45);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      display: none;
+    }
+    .verify-receipt.open { display: block; }
+    .verify-receipt.fail { border-color: rgba(239,68,68,0.6); }
+    .verify-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .verify-status { font-weight: 700; color: #34D399; }
+    .verify-receipt.fail .verify-status { color: #F87171; }
+    .verify-kv { display: grid; grid-template-columns: 1fr; gap: 6px; color: var(--muted); word-break: break-all; }
+    .verify-kv strong { color: var(--text); }
+
+    /* Awaiting Box */
+    .awaiting-box {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--band);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+    }
+    .awaiting-box h2 { margin-bottom: 8px; }
+    .awaiting-box p { color: var(--muted); max-width: 580px; margin: 0 auto 14px; font-size: 14px; }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .grid-2, .grid-4, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* Form Controls */
+    .field label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+    .field select, .field input {
+      width: 100%;
+      background: var(--well);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    /* Country Card */
+    .country-selector-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 0.8fr);
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+    @media (max-width: 720px) {
+      .country-selector-bar { grid-template-columns: 1fr; }
+    }
+    .country-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .country-title { font-size: 20px; font-weight: 700; margin: 0 0 4px; }
+    .pipe-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 600px) {
+      .pipe-strip { grid-template-columns: 1fr; }
+    }
+    .pipe-box {
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .pipe-k { font-family: var(--mono); font-size: 10px; text-transform: uppercase; color: var(--muted); }
+    .pipe-v { font-family: var(--mono); font-size: 13px; font-weight: 700; margin-top: 2px; }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 720px) {
+      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .mini-cell {
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      min-width: 0;
+    }
+    .mini-k { font-family: var(--mono); font-size: 10px; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+    .mini-v { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--text); word-break: break-word; }
+
+    .mortgage-impact-box {
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .mortgage-impact-box strong { color: var(--text); }
+
+    .playbook-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 780px) {
+      .playbook-grid { grid-template-columns: 1fr; }
+    }
+    .playbook-card {
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .playbook-card strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    /* 26-Country Heatmap Grid */
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .hm-tile {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--slate);
+      border-radius: 12px;
+      padding: 11px 12px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+      color: var(--text);
+      width: 100%;
+    }
+    .hm-tile:hover { background: var(--elev); transform: translateY(-1px); }
+    .hm-tile.selected { outline: 2px solid var(--blue); outline-offset: 1px; }
+    .hm-tile.tier-GREEN_FULL, .hm-tile.tier-GREEN { border-top-color: var(--emerald); }
+    .hm-tile.tier-AMBER { border-top-color: var(--slate); }
+    .hm-tile.tier-ORANGE { border-top-color: var(--orange); }
+    .hm-tile.tier-DEEP_RED { border-top-color: var(--danger); }
+    .hm-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .hm-cc { font-family: var(--mono); font-size: 14px; font-weight: 700; }
+    .hm-tier { font-family: var(--mono); font-size: 10px; padding: 2px 6px; border-radius: 999px; background: var(--well); color: var(--muted); }
+    .hm-name { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hm-stats { font-family: var(--mono); font-size: 11px; color: var(--text); margin-top: 2px; }
+    .hm-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+    .hm-tag {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      padding: 2px 5px;
+      border-radius: 6px;
+      background: rgba(245,158,11,0.14);
+      color: #FCD34D;
+    }
+    .hm-tag.red { background: rgba(239,68,68,0.18); color: #FCA5A5; }
+    .hm-tag.green { background: rgba(16,185,129,0.16); color: #6EE7B7; }
+
+    /* Curve Bars */
+    .curve-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12.5px;
+    }
+    .curve-row:last-child { border-bottom: none; }
+
+    /* Maturity Banner */
+    .maturity-banner {
+      background: var(--well);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--blue);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 12px 0 14px;
+    }
+    .maturity-banner strong { color: var(--text); }
+
+    /* Collapsible Details */
+    details.drawer {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    details.drawer summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 16px;
+      font-weight: 600;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+    }
+    details.drawer summary::-webkit-details-marker { display: none; }
+    details.drawer summary::after {
+      content: "+";
+      font-family: var(--mono);
+      font-size: 16px;
+      color: var(--emerald);
+      flex: 0 0 auto;
+    }
+    details.drawer[open] summary::after { content: "−"; }
+    .drawer-body {
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Tables & Mobile Archive Cards */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    table.data-table th, table.data-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    table.data-table th {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .archive-cards { display: none; flex-direction: column; gap: 10px; }
+    @media (max-width: 768px) {
+      .archive-table-wrap { display: none; }
+      .archive-cards { display: flex; }
+    }
+    .arc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .arc-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+    .arc-k { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+    .arc-v { color: var(--text); font-family: var(--mono); text-align: right; word-break: break-word; }
+
+    .pagination-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* KPI Box */
+    .kpi-label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-family: var(--mono); font-size: 22px; font-weight: 700; margin: 4px 0 2px; }
+
+    /* Official Channels */
+    .channel-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .channel-card:hover { border-color: var(--emerald); background: var(--elev); text-decoration: none; }
+    .channel-title { font-weight: 700; font-size: 14px; color: var(--text); }
+    .channel-desc { font-size: 12px; color: var(--muted); }
+    .channel-url { font-family: var(--mono); font-size: 11px; color: var(--emerald); }
+
+    footer {
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      line-height: 1.6;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--elev);
+      border: 1px solid var(--emerald);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 1000;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="app">
+    <div class="awaiting-box" id="loadingState">
+      <div class="eyebrow">EU26-HPR v1.2 • LIVE HOUSING COCKPIT</div>
+      <h2>Loading EU26 Housing Telemetry</h2>
+      <p>Fetching keyless European credit, permit, and mortgage-curve telemetry from <span class="mono">./telemetry.json</span>.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      let STATE = {
+        data: null,
+        selectedCc: "",
+        loanAmount: 250000,
+        loanYears: 25,
+        heatmapFilter: "ALL",
+        ledgerFilterQtr: "ALL",
+        ledgerFilterTier: "ALL",
+        ledgerVisible: 8,
+        verifyOpen: false
+      };
+
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove("show"), 2400);
+      }
+
+      async function copyText(txt, label) {
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast(label || "Copied to clipboard");
+        } catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(label || "Copied to clipboard");
+        }
+      }
+
+      // Exact Python-parity canonical normalization for SHA-256-ROW-CHAIN-V1
+      function canonicalNormalize(val) {
+        if (val === null || val === undefined) return null;
+        if (typeof val === "boolean") return val;
+        if (typeof val === "number") {
+          if (!Number.isFinite(val)) return null;
+          const r = Math.round(val * 1e6) / 1e6;
+          if (Object.is(r, -0) || r === 0) return 0;
+          return Number.isInteger(r) ? Math.trunc(r) : r;
+        }
+        if (Array.isArray(val)) return val.map(canonicalNormalize);
+        if (typeof val === "object") {
+          const out = {};
+          Object.keys(val).sort().forEach(k => {
+            out[k] = canonicalNormalize(val[k]);
+          });
+          return out;
+        }
+        return val;
+      }
+
+      function escapeAscii(str) {
+        return str.replace(/[\u007F-\uFFFF]/g, ch => "\\u" + ch.charCodeAt(0).toString(16).padStart(4, "0"));
+      }
+
+      async function sha256Canonical(obj) {
+        const norm = canonicalNormalize(obj);
+        const jsonStr = escapeAscii(JSON.stringify(norm));
+        const bytes = new TextEncoder().encode(jsonStr);
+        const digest = await crypto.subtle.digest("SHA-256", bytes);
+        return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      function fmtNum(v, dec) {
+        const n = Number(v);
+        if (!Number.isFinite(n)) return "—";
+        return n.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      }
+
+      function fmtSigned(v, dec, suffix) {
+        const n = Number(v);
+        if (!Number.isFinite(n)) return "—";
+        return (n > 0 ? "+" : "") + fmtNum(n, dec) + (suffix || "");
+      }
+
+      function tierPillClass(tier) {
+        if (tier === "GREEN_FULL" || tier === "GREEN") return "pill-emerald";
+        if (tier === "ORANGE") return "pill-orange";
+        if (tier === "DEEP_RED") return "pill-danger";
+        return "pill-slate";
+      }
+
+      function tierShort(tier) {
+        if (tier === "GREEN_FULL") return "FULL GREEN";
+        if (tier === "GREEN") return "GREEN";
+        if (tier === "ORANGE") return "SOFT FREEZE";
+        if (tier === "DEEP_RED") return "DEEP FREEZE";
+        return "TRANSITION";
+      }
+
+      function pipeColor(dir) {
+        if (dir === "EASING" || dir === "ACCELERATING" || dir === "EXPANDING") return "#34D399";
+        if (dir === "TIGHTENING" || dir === "SLOWING" || dir === "CONTRACTING") return "#F87171";
+        return "#9BA7B4";
+      }
+
+      function curveBadge(label) {
+        if (label === "LOCK_FAVORED") return { cls: "pill-emerald", txt: "Lock-Favored (Inverted)" };
+        if (label === "FLAT") return { cls: "pill-blue", txt: "Flat Curve" };
+        if (label === "STEEP_FLOAT_DISC") return { cls: "pill-gold", txt: "Steep Float Discount" };
+        if (label === "THIN_BUCKET_GUARD") return { cls: "pill-slate", txt: "Thin-Bucket Guard" };
+        if (label === "NEUTRAL") return { cls: "pill-slate", txt: "Mildly Upward" };
+        return { cls: "pill-slate", txt: "Unavailable" };
+      }
+
+      function wageBadgeMeta(badge) {
+        if (badge === "AFFORDABILITY_CRUNCH") return { cls: "pill-danger", txt: "Stage-3 Affordability Crunch" };
+        if (badge === "AFFORDABILITY_WATCH") return { cls: "pill-orange", txt: "Affordability Watch" };
+        if (badge === "WAGE_CUSHIONED") return { cls: "pill-blue", txt: "Wage-Cushioned Freeze" };
+        if (badge === "STALE_FEED") return { cls: "pill-slate", txt: "Wage Feed Stale" };
+        return null;
+      }
+
+      function monthlyPayment(principal, annualRatePct, years) {
+        const p = Math.max(0, Number(principal) || 0);
+        const n = Math.max(1, (Number(years) || 25) * 12);
+        const r = Math.max(0.0001, Number(annualRatePct) || 0) / 100 / 12;
+        return (p * r) / (1 - Math.pow(1 + r, -n));
+      }
+
+      function buildGroundPlaybook(c) {
+        const sc = c.sidecars || {};
+        const t = c.tier;
+        const wb = sc.wage_badge;
+        const cl = sc.curve_label;
+        const sp = sc.lock_float_spread;
+
+        let buyer = "";
+        let seller = "";
+        let borrower = "";
+
+        if (t === "GREEN_FULL" || t === "GREEN") {
+          buyer = "Credit and developer demand are aligned upward. Waiting for broad resale discounts typically backfires; secure financing pre-approval early and avoid chasing stale comps." + (sc.inflation_erosion ? " Note: elevated headline inflation can erode real purchasing-power gains even while nominal prices climb." : "");
+          seller = "Strong financed-buyer tailwinds and shorter days on market. Hold pricing near recent closed comparables rather than offering pre-emptive cuts.";
+        } else if (t === "AMBER") {
+          buyer = "Mixed plumbing signals a market in transition. Skip bidding wars, track the Trigger Radar to see which single pipe sits near a boundary, and negotiate selectively on lingering resale listings.";
+          seller = "Anchor asking prices to recent closed comparables rather than last year's peak asking prices.";
+        } else if (t === "ORANGE") {
+          buyer = "Soft Freeze acts as a stagnation brake where real prices typically flatten. Walk away from urgency tactics and test 3% to 8% under-ask offers on existing resale apartments" + (wb === "AFFORDABILITY_WATCH" ? " — weak nominal wage growth puts this market on Affordability Watch." : ".");
+          seller = "High risk of overpricing off lagging local headlines. Price sharply from Day 1 before financed buyer traffic thins further.";
+        } else {
+          buyer = "Deep Freeze delivers peak buyer leverage on existing resale apartments." + (wb === "AFFORDABILITY_CRUNCH" || sc.liquidity_dry_up ? " Active Affordability Crunch or Liquidity Dry-Up confirms outright nominal discount pressure; test 8% to 15% under-ask offers with financing contingencies." : " Fast paycheck growth currently cushions nominal sticker prices, so expect real-term erosion and selective resale concessions rather than deep immediate cuts.");
+          seller = "Avoid chasing the market down in slow incremental cuts. Price competitively upfront to capture scarce financed buyers; new-build sellers typically rely on value perks rather than list cuts.";
+        }
+
+        if (cl === "LOCK_FAVORED" && sp != null) {
+          borrower = `Inverted mortgage curve (${fmtSigned(sp, 2, " pp")}): banks currently price long-term fixed mortgages below floating rates, removing reset risk at a discount.`;
+        } else if (cl === "FLAT" && sp != null) {
+          borrower = `Flat mortgage curve (${fmtSigned(sp, 2, " pp")}): long-term rate certainty carries minimal upfront cost compared to floating.`;
+        } else if (cl === "STEEP_FLOAT_DISC" && sp != null) {
+          borrower = `Steep float-discount curve (${fmtSigned(sp, 2, " pp")}): floating offers lower upfront monthly payments, but borrowers must stress-test household budgets against future rate resets.`;
+        } else if (cl === "THIN_BUCKET_GUARD") {
+          borrower = "Long-fixation spread is suppressed by the thin-bucket outlier guard due to niche long-fix loan volume. Compare local bank offers directly across standard fixation terms.";
+        } else {
+          borrower = "Standard fixation spread data is currently unavailable for this country; compare fixed and floating quotes across local lenders.";
+        }
+
+        return { buyer, seller, borrower };
+      }
+
+      function renderAwaiting(reason) {
+        document.getElementById("app").innerHTML = `
+          <section class="awaiting-box">
+            <div class="nav-tabs" style="margin-bottom:18px;">
+              <a class="nav-tab" href="../">Markets (3FM-ALL)</a>
+              <a class="nav-tab active" href="./">EU26 Housing</a>
+            </div>
+            <div class="eyebrow">TRIFACTOR MACRO • EU26-HPR v1.2</div>
+            <h2>Awaiting First EU26 Housing Telemetry Push</h2>
+            <p>The headless monthly pipeline ingests keyless ECB mortgage rates, FX-adjusted credit flows, and Eurostat permits and publishes gray-box telemetry to <span class="mono">housing/telemetry.json</span>.</p>
+            <p class="mono" style="font-size:12px;color:#64748B;">Status: ${esc(reason || "telemetry.json not yet published")}</p>
+            <div style="margin-top:16px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+              <a class="btn btn-primary" href="../">Open Markets Cockpit</a>
+              <a class="btn" href="https://trifactormacro.substack.com" target="_blank" rel="noopener">Substack Archive</a>
+              <a class="btn" href="https://github.com/trifactor-macro/trifactor-macro.github.io/commits/main" target="_blank" rel="noopener">GitHub Audit Log</a>
+            </div>
+          </section>
+        `;
+      }
+
+      async function runChainVerification() {
+        const d = STATE.data;
+        const audit = d.audit || {};
+        const meta = d.meta || {};
+        const ledger = audit.ledger || [];
+        const genesis = meta.genesis_anchor || "GENESIS_EU26_HPR_V1_2";
+        const commitsUrl = meta.commits_url || "https://github.com/trifactor-macro/trifactor-macro.github.io/commits/main";
+
+        let ok = true;
+        let statusLine = "";
+
+        if (!ledger.length) {
+          statusLine = `GENESIS ANCHOR READY — 0 Quarterly Rows Locked Yet (First Lock: ${meta.genesis_lock_quarter || "2026Q4"})`;
+        } else {
+          let expectedPrev = genesis;
+          for (let i = 0; i < ledger.length; i++) {
+            const row = ledger[i];
+            if (row.prev_sha256 !== expectedPrev) {
+              ok = false;
+              statusLine = `VERIFICATION FAILED — Chain link broken at ${row.quarter} ${row.cc}`;
+              break;
+            }
+            const payload = {};
+            Object.keys(row).forEach(k => { if (k !== "sha256") payload[k] = row[k]; });
+            const computed = await sha256Canonical(payload);
+            if (computed !== row.sha256) {
+              ok = false;
+              statusLine = `VERIFICATION FAILED — Digest mismatch at ${row.quarter} ${row.cc}`;
+              break;
+            }
+            expectedPrev = computed;
+          }
+          if (ok) {
+            const last = ledger[ledger.length - 1];
+            if (meta.sha256 && meta.sha256 !== last.sha256) {
+              ok = false;
+              statusLine = "VERIFICATION FAILED — Meta head SHA-256 does not match latest ledger row";
+            } else {
+              statusLine = `VERIFIED — All ${ledger.length} of ${ledger.length} Quarterly Commitments Match Back to Genesis`;
+            }
+          }
+        }
+
+        STATE.verifyOpen = true;
+        const box = document.getElementById("verifyReceipt");
+        const btn = document.getElementById("verifyBtn");
+        if (box) {
+          box.innerHTML = `
+            <div class="verify-head">
+              <span class="verify-status">${esc(statusLine)}</span>
+              <button type="button" class="btn btn-sm" id="closeVerifyBtn">Close ✕</button>
+            </div>
+            <div class="verify-kv">
+              <div><strong>Algorithm:</strong> ${esc(meta.hash_algorithm || "SHA-256-ROW-CHAIN-V1")} | <strong>Genesis:</strong> ${esc(genesis)}</div>
+              <div><strong>Head SHA-256:</strong> ${esc(audit.latest_sha256 || meta.sha256 || genesis)}</div>
+              <div><strong>Locked Rows:</strong> ${ledger.length} | <strong>Graded Rows:</strong> ${audit.graded_rows || 0} | <strong>First Maturity:</strong> ${esc(audit.first_maturity_quarter || meta.first_maturity_quarter || "2028Q1")}</div>
+              <div style="margin-top:4px;"><a href="${esc(commitsUrl)}" target="_blank" rel="noopener">Inspect GitHub Commit History →</a></div>
+            </div>
+          `;
+          box.classList.add("open");
+          box.classList.toggle("fail", !ok);
+          const closeBtn = document.getElementById("closeVerifyBtn");
+          if (closeBtn) closeBtn.addEventListener("click", () => {
+            STATE.verifyOpen = false;
+            box.classList.remove("open");
+            if (btn) btn.textContent = "Verify Chain";
+          });
+        }
+        if (btn) btn.textContent = "Hide Proof";
+      }
+
+      function renderCountryCard() {
+        const d = STATE.data;
+        const container = document.getElementById("countryCardBody");
+        if (!d || !container) return;
+        const countries = d.countries || [];
+        const c = countries.find(x => x.cc === STATE.selectedCc) || countries[0];
+        if (!c) return;
+
+        const sc = c.sidecars || {};
+        const pil = c.pillars || {};
+        const cb = curveBadge(sc.curve_label);
+        const wb = wageBadgeMeta(sc.wage_badge);
+        const pb = buildGroundPlaybook(c);
+
+        // Illustrative Lock vs Float EUR/month impact
+        let mortgageBoxHtml = "";
+        if (sc.lock_float_spread != null && Number.isFinite(Number(c.mir_rate))) {
+          const baseRate = Number(c.mir_rate);
+          const spread = Number(sc.lock_float_spread);
+          const floatEst = Math.max(0.5, baseRate - spread / 2);
+          const fixedEst = Math.max(0.5, floatEst + spread);
+          const pmtFloat = monthlyPayment(STATE.loanAmount, floatEst, STATE.loanYears);
+          const pmtFixed = monthlyPayment(STATE.loanAmount, fixedEst, STATE.loanYears);
+          const diff = pmtFixed - pmtFloat;
+          const absDiff = Math.abs(diff);
+          const verdict = diff < -1
+            ? `Locking long-term fixed saves roughly <strong>€${fmtNum(absDiff, 0)}/month</strong> (about €${fmtNum(absDiff * 12, 0)}/year) vs. floating right now.`
+            : diff > 1
+              ? `Floating saves roughly <strong>€${fmtNum(absDiff, 0)}/month</strong> upfront vs. locking long-term fixed, in exchange for reset risk.`
+              : `Long-term fixed and floating cost virtually the same per month right now.`;
+          mortgageBoxHtml = `
+            <div class="mortgage-impact-box">
+              <strong>Illustrative Lock vs. Float Impact (€${fmtNum(STATE.loanAmount, 0)} / ${STATE.loanYears}Y):</strong>
+              Spread <span class="mono">${fmtSigned(spread, 2, " pp")}</span> (${esc(cb.txt)}). ${verdict}
+              <span style="display:block;font-size:11.5px;margin-top:4px;">Educational bank-agnostic illustration derived strictly from national central-bank average fixation spreads.</span>
+            </div>
+          `;
+        } else {
+          mortgageBoxHtml = `
+            <div class="mortgage-impact-box">
+              <strong>Lock vs. Float Mortgage Curve:</strong> ${esc(cb.txt)}.
+              ${sc.thin_bucket_outlier ? "Suppressed by the thin-bucket outlier guard to prevent niche long-fixation loan volumes from distorting comparisons." : "Long-fixation spread is currently unavailable for this country."}
+            </div>
+          `;
+        }
+
+        const flags = [];
+        if (c.rear_view_trap) flags.push(`<span class="pill pill-gold">Rear-View Mirror Trap</span>`);
+        if (wb) flags.push(`<span class="pill ${wb.cls}">${esc(wb.txt)}</span>`);
+        if (sc.liquidity_dry_up) flags.push(`<span class="pill pill-danger">Liquidity Dry-Up (${fmtSigned(sc.sales_vol_yoy, 1, "%")} Vol)</span>`);
+        if (sc.inflation_erosion) flags.push(`<span class="pill pill-gold">Inflation Erosion (HICP ${fmtSigned(sc.hicp_yoy, 1, "%")})</span>`);
+        if (c.bsi_feed === "erm2_raw_stock_fallback") flags.push(`<span class="pill pill-slate">ERM II Credit-Flow Fallback</span>`);
+
+        const wageValStr = sc.wage_stale
+          ? `STALE (${esc(sc.wage_qtr || "—")})`
+          : (sc.wage_yoy != null ? `${fmtSigned(sc.wage_yoy, 1, "%")} (${esc(sc.wage_qtr || "—")})` : "Unavailable");
+        const volValStr = sc.sales_vol_stale
+          ? "STALE"
+          : (sc.sales_vol_yoy != null ? fmtSigned(sc.sales_vol_yoy, 1, "%") : "Not Reported");
+
+        container.innerHTML = `
+          <div class="country-head">
+            <div>
+              <div class="country-title">${esc(c.name)} <span class="mono" style="color:var(--muted);font-size:16px;">(${esc(c.cc)})</span></div>
+              <div class="sub">Structural Mortgage DNA: <strong style="color:var(--text);">${esc(c.mortgage_dna)}</strong> (neutral rate-transmission context) • Trigger Radar: <strong style="color:var(--text);">${esc(c.proximity_note || "—")}</strong></div>
+            </div>
+            <span class="pill ${tierPillClass(c.tier)}" style="font-size:13px;padding:6px 12px;">${esc(c.tier_label || c.tier)}</span>
+          </div>
+
+          ${flags.length ? `<div class="pill-row">${flags.join("")}</div>` : ``}
+
+          <div class="pipe-strip">
+            <div class="pipe-box">
+              <div class="pipe-k">Pipe 1 • Credit Cost (Rates)</div>
+              <div class="pipe-v" style="color:${pipeColor(pil.credit_cost)}">${esc(pil.credit_cost || "—")}</div>
+            </div>
+            <div class="pipe-box">
+              <div class="pipe-k">Pipe 2 • Credit Flow (Lending)</div>
+              <div class="pipe-v" style="color:${pipeColor(pil.credit_flow)}">${esc(pil.credit_flow || "—")}</div>
+            </div>
+            <div class="pipe-box">
+              <div class="pipe-k">Pipe 3 • Developer Permits</div>
+              <div class="pipe-v" style="color:${pipeColor(pil.dev_permits)}">${esc(pil.dev_permits || "—")}</div>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="mini-cell">
+              <div class="mini-k">Bank Mortgage Rate (${esc(c.mir_month || "—")})</div>
+              <div class="mini-v">${fmtNum(c.mir_rate, 2)}%</div>
+            </div>
+            <div class="mini-cell">
+              <div class="mini-k">Credit Flow YoY (${esc(c.bsi_month || "—")})</div>
+              <div class="mini-v">${fmtSigned(c.bsi_yoy, 1, "%")}</div>
+            </div>
+            <div class="mini-cell">
+              <div class="mini-k">Lagging Official HPI (${esc(c.stale_hpi_qtr || "—")})</div>
+              <div class="mini-v">${c.stale_hpi_yoy != null ? fmtSigned(c.stale_hpi_yoy, 1, "%") : "Unavailable"}</div>
+            </div>
+            <div class="mini-cell">
+              <div class="mini-k">Nominal Wage YoY</div>
+              <div class="mini-v">${wageValStr}</div>
+            </div>
+            <div class="mini-cell">
+              <div class="mini-k">Sales Volume YoY</div>
+              <div class="mini-v">${volValStr}</div>
+            </div>
+            <div class="mini-cell">
+              <div class="mini-k">Lock vs. Float Spread</div>
+              <div class="mini-v">${sc.lock_float_spread != null ? fmtSigned(sc.lock_float_spread, 2, " pp") : esc(cb.txt)}</div>
+            </div>
+          </div>
+
+          ${mortgageBoxHtml}
+
+          <div class="playbook-grid">
+            <div class="playbook-card"><strong>For Buyers (Resale Focus)</strong>${esc(pb.buyer)}</div>
+            <div class="playbook-card"><strong>For Sellers</strong>${esc(pb.seller)}</div>
+            <div class="playbook-card"><strong>For Borrowers (Lock vs. Float)</strong>${esc(pb.borrower)}</div>
+          </div>
+          <p class="sub" style="margin-top:10px;font-size:11.5px;">Note: National plumbing tracks the country-wide credit tide while supply-constrained capital-city micro-markets can diverge. Buyer leverage concentrates in existing resale dwellings; credit freezes do not lower residential rents.</p>
+        `;
+      }
+
+      function renderHeatmap() {
+        const d = STATE.data;
+        const grid = document.getElementById("heatmapGrid");
+        if (!d || !grid) return;
+
+        const all = d.countries || [];
+        const f = STATE.heatmapFilter;
+        const list = all.filter(c => {
+          if (f === "FREEZE") return c.tier === "ORANGE" || c.tier === "DEEP_RED";
+          if (f === "GREEN") return c.tier === "GREEN" || c.tier === "GREEN_FULL";
+          if (f === "AMBER") return c.tier === "AMBER";
+          if (f === "TRAPS") return !!c.rear_view_trap;
+          return true;
+        });
+
+        if (!list.length) {
+          grid.innerHTML = `<div class="well" style="grid-column:1/-1;color:var(--muted);text-align:center;">No EU26 countries currently match this filter.</div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map(c => {
+          const sc = c.sidecars || {};
+          const tags = [];
+          if (c.rear_view_trap) tags.push(`<span class="hm-tag">TRAP</span>`);
+          if (sc.wage_badge === "AFFORDABILITY_CRUNCH") tags.push(`<span class="hm-tag red">CRUNCH</span>`);
+          else if (sc.wage_badge === "AFFORDABILITY_WATCH") tags.push(`<span class="hm-tag">WATCH</span>`);
+          else if (sc.wage_badge === "WAGE_CUSHIONED") tags.push(`<span class="hm-tag green">CUSHION</span>`);
+          if (sc.liquidity_dry_up) tags.push(`<span class="hm-tag red">DRY-UP</span>`);
+          if (sc.lock_float_spread != null && sc.lock_float_spread < -0.25) tags.push(`<span class="hm-tag green">LOCK</span>`);
+
+          return `
+            <button type="button" class="hm-tile tier-${esc(c.tier)} ${c.cc === STATE.selectedCc ? "selected" : ""}" data-cc="${esc(c.cc)}">
+              <div class="hm-top">
+                <span class="hm-cc">${esc(c.cc)}</span>
+                <span class="hm-tier">${esc(tierShort(c.tier))}</span>
+              </div>
+              <div class="hm-name">${esc(c.name)}</div>
+              <div class="hm-stats">Rate ${fmtNum(c.mir_rate, 2)}% • HPI ${c.stale_hpi_yoy != null ? fmtSigned(c.stale_hpi_yoy, 1, "%") : "n/a"}</div>
+              ${tags.length ? `<div class="hm-tags">${tags.join("")}</div>` : ``}
+            </button>
+          `;
+        }).join("");
+
+        grid.querySelectorAll(".hm-tile").forEach(btn => {
+          btn.addEventListener("click", () => {
+            STATE.selectedCc = btn.dataset.cc;
+            const sel = document.getElementById("countrySelect");
+            if (sel) sel.value = STATE.selectedCc;
+            renderCountryCard();
+            renderHeatmap();
+            const band = document.getElementById("myCountryBand");
+            if (band) band.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+      }
+
+      function renderLedgerRows() {
+        const d = STATE.data;
+        const tbody = document.getElementById("ledgerTbody");
+        const cards = document.getElementById("ledgerCards");
+        const pag = document.getElementById("ledgerPagination");
+        if (!d || !tbody || !cards || !pag) return;
+
+        const ledger = [...((d.audit && d.audit.ledger) || [])].reverse();
+        const filtered = ledger.filter(r => {
+          if (STATE.ledgerFilterQtr !== "ALL" && r.quarter !== STATE.ledgerFilterQtr) return false;
+          if (STATE.ledgerFilterTier === "FREEZE" && r.tier !== "ORANGE" && r.tier !== "DEEP_RED") return false;
+          if (STATE.ledgerFilterTier === "GREEN" && r.tier !== "GREEN" && r.tier !== "GREEN_FULL") return false;
+          if (STATE.ledgerFilterTier === "AMBER" && r.tier !== "AMBER") return false;
+          return true;
+        });
+
+        const total = filtered.length;
+        const shown = filtered.slice(0, STATE.ledgerVisible);
+
+        if (!total) {
+          const emptyMsg = ledger.length
+            ? "No locked quarterly rows match the selected filters."
+            : "No quarterly commitments locked yet. First quarterly SHA-256 lock executes once 2026Q4 data finalizes.";
+          tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted);text-align:center;padding:18px;">${esc(emptyMsg)}</td></tr>`;
+          cards.innerHTML = `<div class="well" style="color:var(--muted);text-align:center;">${esc(emptyMsg)}</div>`;
+          pag.innerHTML = `<span>Showing 0 of 0 locked rows</span>`;
+          return;
+        }
+
+        tbody.innerHTML = shown.map(r => `
+          <tr>
+            <td><strong>${esc(r.quarter)}</strong></td>
+            <td><strong>${esc(r.cc)}</strong></td>
+            <td><span class="pill ${tierPillClass(r.tier)}" style="padding:2px 8px;font-size:11px;">${esc(tierShort(r.tier))}</span></td>
+            <td>${esc(r.p1_dir)} / ${esc(r.p2_dir)} / ${esc(r.p3_dir)}</td>
+            <td>${fmtNum(r.pan_eu_freeze_pct, 1)}%</td>
+            <td>
+              <button type="button" class="btn btn-sm copy-row-hash" data-hash="${esc(r.sha256)}">${esc((r.sha256 || "").slice(0, 8))}</button>
+              <div style="margin-top:4px;"><a href="./archive/${esc(r.quarter)}.json" target="_blank" rel="noopener">Receipt →</a></div>
+            </td>
+          </tr>
+        `).join("");
+
+        cards.innerHTML = shown.map(r => `
+          <div class="arc-card">
+            <div class="arc-row">
+              <strong class="mono">${esc(r.quarter)} • ${esc(r.cc)}</strong>
+              <span class="pill ${tierPillClass(r.tier)}" style="padding:2px 8px;font-size:10.5px;">${esc(tierShort(r.tier))}</span>
+            </div>
+            <div class="arc-row"><span class="arc-k">3 Pipes</span><span class="arc-v">${esc(r.p1_dir)} / ${esc(r.p2_dir)} / ${esc(r.p3_dir)}</span></div>
+            <div class="arc-row"><span class="arc-k">Pan-EU Freeze</span><span class="arc-v">${fmtNum(r.pan_eu_freeze_pct, 1)}%</span></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+              <button type="button" class="btn btn-sm copy-row-hash" data-hash="${esc(r.sha256)}">Copy SHA: ${esc((r.sha256 || "").slice(0, 10))}</button>
+              <a class="btn btn-sm" href="./archive/${esc(r.quarter)}.json" target="_blank" rel="noopener">Quarter JSON →</a>
+            </div>
+          </div>
+        `).join("");
+
+        document.querySelectorAll(".copy-row-hash").forEach(btn => {
+          btn.addEventListener("click", () => copyText(btn.dataset.hash, "Row SHA-256 copied"));
+        });
+
+        const remaining = total - shown.length;
+        let btns = "";
+        if (remaining > 0) {
+          btns += `<button type="button" class="btn btn-sm btn-primary" id="moreLedgerBtn">Show ${Math.min(12, remaining)} More</button>`;
+          if (remaining > 12) btns += `<button type="button" class="btn btn-sm" id="allLedgerBtn">Show All (${total})</button>`;
+        }
+        if (shown.length > 8) {
+          btns += `<button type="button" class="btn btn-sm" id="collapseLedgerBtn">Collapse to Latest 8</button>`;
+        }
+        pag.innerHTML = `<span>Showing ${shown.length} of ${total} locked rows</span><div style="display:flex;gap:8px;flex-wrap:wrap;">${btns}</div>`;
+
+        const mb = document.getElementById("moreLedgerBtn");
+        if (mb) mb.addEventListener("click", () => { STATE.ledgerVisible += 12; renderLedgerRows(); });
+        const ab = document.getElementById("allLedgerBtn");
+        if (ab) ab.addEventListener("click", () => { STATE.ledgerVisible = total; renderLedgerRows(); });
+        const cb = document.getElementById("collapseLedgerBtn");
+        if (cb) cb.addEventListener("click", () => { STATE.ledgerVisible = 8; renderLedgerRows(); });
+      }
+
+      function renderApp(d) {
+        STATE.data = d;
+        const meta = d.meta || {};
+        const sum = d.summary || {};
+        const countries = d.countries || [];
+        const audit = d.audit || {};
+        const auditSum = audit.summary || {};
+        const ledger = audit.ledger || [];
+
+        // Default selection: first DEEP_RED -> first Rear-View Trap -> first GREEN -> first country
+        const defaultCountry =
+          countries.find(c => c.tier === "DEEP_RED") ||
+          countries.find(c => c.rear_view_trap) ||
+          countries.find(c => c.tier === "GREEN_FULL" || c.tier === "GREEN") ||
+          countries[0];
+        STATE.selectedCc = defaultCountry ? defaultCountry.cc : "";
+
+        const sortedAlpha = [...countries].sort((a, b) => a.name.localeCompare(b.name));
+        const countryOptions = sortedAlpha.map(c =>
+          `<option value="${esc(c.cc)}" ${c.cc === STATE.selectedCc ? "selected" : ""}>${esc(c.name)} (${esc(c.cc)}) — ${esc(tierShort(c.tier))}</option>`
+        ).join("");
+
+        // Lock vs Float curves
+        const validCurves = countries.filter(c => c.sidecars && c.sidecars.lock_float_spread != null);
+        const lockFavored = validCurves
+          .filter(c => c.sidecars.lock_float_spread < -0.25)
+          .sort((a, b) => a.sidecars.lock_float_spread - b.sidecars.lock_float_spread);
+        const steepFloat = validCurves
+          .filter(c => c.sidecars.lock_float_spread > 0.50)
+          .sort((a, b) => b.sidecars.lock_float_spread - a.sidecars.lock_float_spread);
+
+        const prevBreadth = sum.prev_freeze_breadth_pct != null
+          ? ` (Prev: ${fmtNum(sum.prev_freeze_breadth_pct, 1)}%)`
+          : "";
+        const flips = sum.regime_flips || [];
+        const firstMat = audit.first_maturity_quarter || meta.first_maturity_quarter || "2028Q1";
+        const gradedRows = Number(audit.graded_rows || 0);
+
+        const maturityHtml = gradedRows === 0
+          ? `<div class="maturity-banner">
+              <strong>Locked &amp; Hashing — Live 15-Month Maturity Countdown:</strong>
+              Quarterly commitments lock cryptographically from <span class="mono">${esc(meta.genesis_lock_quarter || "2026Q4")}</span> onward.
+              Because official Eurostat house prices publish 85 to 100 days after quarter-end and grading enforces a strict 1-quarter entry lag plus 4-quarter forward window, the first live cohort matures after <span class="mono">${esc(firstMat)}</span> (estimated July 2028).
+            </div>`
+          : `<div class="grid-4" style="margin:12px 0 14px;">
+              <div class="card">
+                <div class="kpi-label">Live Median Real Spread</div>
+                <div class="kpi-val" style="color:var(--emerald);">${auditSum.realized_fisher_spread_pp != null ? fmtSigned(auditSum.realized_fisher_spread_pp, 2, " pp") : "—"}</div>
+                <div class="sub">GREEN vs. Freeze (${gradedRows} graded)</div>
+              </div>
+              <div class="card">
+                <div class="kpi-label">Existing Resale Spread</div>
+                <div class="kpi-val">${auditSum.realized_exst_spread_pp != null ? fmtSigned(auditSum.realized_exst_spread_pp, 2, " pp") : "—"}</div>
+                <div class="sub">Primary target segment</div>
+              </div>
+              <div class="card">
+                <div class="kpi-label">GREEN Hit Rate</div>
+                <div class="kpi-val" style="color:var(--emerald);">${auditSum.green_hit_rate != null ? fmtNum(auditSum.green_hit_rate, 1) + "%" : "—"}</div>
+                <div class="sub">n = ${auditSum.green_graded || 0} quarters</div>
+              </div>
+              <div class="card">
+                <div class="kpi-label">DEEP RED Hit Rate</div>
+                <div class="kpi-val" style="color:var(--danger);">${auditSum.deep_red_hit_rate != null ? fmtNum(auditSum.deep_red_hit_rate, 1) + "%" : "—"}</div>
+                <div class="sub">n = ${auditSum.deep_red_graded || 0} quarters</div>
+              </div>
+            </div>`;
+
+        const uniqueQtrs = Array.from(new Set(ledger.map(r => r.quarter))).sort().reverse();
+        const qtrOpts = uniqueQtrs.map(q => `<option value="${esc(q)}">${esc(q)}</option>`).join("");
+
+        const footnotes = [];
+        if (countries.some(c => c.bsi_feed === "erm2_raw_stock_fallback")) {
+          footnotes.push("Denmark (DK) uses its ERM II raw-stock credit-flow fallback.");
+        }
+        const thinCcs = countries.filter(c => c.sidecars && c.sidecars.thin_bucket_outlier).map(c => c.cc);
+        if (thinCcs.length) footnotes.push(`Thin-bucket fixation outlier guard active on: ${thinCcs.join(", ")}.`);
+        const staleWageCcs = countries.filter(c => c.sidecars && c.sidecars.wage_stale).map(c => `${c.cc} (${c.sidecars.wage_qtr || "—"})`);
+        if (staleWageCcs.length) footnotes.push(`Stale official wage feed guard active on: ${staleWageCcs.join(", ")}.`);
+
+        document.getElementById("app").innerHTML = `
+          <!-- HEADER -->
+          <header class="band">
+            <nav class="nav-tabs" aria-label="Trifactor Macro Modules">
+              <a class="nav-tab" href="../">Markets (3FM-ALL)</a>
+              <a class="nav-tab active" href="./">EU26 Housing</a>
+            </nav>
+
+            <div class="brand-row">
+              <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="22" fill="#0F1F1C" stroke="#10B981" stroke-width="2.2" />
+                <text x="24" y="29" text-anchor="middle" fill="#10B981" font-family="monospace" font-size="14" font-weight="700">3FM</text>
+              </svg>
+              <div>
+                <h1>EU26 HOUSING PLUMBING RADAR</h1>
+                <p class="sub">Track the credit and permit plumbing that moves European housing 6 to 15 months before official prices print.</p>
+              </div>
+            </div>
+
+            <div class="pill-row">
+              <span class="pill">${esc(meta.system_version || "EU26-HPR v1.2")}</span>
+              <span class="pill pill-blue">ECB: ${esc(meta.latest_ecb_month || "—")}</span>
+              <span class="pill">Permits: ${esc(meta.latest_permits_qtr || "—")}</span>
+              <span class="pill">HPI: ${esc(meta.latest_hpi_qtr || "—")}</span>
+              <span class="pill ${Number(sum.freeze_breadth_pct || 0) >= 25 ? "pill-orange" : "pill-emerald"}">Pan-EU Freeze: ${fmtNum(sum.freeze_breadth_pct, 1)}%${esc(prevBreadth)}</span>
+              <span class="pill pill-slate">${sum.covered || countries.length}/26 EU Markets</span>
+            </div>
+
+            <div class="sha-explainer">
+              <strong>Tamper-Evident Quarterly Ledger:</strong> Monthly early-warning reads update this live heatmap every month, while finalized quarterly regimes lock permanently into an append-only SHA-256 hash chain graded 15 months later against official inflation-adjusted house prices.
+            </div>
+
+            <div class="action-row">
+              <button type="button" class="btn" id="copyShaBtn">SHA-256: ${esc((meta.sha256 || "").slice(0, 12))}</button>
+              <button type="button" class="btn" id="copyProofBtn">Copy Proof</button>
+              <button type="button" class="btn btn-primary" id="verifyBtn">Verify Chain</button>
+            </div>
+
+            <div class="verify-receipt" id="verifyReceipt"></div>
+          </header>
+
+          <!-- BAND 01: MY COUNTRY SELECTOR & GROUND CARD -->
+          <section class="band" id="myCountryBand">
+            <div class="eyebrow">BAND 01 • MY COUNTRY LOOKUP</div>
+            <h2>Country Plumbing Profile &amp; Mortgage Utility</h2>
+            <p class="sub">Select any EU26 market below (or tap a tile in the heatmap) for its live 3-pipe status, sidecar diagnostics, and illustrative Lock vs. Float payment impact.</p>
+
+            <div class="country-selector-bar">
+              <div class="field">
+                <label for="countrySelect">Select EU26 Country</label>
+                <select id="countrySelect">${countryOptions}</select>
+              </div>
+              <div class="field">
+                <label for="loanAmountInput">Illustrative Loan (EUR)</label>
+                <input type="number" id="loanAmountInput" value="${STATE.loanAmount}" min="25000" step="10000" />
+              </div>
+              <div class="field">
+                <label for="loanYearsSelect">Term (Years)</label>
+                <select id="loanYearsSelect">
+                  <option value="15">15 Years</option>
+                  <option value="20">20 Years</option>
+                  <option value="25" selected>25 Years</option>
+                  <option value="30">30 Years</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="card" id="countryCardBody"></div>
+          </section>
+
+          <!-- BAND 02: 26-COUNTRY HEATMAP & PAN-EU BREADTH -->
+          <section class="band">
+            <div class="eyebrow">BAND 02 • PAN-EU PLUMBING HEATMAP</div>
+            <h2>All 26 EU Housing Regimes at a Glance</h2>
+            <p class="sub" style="margin-bottom:12px;">Tap any country tile to inspect its full breakdown above. Flips this month: <strong style="color:var(--text);">${esc(flips.length ? flips.join(" | ") : "None")}</strong></p>
+
+            <div class="grid-4" style="margin-bottom:14px;">
+              <div class="card">
+                <div class="kpi-label" style="color:var(--emerald);">GREEN Expansion</div>
+                <div class="kpi-val">${sum.green || 0}</div>
+                <div class="sub">Broad buyer tailwind</div>
+              </div>
+              <div class="card">
+                <div class="kpi-label" style="color:var(--slate);">AMBER Transition</div>
+                <div class="kpi-val">${sum.amber || 0}</div>
+                <div class="sub">Mixed plumbing signals</div>
+              </div>
+              <div class="card">
+                <div class="kpi-label" style="color:var(--orange);">ORANGE Soft Freeze</div>
+                <div class="kpi-val">${sum.orange_soft_freeze || 0}</div>
+                <div class="sub">Real-term stagnation brake</div>
+              </div>
+              <div class="card">
+                <div class="kpi-label" style="color:var(--danger);">DEEP RED Freeze</div>
+                <div class="kpi-val">${sum.deep_red_freeze || 0}</div>
+                <div class="sub">Peak resale buyer leverage</div>
+              </div>
+            </div>
+
+            <div class="action-row" id="heatmapFilters">
+              <button type="button" class="btn btn-sm active-filter" data-filter="ALL">All (${countries.length})</button>
+              <button type="button" class="btn btn-sm" data-filter="FREEZE">Freeze (${(sum.orange_soft_freeze || 0) + (sum.deep_red_freeze || 0)})</button>
+              <button type="button" class="btn btn-sm" data-filter="GREEN">Expansion (${sum.green || 0})</button>
+              <button type="button" class="btn btn-sm" data-filter="AMBER">Transition (${sum.amber || 0})</button>
+              <button type="button" class="btn btn-sm" data-filter="TRAPS">Rear-View Traps (${countries.filter(c => c.rear_view_trap).length})</button>
+            </div>
+
+            <div class="heatmap-grid" id="heatmapGrid"></div>
+          </section>
+
+          <!-- BAND 03: LOCK VS FLOAT MORTGAGE CURVE MAP -->
+          <section class="band">
+            <div class="eyebrow">BAND 03 • BORROWER UTILITY</div>
+            <h2>Lock vs. Float European Mortgage Curves</h2>
+            <p class="sub" style="margin-bottom:14px;">Spread equals national long-term fixed bank rate minus floating rate. Negative spreads indicate inverted curves where locking fixed costs less than floating.</p>
+
+            <div class="grid-2">
+              <div class="card">
+                <h3 style="color:#34D399;">Lock-Favored (Inverted Curves)</h3>
+                <p class="sub" style="margin-bottom:8px;">Banks price long-term fixed certainty below floating rates.</p>
+                ${lockFavored.length
+                  ? lockFavored.map(c => `<div class="curve-row"><span><strong>${esc(c.name)}</strong> (${esc(c.cc)})</span><span style="color:#34D399;font-weight:700;">${fmtSigned(c.sidecars.lock_float_spread, 2, " pp")}</span></div>`).join("")
+                  : `<div class="sub">No inverted curves currently active.</div>`
+                }
+              </div>
+              <div class="card">
+                <h3 style="color:#FBBF24;">Steep Float-Discount Curves</h3>
+                <p class="sub" style="margin-bottom:8px;">Floating offers an upfront discount in exchange for reset risk.</p>
+                ${steepFloat.length
+                  ? steepFloat.map(c => `<div class="curve-row"><span><strong>${esc(c.name)}</strong> (${esc(c.cc)})</span><span style="color:#FBBF24;font-weight:700;">${fmtSigned(c.sidecars.lock_float_spread, 2, " pp")}</span></div>`).join("")
+                  : `<div class="sub">No steep float-discount curves currently active.</div>`
+                }
+              </div>
+            </div>
+
+            <details class="drawer">
+              <summary>View Full 26-Country Mortgage Curve &amp; Data-Hygiene Table</summary>
+              <div class="drawer-body">
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Country</th>
+                        <th>Regime</th>
+                        <th>Rate %</th>
+                        <th>Spread</th>
+                        <th>Curve</th>
+                        <th>Mortgage DNA</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${sortedAlpha.map(c => {
+                        const sc = c.sidecars || {};
+                        const cb = curveBadge(sc.curve_label);
+                        return `<tr>
+                          <td><strong>${esc(c.name)}</strong> (${esc(c.cc)})</td>
+                          <td>${esc(tierShort(c.tier))}</td>
+                          <td>${fmtNum(c.mir_rate, 2)}%</td>
+                          <td>${sc.lock_float_spread != null ? fmtSigned(sc.lock_float_spread, 2, " pp") : "—"}</td>
+                          <td>${esc(cb.txt)}</td>
+                          <td>${esc(c.mortgage_dna)}</td>
+                        </tr>`;
+                      }).join("")}
+                    </tbody>
+                  </table>
+                </div>
+                ${footnotes.length ? `<p class="sub" style="margin-top:10px;font-size:11.5px;"><strong>Data Transparency Footnotes:</strong> ${esc(footnotes.join(" "))}</p>` : ``}
+              </div>
+            </details>
+          </section>
+
+          <!-- BAND 04: VERIFIED QUARTERLY SHA-256 LEDGER -->
+          <section class="band">
+            <div class="eyebrow">BAND 04 • CRYPTOGRAPHIC AUDIT TRAIL</div>
+            <h2>Quarterly SHA-256 Commitments &amp; Forward Grader</h2>
+            <p class="sub">Official grading commits strictly once per completed calendar quarter to eliminate intra-quarter noise and grades realized inflation-adjusted house prices 15 months later.</p>
+
+            ${maturityHtml}
+
+            <div class="grid-2" style="margin-bottom:12px;">
+              <div class="field">
+                <label for="ledgerFilterQtr">Filter Quarter</label>
+                <select id="ledgerFilterQtr">
+                  <option value="ALL">All Locked Quarters (${uniqueQtrs.length})</option>
+                  ${qtrOpts}
+                </select>
+              </div>
+              <div class="field">
+                <label for="ledgerFilterTier">Filter Regime Tier</label>
+                <select id="ledgerFilterTier">
+                  <option value="ALL">All Tiers</option>
+                  <option value="FREEZE">Freeze (Soft &amp; Deep)</option>
+                  <option value="GREEN">Expansion (GREEN)</option>
+                  <option value="AMBER">Transition (AMBER)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-wrap archive-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Quarter</th>
+                    <th>Country</th>
+                    <th>Locked Tier</th>
+                    <th>3-Pipe Direction</th>
+                    <th>Pan-EU Freeze</th>
+                    <th>Proof</th>
+                  </tr>
+                </thead>
+                <tbody id="ledgerTbody"></tbody>
+              </table>
+            </div>
+            <div class="archive-cards" id="ledgerCards"></div>
+            <div class="pagination-bar" id="ledgerPagination"></div>
+          </section>
+
+          <!-- BAND 05: HOW TO USE THIS & OFFICIAL CHANNELS -->
+          <section class="band">
+            <div class="eyebrow">BAND 05 • PRIMER &amp; ECOSYSTEM</div>
+            <h2>How to Use This Radar &amp; Official Channels</h2>
+
+            <details class="drawer" style="margin-top:10px;margin-bottom:16px;">
+              <summary>60-Second Primer: Three Rules Every Reader Should Know</summary>
+              <div class="drawer-body">
+                <div class="grid-3">
+                  <div class="well">
+                    <h3>1. Resale vs. New Builds</h3>
+                    <p class="sub">Buyer negotiation leverage concentrates heavily in existing resale apartments, which reprice roughly twice as fast as developer new builds during credit freezes.</p>
+                  </div>
+                  <div class="well">
+                    <h3>2. Rents Do Not Drop</h3>
+                    <p class="sub">Tighter mortgage credit freezes home sales rather than lowering residential rents. Never expect a Freeze signal to produce cheaper monthly leases.</p>
+                  </div>
+                  <div class="well">
+                    <h3>3. Paychecks &amp; Local Tides</h3>
+                    <p class="sub">Modern freezes usually cause real-term stagnation unless Stage-3 Affordability Crunch fires on slow wage growth. National plumbing reflects the country-wide tide; supply-constrained capital districts can diverge.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <div class="grid-3">
+              <a class="channel-card" href="../">
+                <div class="channel-title">Markets Cockpit (3FM-ALL)</div>
+                <div class="channel-desc">Weekly liquid macro rotation across Bitcoin, Tech, Biotech, Energy, and Gold.</div>
+                <div class="channel-url">trifactor-macro.github.io →</div>
+              </a>
+              <a class="channel-card" href="https://trifactormacro.substack.com" target="_blank" rel="noopener">
+                <div class="channel-title">Substack Archive</div>
+                <div class="channel-desc">Monthly EU26 housing dispatches and fortnightly 16-year country dossiers.</div>
+                <div class="channel-url">trifactormacro.substack.com →</div>
+              </a>
+              <a class="channel-card" href="https://x.com/TrifactorMacro" target="_blank" rel="noopener">
+                <div class="channel-title">X (@TrifactorMacro)</div>
+                <div class="channel-desc">Monthly plumbing threads, mortgage-curve maps, and country breakdowns.</div>
+                <div class="channel-url">x.com/TrifactorMacro →</div>
+              </a>
+            </div>
+          </section>
+
+          <footer>
+            <strong>Educational Research &amp; Scope Disclosure:</strong> Trifactor Macro publishes systematic European housing macro-plumbing telemetry strictly for educational and informational research. Nothing on this site constitutes financial, mortgage, legal, tax, or real-estate advice. All outputs are bank-agnostic, portal-agnostic, and generated mechanically from keyless public central-bank and statistical agency data.
+          </footer>
+        `;
+
+        // Wire Header Buttons
+        document.getElementById("copyShaBtn").addEventListener("click", () => {
+          copyText(meta.sha256 || "", "Head SHA-256 copied");
+        });
+        document.getElementById("copyProofBtn").addEventListener("click", () => {
+          const line = `Trifactor Macro EU26 Housing (${meta.latest_ecb_month || "—"}) | Freeze Breadth: ${fmtNum(sum.freeze_breadth_pct, 1)}% (${sum.green || 0} GREEN / ${sum.orange_soft_freeze || 0} ORANGE / ${sum.deep_red_freeze || 0} DEEP RED) | SHA-256: ${meta.sha256 || "GENESIS"} | https://trifactor-macro.github.io/housing/`;
+          copyText(line, "EU26 proof citation copied");
+        });
+        document.getElementById("verifyBtn").addEventListener("click", () => {
+          const box = document.getElementById("verifyReceipt");
+          const btn = document.getElementById("verifyBtn");
+          if (STATE.verifyOpen) {
+            STATE.verifyOpen = false;
+            box.classList.remove("open");
+            btn.textContent = "Verify Chain";
+          } else {
+            runChainVerification();
+          }
+        });
+
+        // Wire Country Selector & Loan Calculator
+        document.getElementById("countrySelect").addEventListener("change", e => {
+          STATE.selectedCc = e.target.value;
+          renderCountryCard();
+          renderHeatmap();
+        });
+        document.getElementById("loanAmountInput").addEventListener("input", e => {
+          STATE.loanAmount = Math.max(0, Number(e.target.value) || 0);
+          renderCountryCard();
+        });
+        document.getElementById("loanYearsSelect").addEventListener("change", e => {
+          STATE.loanYears = Number(e.target.value) || 25;
+          renderCountryCard();
+        });
+
+        // Wire Heatmap Filters
+        document.querySelectorAll("#heatmapFilters button").forEach(btn => {
+          btn.addEventListener("click", () => {
+            STATE.heatmapFilter = btn.dataset.filter;
+            document.querySelectorAll("#heatmapFilters button").forEach(b => b.classList.toggle("active-filter", b === btn));
+            renderHeatmap();
+          });
+        });
+
+        // Wire Ledger Filters
+        document.getElementById("ledgerFilterQtr").addEventListener("change", e => {
+          STATE.ledgerFilterQtr = e.target.value;
+          STATE.ledgerVisible = 8;
+          renderLedgerRows();
+        });
+        document.getElementById("ledgerFilterTier").addEventListener("change", e => {
+          STATE.ledgerFilterTier = e.target.value;
+          STATE.ledgerVisible = 8;
+          renderLedgerRows();
+        });
+
+        renderCountryCard();
+        renderHeatmap();
+        renderLedgerRows();
+      }
+
+      async function init() {
+        try {
+          const res = await fetch("./telemetry.json", { cache: "no-store" });
+          if (!res.ok) {
+            renderAwaiting(`HTTP ${res.status} — waiting for monthly pipeline push`);
+            return;
+          }
+          const data = await res.json();
+          if (!data || !data.meta || !Array.isArray(data.countries)) {
+            renderAwaiting("Invalid telemetry payload structure");
+            return;
+          }
+          renderApp(data);
+        } catch (err) {
+          renderAwaiting("telemetry.json not yet published");
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
