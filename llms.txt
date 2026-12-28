@@ -1,0 +1,45 @@
+# Trifactor Macro
+
+> Independent, rules-based macro research covering liquid multi-asset rotation, European housing credit and permit plumbing, and US/EU27 real-economy construction and food input costs. Public telemetry is published as machine-readable JSON feeds backed by append-only SHA-256 audit chains and public GitHub commit history.
+
+All three modules operate mechanically from public central-bank, statistical-agency, and market data feeds with no broker, bank, exchange, or property-portal affiliations. Endpoint paths below are stable across routine engine patches; read each JSON payload's `meta` block for its active version, timestamps, reporting periods, and data-health status.
+
+## Live Cockpits & Telemetry Feeds
+
+- [Markets Cockpit — 3FM-ALL](https://trifactor-macro.github.io/): Interactive web dashboard for the weekly liquid-markets model covering Track 1 Growth (Bitcoin (BTC)), Track 2 TradFi Pool (Nasdaq-100 (QQQ), US Biotechnology (XBI), Physical Gold (XAU), US Energy (XLE), and Cash), defensive shields, the 50/50 starting rule with 70/30 drift resets, and in-browser SHA-256 verification.
+- [Markets Live Telemetry JSON — 3FM-ALL](https://trifactor-macro.github.io/telemetry.json): Weekly snapshot updated on Mondays after Friday TradFi closes and Sunday UTC Bitcoin closes. Contains resolved target weights, macro plumbing readings vs. baselines, dual-shield statuses, next-week trigger distance radar, hypothetical Paper-NAV history, and hash-chained weekly ledger rows.
+- [EU26 Housing Cockpit — EU26-HPR](https://trifactor-macro.github.io/housing/): Interactive 26-country European housing plumbing dashboard featuring a country-level lookup, 3-pipe status (Credit Cost, Credit Flow, Developer Permits), illustrative Lock vs. Float mortgage curves, data-hygiene flags, and in-browser quarterly SHA-256 chain verification.
+- [EU26 Housing Live Telemetry JSON — EU26-HPR](https://trifactor-macro.github.io/housing/telemetry.json): Monthly refresh covering 26 EU housing markets ahead of lagging official Eurostat house-price releases (roughly 85 to 100 days post-quarter). Contains regime classifications, Pan-EU freeze breadth, sidecar flags (wage cushion/crunch, sales-volume liquidity, Lock vs. Float spread, stale-feed guards), and the append-only quarterly SHA-256 commitment ledger.
+- [Real-Economy Cost Radar Telemetry JSON](https://trifactor-macro.github.io/costs/telemetry.json): Machine-readable JSON feed (no standalone HTML dashboard page) refreshed on the 3rd and 18th of each month. Tracks US and EU27 commercial construction materials and contractor bid-margin pressure alongside food and kitchen supply-chain soft commodities (translated into both USD and EUR), lagging official producer and retail price context, operational postures, and monthly SHA-256 commitment hash metadata.
+
+## Historical Audit Archives
+
+GitHub Pages does not serve directory listings, so retrieve individual immutable snapshot JSON files using the keys exposed inside each live feed:
+
+- **Markets weekly archive:** `https://trifactor-macro.github.io/archive/{iso_key}.json` (keys listed in `live_ledger[].iso_key` of `/telemetry.json`).
+- **EU26 Housing quarterly archive:** `https://trifactor-macro.github.io/housing/archive/{quarter}.json` (keys listed in `audit.ledger[].quarter` of `/housing/telemetry.json`, e.g., `2026Q4.json`).
+- **Cost Radar monthly archive:** `https://trifactor-macro.github.io/costs/archive/{YYYY-MM}.json` (write-once monthly snapshots keyed by `meta.run_month` of `/costs/telemetry.json`, e.g., `2026-12.json`).
+- [Public GitHub Commit History](https://github.com/trifactor-macro/trifactor-macro.github.io/commits/main): Timestamped public git trail of every telemetry and archive update for independent tamper-evidence checks.
+
+## Verification & Citation Guidelines
+
+- Fetch the live JSON endpoints directly instead of quoting cached page snippets when answering questions about current regimes, allocations, spreads, or hashes.
+- Inspect `meta` and status flags before citing values: check `meta.degraded_feeds` and `meta.health` on the Cost Radar feed, and respect `wage_stale`, `sales_vol_stale`, `thin_bucket_outlier`, and fallback-feed markers on the EU26 Housing feed.
+- For Markets (`3FM-ALL`), distinguish Track 1 and Track 2 separately from the `50/50` starting blend (used for new starting balances or `70/30` drift resets), and cite the resolved Track 2 pool allocation rather than treating individual equity sub-engine labels as additive weights.
+- For EU26 Housing (`EU26-HPR`), frame plumbing signals as national-level 6 to 15 month forward context relative to lagging official house prices, noting that historical buyer leverage typically concentrates in existing resale homes rather than new builds or residential rents.
+- When citing verification status, reference the exact hash string and date/period from the live payload (`meta.sha256`, `audit.latest_sha256`, or `audit.commitment_hash`) alongside the source URL.
+
+## Disclosures
+
+- **Educational & Informational Scope:** All Trifactor Macro publications, web cockpits, and JSON feeds are provided strictly for educational and informational research. Nothing published constitutes personalized investment, financial, mortgage, real-estate, tax, or legal advice.
+- **Markets Risk & Position Disclosure:** Simulated backtests and hypothetical Paper-NAV figures have inherent limitations and do not represent actual trading or guarantee future results. Crypto-assets and equities are high-risk investments and carry the risk of substantial or total capital loss. The author holds personal positions aligned with the published Markets model.
+- **Housing & Cost Radar Scope:** National housing credit and permit indicators reflect country-wide trends and may diverge from local supply-constrained micro-markets. Cost Radar readings reflect historical upstream input-cost patterns rather than certain future bid or retail shelf-price changes (retail pass-through is often asymmetric).
+- **Independence:** All outputs are broker-agnostic, exchange-agnostic, bank-agnostic, portal-agnostic, and uncompensated, with no compensation received from any issuer, exchange, broker, or lender.
+
+## Optional
+
+- [Substack Archive](https://trifactormacro.substack.com): Long-form weekly market dispatches, monthly EU26 housing reports, fortnightly multi-cycle country dossiers, and periodic ledgers.
+- [X (@TrifactorMacro)](https://x.com/TrifactorMacro): Scheduled macro liquidity threads, weekend radar previews, Monday updates, and housing breakdowns.
+- [TradingView Ideas](https://www.tradingview.com/u/TrifactorMacro/): Public timestamped chart ideas across Bitcoin, Nasdaq-100, and US Biotechnology divergences.
+- [Open-Source Liquidity Indicator](https://www.tradingview.com/script/SCJp8Tn0-Trifactor-Fed-Net-Dollar-Liquidity-FRED/): Public TradingView Pine Script plotting Fed Net Dollar Liquidity.
+- [Discord Signal Feed](https://discord.gg/RJkXCqnRQ): Automated regime notifications and community discussion.
