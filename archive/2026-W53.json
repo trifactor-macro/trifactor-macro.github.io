@@ -1,0 +1,193 @@
+{
+  "meta": {
+    "schema_version": "2.0",
+    "system_version": "3FM-ALL v1.1-B",
+    "hash_algorithm": "SHA-256-ROW-CHAIN-V1",
+    "genesis_anchor": "GENESIS_3FM_ALL_V1_1_B",
+    "execution_week": "Week 53, 2026",
+    "iso_key": "2026-W53",
+    "monday_execution_date": "2026-12-28",
+    "locked_friday_close": "2026-12-25",
+    "locked_sunday_close": "2026-12-27",
+    "effective_tradfi_close_date": "2026-12-24",
+    "nyse_friday_holiday": "Christmas Day",
+    "benchmark_label": "S&P 500 (SPY)",
+    "benchmark_ticker": "SPY",
+    "weeks_tracked": 4,
+    "generated_utc": "2026-12-29T18:17:21Z",
+    "public_repo": "trifactor-macro/trifactor-macro.github.io",
+    "commits_url": "https://github.com/trifactor-macro/trifactor-macro.github.io/commits/main",
+    "prev_sha256": "167cfa2b0fc50c2b87ed8c4b697fc2a92ea066c0e1664e33985bb840d8a1482b",
+    "sha256": "cc62a35db755407a0af823404f6bc99cae343815faea12a43ba855812ce1db40",
+    "snapshot_sha256": "57072c15e7cd7e37271d81ab74268b66faef7404c2fec39cbac2e7454b791fd2"
+  },
+  "macro_pillars": {
+    "net_liquidity_t": 5.8568,
+    "net_liquidity_baseline_t": 5.8335,
+    "net_liquidity_spread_b": 23.38,
+    "net_liquidity_spread_pct": 0.4009,
+    "net_liquidity_wow_b": -42.7,
+    "net_liquidity_wow_pct": -0.7237,
+    "tap_open": true,
+    "macro_regime_note": "Circulating liquidity sits above its Macro Liquidity Baseline, keeping risk-on eligibility open.",
+    "dxy": 106.06,
+    "dxy_baseline": 101.88,
+    "dxy_direction": "RISING",
+    "us10y": 5.028,
+    "us10y_baseline": 4.929,
+    "us10y_direction": "RISING",
+    "gold_close": 3646.7,
+    "gold_baseline": 4392.88
+  },
+  "dual_shields": {
+    "stagflation_xle_active": true,
+    "stagflation_xle_streak": 1,
+    "stagflation_xle_note": "Active defensive rotation: splits defensive sanctuary sleeves 50/50 between Physical Gold and US Energy.",
+    "sanctuary_cash_active": true,
+    "sanctuary_cash_streak": 16,
+    "sanctuary_cash_note": "Gold sits below its Sanctuary Trend Baseline, splitting defensive Gold weight 50/50 into Cash.",
+    "resolved_sanctuary_mix": "25% Gold (XAU) / 50% US Energy (XLE) / 25% Cash"
+  },
+  "track_1_growth": {
+    "signal_name": "Signal 1 \u2014 Value Expansion",
+    "action": "HOLD",
+    "streak_weeks": 3,
+    "volatility_mode": "Fast Track",
+    "pending_confirmation": false,
+    "btc_close": 49249.08,
+    "btc_gold_ratio": 13.5051,
+    "btc_gold_baseline": 16.2563,
+    "undervalued": true,
+    "momentum_positive": false,
+    "weights": {
+      "BTC": 100.0,
+      "XAU": 0.0,
+      "Cash": 0.0
+    },
+    "causal_note": "The liquidity tap is open and Bitcoin trades below its valuation baseline against Gold, unlocking full Value Expansion (100% BTC)."
+  },
+  "track_2_tradfi": {
+    "pool_mode": "Active-100 Absorption (100% XBI \u2014 Biotech Absorbs Tech)",
+    "action": "HOLD",
+    "qqq_signal": "Soft Exit \u2014 Circuit Breaker",
+    "qqq_streak": 3,
+    "qqq_close": 680.84,
+    "xbi_signal": "Signal 2 \u2014 Trend Ride",
+    "xbi_streak": 3,
+    "xbi_close": 157.14,
+    "xle_close": 62.08,
+    "xbi_divergent": true,
+    "weights": {
+      "QQQ": 0.0,
+      "XBI": 100.0,
+      "XAU": 0.0,
+      "XLE": 0.0,
+      "Cash": 0.0
+    },
+    "causal_note": "Under an open liquidity tap, Tech broke price momentum into Soft Exit while Biotech kept positive momentum in full expansion. Active-100 Absorption routes 100% of the TradFi pool into Biotech so equity capital stays productive instead of sitting idle."
+  },
+  "balanced_50_50": {
+    "starting_blend": {
+      "BTC": 50.0,
+      "XBI": 50.0
+    },
+    "starting_blend_line": "50% BTC | 50% XBI",
+    "drift_reset_triggered": false,
+    "drift_reset_applied": false,
+    "track_1_sleeve_pct": 51.62,
+    "track_2_sleeve_pct": 48.38
+  },
+  "trigger_radar": [
+    {
+      "asset": "Bitcoin (BTC)",
+      "rule": "Hard-Money Valuation Baseline",
+      "horizon": "Next Sunday 23:59 UTC",
+      "trigger_price": 58933.2,
+      "distance_pct": 19.66,
+      "impact": "Close at/above $58,933 (+19.7%): Shifts from Value (Signal 1) to Extended Zone (Signal 2)"
+    },
+    {
+      "asset": "Bitcoin (BTC)",
+      "rule": "Price Momentum Circuit Breaker",
+      "horizon": "Next Sunday 23:59 UTC",
+      "trigger_price": 46390.51,
+      "distance_pct": -5.8,
+      "impact": "Close at/below $46,391 (-5.8%): Triggers Soft Exit Circuit Breaker if extended (40% BTC / 60% Cash)"
+    },
+    {
+      "asset": "Nasdaq-100 (QQQ)",
+      "rule": "Price Momentum Filter",
+      "horizon": "Next Friday 17:00 EST",
+      "trigger_price": 751.27,
+      "distance_pct": 10.34,
+      "impact": "Close above $751.27 restores full QQQ risk-on."
+    },
+    {
+      "asset": "Nasdaq-100 (QQQ)",
+      "rule": "Relative Valuation Baseline",
+      "horizon": "Next Friday 17:00 EST",
+      "trigger_price": 565.43,
+      "distance_pct": -16.95,
+      "impact": "Close below $565.43 (-17.0%): Enters Deep Value Zone vs. Gold"
+    },
+    {
+      "asset": "US Biotechnology (XBI)",
+      "rule": "Price Momentum Filter",
+      "horizon": "Next Friday 17:00 EST",
+      "trigger_price": 152.21,
+      "distance_pct": -3.14,
+      "impact": "Close at/below $152.21 triggers Momentum Exit (0% XBI)."
+    },
+    {
+      "asset": "US Biotechnology (XBI)",
+      "rule": "Relative Valuation Baseline",
+      "horizon": "Next Friday 17:00 EST",
+      "trigger_price": 127.34,
+      "distance_pct": -18.96,
+      "impact": "Close below $127.34 (-19.0%): Enters Deep Value Zone vs. Gold"
+    },
+    {
+      "asset": "Physical Gold (XAU)",
+      "rule": "Sanctuary Cash Shield Baseline",
+      "horizon": "Next Friday 17:00 EST",
+      "trigger_price": 4394.13,
+      "distance_pct": 20.5,
+      "impact": "Close at/above $4,394.13 restores full Gold sanctuary weight."
+    },
+    {
+      "asset": "US Energy (XLE)",
+      "rule": "Stagflation Shield Momentum",
+      "horizon": "Next Friday 17:00 EST",
+      "trigger_price": 62.91,
+      "distance_pct": 1.34,
+      "impact": "Close above $62.91 restores positive Energy momentum."
+    },
+    {
+      "asset": "US Energy (XLE)",
+      "rule": "Stagflation Shield Relative Strength",
+      "horizon": "Next Friday 17:00 EST",
+      "trigger_price": 55.88,
+      "distance_pct": -9.98,
+      "impact": "Close below $55.88 drops XLE/Gold relative strength below baseline."
+    }
+  ],
+  "ledger_row": {
+    "week": "Week 53, 2026",
+    "iso_key": "2026-W53",
+    "monday_date": "2026-12-28",
+    "locked_friday_close": "2026-12-25",
+    "locked_sunday_close": "2026-12-27",
+    "track_1": "100% BTC",
+    "track_2": "100% XBI",
+    "blend_50_50": "50% BTC | 50% XBI",
+    "t1_action": "HOLD",
+    "t2_action": "HOLD",
+    "shields": "XLE ON | Cash ON",
+    "nav_track_1": 103.3768,
+    "nav_track_2": 96.8918,
+    "nav_balanced": 100.1343,
+    "nav_spy": 101.6687,
+    "prev_sha256": "167cfa2b0fc50c2b87ed8c4b697fc2a92ea066c0e1664e33985bb840d8a1482b",
+    "sha256": "cc62a35db755407a0af823404f6bc99cae343815faea12a43ba855812ce1db40"
+  }
+}
