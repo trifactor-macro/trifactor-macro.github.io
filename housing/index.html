@@ -848,7 +848,6 @@
               <a class="btn" href="https://trifactormacro.substack.com" target="_blank" rel="noopener">Substack Archive</a>
               <a class="btn" href="https://t.me/trifactormacro" target="_blank" rel="noopener">Telegram</a>
               <a class="btn" href="https://x.com/TrifactorMacro" target="_blank" rel="noopener">X (@TrifactorMacro)</a>
-              <a class="btn" href="https://github.com/trifactor-macro/trifactor-macro.github.io/commits/main" target="_blank" rel="noopener">GitHub Audit Log</a>
             </div>
           </section>
         `;
@@ -860,7 +859,6 @@
         const meta = d.meta || {};
         const ledger = audit.ledger || [];
         const genesis = meta.genesis_anchor || "GENESIS_EU26_HPR_V1_2";
-        const commitsUrl = meta.commits_url || "https://github.com/trifactor-macro/trifactor-macro.github.io/commits/main";
 
         let ok = true;
         let statusLine = "";
@@ -910,7 +908,6 @@
               <div><strong>Algorithm:</strong> ${esc(meta.hash_algorithm || "SHA-256-ROW-CHAIN-V1")} | <strong>Genesis:</strong> ${esc(genesis)}</div>
               <div><strong>Head SHA-256:</strong> ${esc(audit.latest_sha256 || meta.sha256 || genesis)}</div>
               <div><strong>Locked Rows:</strong> ${ledger.length} | <strong>Graded Rows:</strong> ${audit.graded_rows || 0} | <strong>First Maturity:</strong> ${esc(audit.first_maturity_quarter || meta.first_maturity_quarter || "2028Q1")}</div>
-              <div style="margin-top:4px;"><a href="${esc(commitsUrl)}" target="_blank" rel="noopener">Inspect GitHub Commit History →</a></div>
             </div>
           `;
           box.classList.add("open");
@@ -1339,7 +1336,7 @@
             </div>
 
             <div class="sha-explainer">
-              <strong>Tamper-Evident Quarterly Ledger:</strong> Monthly early-warning reads update this live heatmap every month, while finalized quarterly regimes lock permanently into an append-only SHA-256 hash chain graded 15 months later against official inflation-adjusted house prices.
+              <strong>Tamper-Evident Track Record:</strong> This map updates every month as an early warning. At the end of each quarter, every country's rating is permanently sealed with a digital fingerprint (SHA-256) so past calls can never be edited, and we grade them 15 months later against official house prices.
             </div>
 
             <div class="action-row">
