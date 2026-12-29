@@ -7,6 +7,7 @@
   <meta name="description" content="Track the bank credit and developer permit plumbing that moves European housing 6 to 15 months before official Eurostat house prices print. 26 EU markets, Lock vs. Float mortgage curves, and SHA-256 verified quarterly ledger." />
   <link rel="canonical" href="https://trifactor-macro.github.io/housing/" />
   <meta name="theme-color" content="#0B0F15" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230F1F1C' stroke='%2310B981' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='%2310B981' font-family='monospace' font-weight='800' font-size='20'%3E3FM%3C/text%3E%3C/svg%3E" />
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
@@ -15,6 +16,8 @@
   <meta property="og:title" content="Trifactor Macro — EU26 Housing Plumbing Radar" />
   <meta property="og:description" content="Track the credit and permit plumbing that moves European housing 6 to 15 months before official prices print. Live 26-country heatmap, Lock vs. Float curves, and SHA-256 ledger." />
   <meta property="og:image" content="https://trifactor-macro.github.io/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,6 +25,17 @@
   <meta name="twitter:title" content="Trifactor Macro — EU26 Housing Plumbing Radar" />
   <meta name="twitter:description" content="26 EU housing markets tracked via keyless central-bank credit and permit plumbing ahead of lagging official house prices." />
   <meta name="twitter:image" content="https://trifactor-macro.github.io/og-preview.png" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Trifactor Macro — EU26 Housing Plumbing Radar",
+    "url": "https://trifactor-macro.github.io/housing/",
+    "description": "Keyless European bank credit, developer permit, and Lock vs. Float mortgage-curve radar across 26 EU housing markets with a SHA-256 verified quarterly ledger."
+  }
+  </script>
 
   <style>
     :root {
@@ -70,7 +84,7 @@
       gap: 18px;
     }
 
-    /* Unified 2-Tab Top Navigation */
+    /* Unified 3-Tab Top Navigation */
     .nav-tabs {
       display: inline-flex;
       gap: 6px;
@@ -87,13 +101,14 @@
       font-weight: 600;
       padding: 7px 13px;
       border-radius: 9px;
+      border: 1px solid transparent;
       color: var(--muted);
       transition: background 0.15s ease, color 0.15s ease;
     }
     .nav-tab:hover { color: var(--text); text-decoration: none; background: var(--elev); }
     .nav-tab.active {
       background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-color: rgba(16, 185, 129, 0.45);
       color: #34D399;
     }
 
@@ -182,6 +197,16 @@
     }
     .sha-explainer strong { color: var(--text); }
 
+    .inline-disclaimer {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 10px 0 0;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      line-height: 1.45;
+    }
+    .inline-disclaimer strong { color: var(--text); }
+
     .action-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .btn {
       appearance: none;
@@ -254,12 +279,23 @@
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 960px) {
+      .channels-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 900px) {
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 720px) {
       .grid-2, .grid-4, .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .channels-grid { grid-template-columns: 1fr; }
     }
 
     /* Form Controls */
@@ -299,6 +335,12 @@
       gap: 12px;
       flex-wrap: wrap;
       margin-bottom: 12px;
+    }
+    .country-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .country-title { font-size: 20px; font-weight: 700; margin: 0 0 4px; }
     .pipe-strip {
@@ -441,7 +483,7 @@
       padding: 12px 14px;
       font-size: 13px;
       color: var(--muted);
-      margin: 12px 0 14px;
+      margin: 12px 0 8px;
     }
     .maturity-banner strong { color: var(--text); }
 
@@ -643,6 +685,17 @@
         }
       }
 
+      function updateCountryUrl(cc) {
+        if (!cc) return;
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set("cc", cc);
+          window.history.replaceState(null, "", url.toString());
+        } catch (e) {
+          // Ignore on restricted origins
+        }
+      }
+
       // Exact Python-parity canonical normalization for SHA-256-ROW-CHAIN-V1
       function canonicalNormalize(val) {
         if (val === null || val === undefined) return null;
@@ -676,15 +729,19 @@
         return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
       }
 
+      function isFiniteVal(v) {
+        if (v === null || v === undefined || v === "") return false;
+        return Number.isFinite(Number(v));
+      }
+
       function fmtNum(v, dec) {
-        const n = Number(v);
-        if (!Number.isFinite(n)) return "—";
-        return n.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+        if (!isFiniteVal(v)) return "—";
+        return Number(v).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
       }
 
       function fmtSigned(v, dec, suffix) {
+        if (!isFiniteVal(v)) return "—";
         const n = Number(v);
-        if (!Number.isFinite(n)) return "—";
         return (n > 0 ? "+" : "") + fmtNum(n, dec) + (suffix || "");
       }
 
@@ -738,7 +795,7 @@
         const t = c.tier;
         const wb = sc.wage_badge;
         const cl = sc.curve_label;
-        const sp = sc.lock_float_spread;
+        const sp = isFiniteVal(sc.lock_float_spread) ? Number(sc.lock_float_spread) : null;
 
         let buyer = "";
         let seller = "";
@@ -754,16 +811,16 @@
           buyer = "Soft Freeze acts as a stagnation brake where real prices typically flatten. Walk away from urgency tactics and test 3% to 8% under-ask offers on existing resale apartments" + (wb === "AFFORDABILITY_WATCH" ? " — weak nominal wage growth puts this market on Affordability Watch." : ".");
           seller = "High risk of overpricing off lagging local headlines. Price sharply from Day 1 before financed buyer traffic thins further.";
         } else {
-          buyer = "Deep Freeze delivers peak buyer leverage on existing resale apartments." + (wb === "AFFORDABILITY_CRUNCH" || sc.liquidity_dry_up ? " Active Affordability Crunch or Liquidity Dry-Up confirms outright nominal discount pressure; test 8% to 15% under-ask offers with financing contingencies." : " Fast paycheck growth currently cushions nominal sticker prices, so expect real-term erosion and selective resale concessions rather than deep immediate cuts.");
+          buyer = "Deep Freeze generally offers the widest buyer leverage on existing resale apartments." + (wb === "AFFORDABILITY_CRUNCH" || sc.liquidity_dry_up ? " Active Affordability Crunch or Liquidity Dry-Up confirms outright nominal discount pressure; test 8% to 15% under-ask offers with financing contingencies." : " Fast paycheck growth currently cushions nominal sticker prices, so expect real-term erosion and selective resale concessions rather than deep immediate cuts.");
           seller = "Avoid chasing the market down in slow incremental cuts. Price competitively upfront to capture scarce financed buyers; new-build sellers typically rely on value perks rather than list cuts.";
         }
 
-        if (cl === "LOCK_FAVORED" && sp != null) {
+        if (cl === "LOCK_FAVORED" && sp !== null) {
           borrower = `Inverted mortgage curve (${fmtSigned(sp, 2, " pp")}): banks currently price long-term fixed mortgages below floating rates, removing reset risk at a discount.`;
-        } else if (cl === "FLAT" && sp != null) {
+        } else if (cl === "FLAT" && sp !== null) {
           borrower = `Flat mortgage curve (${fmtSigned(sp, 2, " pp")}): long-term rate certainty carries minimal upfront cost compared to floating.`;
-        } else if (cl === "STEEP_FLOAT_DISC" && sp != null) {
-          borrower = `Steep float-discount curve (${fmtSigned(sp, 2, " pp")}): floating offers lower upfront monthly payments, but borrowers must stress-test household budgets against future rate resets.`;
+        } else if (cl === "STEEP_FLOAT_DISC" && sp !== null) {
+          borrower = `Steep float-discount curve (${fmtSigned(sp, 2, " pp")}): floating offers lower upfront monthly payments, but borrowers should stress-test household budgets against future rate resets.`;
         } else if (cl === "THIN_BUCKET_GUARD") {
           borrower = "Long-fixation spread is suppressed by the thin-bucket outlier guard due to niche long-fix loan volume. Compare local bank offers directly across standard fixation terms.";
         } else {
@@ -776,17 +833,21 @@
       function renderAwaiting(reason) {
         document.getElementById("app").innerHTML = `
           <section class="awaiting-box">
-            <div class="nav-tabs" style="margin-bottom:18px;">
+            <nav class="nav-tabs" aria-label="Trifactor Macro Modules" style="margin-bottom:18px;">
               <a class="nav-tab" href="../">Markets (3FM-ALL)</a>
               <a class="nav-tab active" href="./">EU26 Housing</a>
-            </div>
+              <a class="nav-tab" href="../costs/">Cost Radar</a>
+            </nav>
             <div class="eyebrow">TRIFACTOR MACRO • EU26-HPR v1.2</div>
             <h2>Awaiting First EU26 Housing Telemetry Push</h2>
             <p>The headless monthly pipeline ingests keyless ECB mortgage rates, FX-adjusted credit flows, and Eurostat permits and publishes gray-box telemetry to <span class="mono">housing/telemetry.json</span>.</p>
             <p class="mono" style="font-size:12px;color:#64748B;">Status: ${esc(reason || "telemetry.json not yet published")}</p>
             <div style="margin-top:16px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
               <a class="btn btn-primary" href="../">Open Markets Cockpit</a>
+              <a class="btn" href="../costs/">Cost Radar</a>
               <a class="btn" href="https://trifactormacro.substack.com" target="_blank" rel="noopener">Substack Archive</a>
+              <a class="btn" href="https://t.me/trifactormacro" target="_blank" rel="noopener">Telegram</a>
+              <a class="btn" href="https://x.com/TrifactorMacro" target="_blank" rel="noopener">X (@TrifactorMacro)</a>
               <a class="btn" href="https://github.com/trifactor-macro/trifactor-macro.github.io/commits/main" target="_blank" rel="noopener">GitHub Audit Log</a>
             </div>
           </section>
@@ -878,9 +939,9 @@
         const wb = wageBadgeMeta(sc.wage_badge);
         const pb = buildGroundPlaybook(c);
 
-        // Illustrative Lock vs Float EUR/month impact
+        // Illustrative Lock vs Float EUR/month impact (strictly guarded against null/empty -> 0)
         let mortgageBoxHtml = "";
-        if (sc.lock_float_spread != null && Number.isFinite(Number(c.mir_rate))) {
+        if (isFiniteVal(sc.lock_float_spread) && isFiniteVal(c.mir_rate)) {
           const baseRate = Number(c.mir_rate);
           const spread = Number(sc.lock_float_spread);
           const floatEst = Math.max(0.5, baseRate - spread / 2);
@@ -898,14 +959,14 @@
             <div class="mortgage-impact-box">
               <strong>Illustrative Lock vs. Float Impact (€${fmtNum(STATE.loanAmount, 0)} / ${STATE.loanYears}Y):</strong>
               Spread <span class="mono">${fmtSigned(spread, 2, " pp")}</span> (${esc(cb.txt)}). ${verdict}
-              <span style="display:block;font-size:11.5px;margin-top:4px;">Educational bank-agnostic illustration derived strictly from national central-bank average fixation spreads.</span>
+              <span style="display:block;font-size:11.5px;margin-top:4px;">Educational bank-agnostic illustration derived strictly from national central-bank average fixation spreads — not a loan quote, bank offer, or mortgage advice, and not predictive of future rate resets.</span>
             </div>
           `;
         } else {
           mortgageBoxHtml = `
             <div class="mortgage-impact-box">
               <strong>Lock vs. Float Mortgage Curve:</strong> ${esc(cb.txt)}.
-              ${sc.thin_bucket_outlier ? "Suppressed by the thin-bucket outlier guard to prevent niche long-fixation loan volumes from distorting comparisons." : "Long-fixation spread is currently unavailable for this country."}
+              ${sc.thin_bucket_outlier ? "Suppressed by the thin-bucket outlier guard to prevent niche long-fixation loan volumes from distorting comparisons." : "Complete rate and long-fixation spread data are currently unavailable for this country."}
             </div>
           `;
         }
@@ -919,10 +980,15 @@
 
         const wageValStr = sc.wage_stale
           ? `STALE (${esc(sc.wage_qtr || "—")})`
-          : (sc.wage_yoy != null ? `${fmtSigned(sc.wage_yoy, 1, "%")} (${esc(sc.wage_qtr || "—")})` : "Unavailable");
+          : (isFiniteVal(sc.wage_yoy) ? `${fmtSigned(sc.wage_yoy, 1, "%")} (${esc(sc.wage_qtr || "—")})` : "Unavailable");
         const volValStr = sc.sales_vol_stale
           ? "STALE"
-          : (sc.sales_vol_yoy != null ? fmtSigned(sc.sales_vol_yoy, 1, "%") : "Not Reported");
+          : (isFiniteVal(sc.sales_vol_yoy) ? fmtSigned(sc.sales_vol_yoy, 1, "%") : "Not Reported");
+
+        const mirStr = isFiniteVal(c.mir_rate) ? `${fmtNum(c.mir_rate, 2)}%` : "Unavailable";
+        const bsiStr = isFiniteVal(c.bsi_yoy) ? fmtSigned(c.bsi_yoy, 1, "%") : "Unavailable";
+        const hpiStr = isFiniteVal(c.stale_hpi_yoy) ? fmtSigned(c.stale_hpi_yoy, 1, "%") : "Unavailable";
+        const spreadStr = isFiniteVal(sc.lock_float_spread) ? fmtSigned(sc.lock_float_spread, 2, " pp") : esc(cb.txt);
 
         container.innerHTML = `
           <div class="country-head">
@@ -930,7 +996,10 @@
               <div class="country-title">${esc(c.name)} <span class="mono" style="color:var(--muted);font-size:16px;">(${esc(c.cc)})</span></div>
               <div class="sub">Structural Mortgage DNA: <strong style="color:var(--text);">${esc(c.mortgage_dna)}</strong> (neutral rate-transmission context) • Trigger Radar: <strong style="color:var(--text);">${esc(c.proximity_note || "—")}</strong></div>
             </div>
-            <span class="pill ${tierPillClass(c.tier)}" style="font-size:13px;padding:6px 12px;">${esc(c.tier_label || c.tier)}</span>
+            <div class="country-head-actions">
+              <button type="button" class="btn btn-sm" id="copyCountryLinkBtn">Copy Link</button>
+              <span class="pill ${tierPillClass(c.tier)}" style="font-size:13px;padding:6px 12px;">${esc(c.tier_label || c.tier)}</span>
+            </div>
           </div>
 
           ${flags.length ? `<div class="pill-row">${flags.join("")}</div>` : ``}
@@ -953,15 +1022,15 @@
           <div class="metrics-grid">
             <div class="mini-cell">
               <div class="mini-k">Bank Mortgage Rate (${esc(c.mir_month || "—")})</div>
-              <div class="mini-v">${fmtNum(c.mir_rate, 2)}%</div>
+              <div class="mini-v">${mirStr}</div>
             </div>
             <div class="mini-cell">
               <div class="mini-k">Credit Flow YoY (${esc(c.bsi_month || "—")})</div>
-              <div class="mini-v">${fmtSigned(c.bsi_yoy, 1, "%")}</div>
+              <div class="mini-v">${bsiStr}</div>
             </div>
             <div class="mini-cell">
               <div class="mini-k">Lagging Official HPI (${esc(c.stale_hpi_qtr || "—")})</div>
-              <div class="mini-v">${c.stale_hpi_yoy != null ? fmtSigned(c.stale_hpi_yoy, 1, "%") : "Unavailable"}</div>
+              <div class="mini-v">${hpiStr}</div>
             </div>
             <div class="mini-cell">
               <div class="mini-k">Nominal Wage YoY</div>
@@ -973,7 +1042,7 @@
             </div>
             <div class="mini-cell">
               <div class="mini-k">Lock vs. Float Spread</div>
-              <div class="mini-v">${sc.lock_float_spread != null ? fmtSigned(sc.lock_float_spread, 2, " pp") : esc(cb.txt)}</div>
+              <div class="mini-v">${spreadStr}</div>
             </div>
           </div>
 
@@ -984,8 +1053,16 @@
             <div class="playbook-card"><strong>For Sellers</strong>${esc(pb.seller)}</div>
             <div class="playbook-card"><strong>For Borrowers (Lock vs. Float)</strong>${esc(pb.borrower)}</div>
           </div>
-          <p class="sub" style="margin-top:10px;font-size:11.5px;">Note: National plumbing tracks the country-wide credit tide while supply-constrained capital-city micro-markets can diverge. Buyer leverage concentrates in existing resale dwellings; credit freezes do not lower residential rents.</p>
+          <p class="sub" style="margin-top:10px;font-size:11.5px;">Note: National plumbing tracks the country-wide credit tide while supply-constrained capital-city micro-markets can diverge. Buyer leverage generally concentrates in existing resale dwellings; credit freezes typically do not lower residential rents.</p>
         `;
+
+        const linkBtn = document.getElementById("copyCountryLinkBtn");
+        if (linkBtn) {
+          linkBtn.addEventListener("click", () => {
+            const deepUrl = `https://trifactor-macro.github.io/housing/?cc=${encodeURIComponent(c.cc)}`;
+            copyText(deepUrl, `${c.name} (${c.cc}) link copied`);
+          });
+        }
       }
 
       function renderHeatmap() {
@@ -1016,7 +1093,10 @@
           else if (sc.wage_badge === "AFFORDABILITY_WATCH") tags.push(`<span class="hm-tag">WATCH</span>`);
           else if (sc.wage_badge === "WAGE_CUSHIONED") tags.push(`<span class="hm-tag green">CUSHION</span>`);
           if (sc.liquidity_dry_up) tags.push(`<span class="hm-tag red">DRY-UP</span>`);
-          if (sc.lock_float_spread != null && sc.lock_float_spread < -0.25) tags.push(`<span class="hm-tag green">LOCK</span>`);
+          if (isFiniteVal(sc.lock_float_spread) && Number(sc.lock_float_spread) < -0.25) tags.push(`<span class="hm-tag green">LOCK</span>`);
+
+          const rateDisp = isFiniteVal(c.mir_rate) ? `${fmtNum(c.mir_rate, 2)}%` : "n/a";
+          const hpiDisp = isFiniteVal(c.stale_hpi_yoy) ? fmtSigned(c.stale_hpi_yoy, 1, "%") : "n/a";
 
           return `
             <button type="button" class="hm-tile tier-${esc(c.tier)} ${c.cc === STATE.selectedCc ? "selected" : ""}" data-cc="${esc(c.cc)}">
@@ -1025,7 +1105,7 @@
                 <span class="hm-tier">${esc(tierShort(c.tier))}</span>
               </div>
               <div class="hm-name">${esc(c.name)}</div>
-              <div class="hm-stats">Rate ${fmtNum(c.mir_rate, 2)}% • HPI ${c.stale_hpi_yoy != null ? fmtSigned(c.stale_hpi_yoy, 1, "%") : "n/a"}</div>
+              <div class="hm-stats">Rate ${rateDisp} • HPI ${hpiDisp}</div>
               ${tags.length ? `<div class="hm-tags">${tags.join("")}</div>` : ``}
             </button>
           `;
@@ -1034,6 +1114,7 @@
         grid.querySelectorAll(".hm-tile").forEach(btn => {
           btn.addEventListener("click", () => {
             STATE.selectedCc = btn.dataset.cc;
+            updateCountryUrl(STATE.selectedCc);
             const sel = document.getElementById("countrySelect");
             if (sel) sel.value = STATE.selectedCc;
             renderCountryCard();
@@ -1079,7 +1160,7 @@
             <td><strong>${esc(r.cc)}</strong></td>
             <td><span class="pill ${tierPillClass(r.tier)}" style="padding:2px 8px;font-size:11px;">${esc(tierShort(r.tier))}</span></td>
             <td>${esc(r.p1_dir)} / ${esc(r.p2_dir)} / ${esc(r.p3_dir)}</td>
-            <td>${fmtNum(r.pan_eu_freeze_pct, 1)}%</td>
+            <td>${isFiniteVal(r.pan_eu_freeze_pct) ? fmtNum(r.pan_eu_freeze_pct, 1) + "%" : "—"}</td>
             <td>
               <button type="button" class="btn btn-sm copy-row-hash" data-hash="${esc(r.sha256)}">${esc((r.sha256 || "").slice(0, 8))}</button>
               <div style="margin-top:4px;"><a href="./archive/${esc(r.quarter)}.json" target="_blank" rel="noopener">Receipt →</a></div>
@@ -1094,7 +1175,7 @@
               <span class="pill ${tierPillClass(r.tier)}" style="padding:2px 8px;font-size:10.5px;">${esc(tierShort(r.tier))}</span>
             </div>
             <div class="arc-row"><span class="arc-k">3 Pipes</span><span class="arc-v">${esc(r.p1_dir)} / ${esc(r.p2_dir)} / ${esc(r.p3_dir)}</span></div>
-            <div class="arc-row"><span class="arc-k">Pan-EU Freeze</span><span class="arc-v">${fmtNum(r.pan_eu_freeze_pct, 1)}%</span></div>
+            <div class="arc-row"><span class="arc-k">Pan-EU Freeze</span><span class="arc-v">${isFiniteVal(r.pan_eu_freeze_pct) ? fmtNum(r.pan_eu_freeze_pct, 1) + "%" : "—"}</span></div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
               <button type="button" class="btn btn-sm copy-row-hash" data-hash="${esc(r.sha256)}">Copy SHA: ${esc((r.sha256 || "").slice(0, 10))}</button>
               <a class="btn btn-sm" href="./archive/${esc(r.quarter)}.json" target="_blank" rel="noopener">Quarter JSON →</a>
@@ -1134,8 +1215,26 @@
         const auditSum = audit.summary || {};
         const ledger = audit.ledger || [];
 
-        // Default selection: first DEEP_RED -> first Rear-View Trap -> first GREEN -> first country
+        // Monthly staleness guard (> 38 days since generated_utc)
+        let isStale = false;
+        if (meta.generated_utc) {
+          const genDt = new Date(meta.generated_utc);
+          const ageDays = (Date.now() - genDt.getTime()) / 86400000;
+          if (Number.isFinite(ageDays) && ageDays > 38) isStale = true;
+        }
+
+        // Deep-link support (?cc=DE / ?cc=BG), strictly allowlisted against loaded EU26 list
+        let requestedCc = "";
+        try {
+          requestedCc = (new URLSearchParams(window.location.search).get("cc") || "").trim().toUpperCase();
+        } catch (e) {
+          requestedCc = "";
+        }
+        const deepLinkedCountry = requestedCc ? countries.find(c => c.cc === requestedCc) : null;
+
+        // Priority fallback: URL ?cc= -> first DEEP_RED -> first Rear-View Trap -> first GREEN -> first country
         const defaultCountry =
+          deepLinkedCountry ||
           countries.find(c => c.tier === "DEEP_RED") ||
           countries.find(c => c.rear_view_trap) ||
           countries.find(c => c.tier === "GREEN_FULL" || c.tier === "GREEN") ||
@@ -1147,50 +1246,53 @@
           `<option value="${esc(c.cc)}" ${c.cc === STATE.selectedCc ? "selected" : ""}>${esc(c.name)} (${esc(c.cc)}) — ${esc(tierShort(c.tier))}</option>`
         ).join("");
 
-        // Lock vs Float curves
-        const validCurves = countries.filter(c => c.sidecars && c.sidecars.lock_float_spread != null);
+        // Lock vs Float curves (null-safe)
+        const validCurves = countries.filter(c => c.sidecars && isFiniteVal(c.sidecars.lock_float_spread));
         const lockFavored = validCurves
-          .filter(c => c.sidecars.lock_float_spread < -0.25)
-          .sort((a, b) => a.sidecars.lock_float_spread - b.sidecars.lock_float_spread);
+          .filter(c => Number(c.sidecars.lock_float_spread) < -0.25)
+          .sort((a, b) => Number(a.sidecars.lock_float_spread) - Number(b.sidecars.lock_float_spread));
         const steepFloat = validCurves
-          .filter(c => c.sidecars.lock_float_spread > 0.50)
-          .sort((a, b) => b.sidecars.lock_float_spread - a.sidecars.lock_float_spread);
+          .filter(c => Number(c.sidecars.lock_float_spread) > 0.50)
+          .sort((a, b) => Number(b.sidecars.lock_float_spread) - Number(a.sidecars.lock_float_spread));
 
-        const prevBreadth = sum.prev_freeze_breadth_pct != null
+        const freezeBreadthDisp = isFiniteVal(sum.freeze_breadth_pct) ? `${fmtNum(sum.freeze_breadth_pct, 1)}%` : "—";
+        const prevBreadth = isFiniteVal(sum.prev_freeze_breadth_pct)
           ? ` (Prev: ${fmtNum(sum.prev_freeze_breadth_pct, 1)}%)`
           : "";
         const flips = sum.regime_flips || [];
         const firstMat = audit.first_maturity_quarter || meta.first_maturity_quarter || "2028Q1";
         const gradedRows = Number(audit.graded_rows || 0);
 
+        const graderDisclaimer = `<p class="inline-disclaimer" style="margin-bottom:14px;"><strong>Forward-Grading Disclosure:</strong> Quarterly SHA-256 commitments track mechanical plumbing signals against lagged official Eurostat house-price indices for research transparency. Past plumbing cycles and graded outcomes are not predictive and do not guarantee future housing returns.</p>`;
+
         const maturityHtml = gradedRows === 0
           ? `<div class="maturity-banner">
               <strong>Locked &amp; Hashing — Live 15-Month Maturity Countdown:</strong>
               Quarterly commitments lock cryptographically from <span class="mono">${esc(meta.genesis_lock_quarter || "2026Q4")}</span> onward.
               Because official Eurostat house prices publish 85 to 100 days after quarter-end and grading enforces a strict 1-quarter entry lag plus 4-quarter forward window, the first live cohort matures after <span class="mono">${esc(firstMat)}</span> (estimated July 2028).
-            </div>`
-          : `<div class="grid-4" style="margin:12px 0 14px;">
+            </div>${graderDisclaimer}`
+          : `<div class="grid-4" style="margin:12px 0 8px;">
               <div class="card">
                 <div class="kpi-label">Live Median Real Spread</div>
-                <div class="kpi-val" style="color:var(--emerald);">${auditSum.realized_fisher_spread_pp != null ? fmtSigned(auditSum.realized_fisher_spread_pp, 2, " pp") : "—"}</div>
+                <div class="kpi-val" style="color:var(--emerald);">${isFiniteVal(auditSum.realized_fisher_spread_pp) ? fmtSigned(auditSum.realized_fisher_spread_pp, 2, " pp") : "—"}</div>
                 <div class="sub">GREEN vs. Freeze (${gradedRows} graded)</div>
               </div>
               <div class="card">
                 <div class="kpi-label">Existing Resale Spread</div>
-                <div class="kpi-val">${auditSum.realized_exst_spread_pp != null ? fmtSigned(auditSum.realized_exst_spread_pp, 2, " pp") : "—"}</div>
+                <div class="kpi-val">${isFiniteVal(auditSum.realized_exst_spread_pp) ? fmtSigned(auditSum.realized_exst_spread_pp, 2, " pp") : "—"}</div>
                 <div class="sub">Primary target segment</div>
               </div>
               <div class="card">
                 <div class="kpi-label">GREEN Hit Rate</div>
-                <div class="kpi-val" style="color:var(--emerald);">${auditSum.green_hit_rate != null ? fmtNum(auditSum.green_hit_rate, 1) + "%" : "—"}</div>
+                <div class="kpi-val" style="color:var(--emerald);">${isFiniteVal(auditSum.green_hit_rate) ? fmtNum(auditSum.green_hit_rate, 1) + "%" : "—"}</div>
                 <div class="sub">n = ${auditSum.green_graded || 0} quarters</div>
               </div>
               <div class="card">
                 <div class="kpi-label">DEEP RED Hit Rate</div>
-                <div class="kpi-val" style="color:var(--danger);">${auditSum.deep_red_hit_rate != null ? fmtNum(auditSum.deep_red_hit_rate, 1) + "%" : "—"}</div>
+                <div class="kpi-val" style="color:var(--danger);">${isFiniteVal(auditSum.deep_red_hit_rate) ? fmtNum(auditSum.deep_red_hit_rate, 1) + "%" : "—"}</div>
                 <div class="sub">n = ${auditSum.deep_red_graded || 0} quarters</div>
               </div>
-            </div>`;
+            </div>${graderDisclaimer}`;
 
         const uniqueQtrs = Array.from(new Set(ledger.map(r => r.quarter))).sort().reverse();
         const qtrOpts = uniqueQtrs.map(q => `<option value="${esc(q)}">${esc(q)}</option>`).join("");
@@ -1204,12 +1306,15 @@
         const staleWageCcs = countries.filter(c => c.sidecars && c.sidecars.wage_stale).map(c => `${c.cc} (${c.sidecars.wage_qtr || "—"})`);
         if (staleWageCcs.length) footnotes.push(`Stale official wage feed guard active on: ${staleWageCcs.join(", ")}.`);
 
+        const shaHeadLabel = meta.sha256 ? meta.sha256.slice(0, 12) : (meta.genesis_anchor || "GENESIS").slice(0, 12);
+
         document.getElementById("app").innerHTML = `
           <!-- HEADER -->
           <header class="band">
             <nav class="nav-tabs" aria-label="Trifactor Macro Modules">
               <a class="nav-tab" href="../">Markets (3FM-ALL)</a>
               <a class="nav-tab active" href="./">EU26 Housing</a>
+              <a class="nav-tab" href="../costs/">Cost Radar</a>
             </nav>
 
             <div class="brand-row">
@@ -1228,8 +1333,9 @@
               <span class="pill pill-blue">ECB: ${esc(meta.latest_ecb_month || "—")}</span>
               <span class="pill">Permits: ${esc(meta.latest_permits_qtr || "—")}</span>
               <span class="pill">HPI: ${esc(meta.latest_hpi_qtr || "—")}</span>
-              <span class="pill ${Number(sum.freeze_breadth_pct || 0) >= 25 ? "pill-orange" : "pill-emerald"}">Pan-EU Freeze: ${fmtNum(sum.freeze_breadth_pct, 1)}%${esc(prevBreadth)}</span>
+              <span class="pill ${isFiniteVal(sum.freeze_breadth_pct) && Number(sum.freeze_breadth_pct) >= 25 ? "pill-orange" : "pill-emerald"}">Pan-EU Freeze: ${freezeBreadthDisp}${esc(prevBreadth)}</span>
               <span class="pill pill-slate">${sum.covered || countries.length}/26 EU Markets</span>
+              ${isStale ? `<span class="pill pill-gold">Awaiting Next Monthly Lock</span>` : ``}
             </div>
 
             <div class="sha-explainer">
@@ -1237,7 +1343,7 @@
             </div>
 
             <div class="action-row">
-              <button type="button" class="btn" id="copyShaBtn">SHA-256: ${esc((meta.sha256 || "").slice(0, 12))}</button>
+              <button type="button" class="btn" id="copyShaBtn">SHA-256: ${esc(shaHeadLabel)}</button>
               <button type="button" class="btn" id="copyProofBtn">Copy Proof</button>
               <button type="button" class="btn btn-primary" id="verifyBtn">Verify Chain</button>
             </div>
@@ -1361,8 +1467,8 @@
                         return `<tr>
                           <td><strong>${esc(c.name)}</strong> (${esc(c.cc)})</td>
                           <td>${esc(tierShort(c.tier))}</td>
-                          <td>${fmtNum(c.mir_rate, 2)}%</td>
-                          <td>${sc.lock_float_spread != null ? fmtSigned(sc.lock_float_spread, 2, " pp") : "—"}</td>
+                          <td>${isFiniteVal(c.mir_rate) ? fmtNum(c.mir_rate, 2) + "%" : "—"}</td>
+                          <td>${isFiniteVal(sc.lock_float_spread) ? fmtSigned(sc.lock_float_spread, 2, " pp") : "—"}</td>
                           <td>${esc(cb.txt)}</td>
                           <td>${esc(c.mortgage_dna)}</td>
                         </tr>`;
@@ -1379,7 +1485,7 @@
           <section class="band">
             <div class="eyebrow">BAND 04 • CRYPTOGRAPHIC AUDIT TRAIL</div>
             <h2>Quarterly SHA-256 Commitments &amp; Forward Grader</h2>
-            <p class="sub">Official grading commits strictly once per completed calendar quarter to eliminate intra-quarter noise and grades realized inflation-adjusted house prices 15 months later.</p>
+            <p class="sub">Official grading commits strictly once per completed calendar quarter to reduce intra-quarter noise and grades realized inflation-adjusted house prices 15 months later.</p>
 
             ${maturityHtml}
 
@@ -1432,11 +1538,11 @@
                 <div class="grid-3">
                   <div class="well">
                     <h3>1. Resale vs. New Builds</h3>
-                    <p class="sub">Buyer negotiation leverage concentrates heavily in existing resale apartments, which reprice roughly twice as fast as developer new builds during credit freezes.</p>
+                    <p class="sub">Buyer negotiation leverage generally concentrates in existing resale apartments, which typically reprice roughly twice as fast as developer new builds during credit freezes.</p>
                   </div>
                   <div class="well">
-                    <h3>2. Rents Do Not Drop</h3>
-                    <p class="sub">Tighter mortgage credit freezes home sales rather than lowering residential rents. Never expect a Freeze signal to produce cheaper monthly leases.</p>
+                    <h3>2. Rents Usually Do Not Drop</h3>
+                    <p class="sub">Tighter mortgage credit tends to freeze home sales rather than lowering residential rents. Do not expect a Freeze signal to automatically translate into cheaper monthly leases.</p>
                   </div>
                   <div class="well">
                     <h3>3. Paychecks &amp; Local Tides</h3>
@@ -1446,36 +1552,61 @@
               </div>
             </details>
 
-            <div class="grid-3">
+            <div class="channels-grid">
               <a class="channel-card" href="../">
                 <div class="channel-title">Markets Cockpit (3FM-ALL)</div>
                 <div class="channel-desc">Weekly liquid macro rotation across Bitcoin, Tech, Biotech, Energy, and Gold.</div>
                 <div class="channel-url">trifactor-macro.github.io →</div>
+              </a>
+              <a class="channel-card" href="../costs/">
+                <div class="channel-title">Real-Economy Cost Radar</div>
+                <div class="channel-desc">US &amp; EU27 construction materials and food supply-chain plumbing with SHA-256 ledger.</div>
+                <div class="channel-url">trifactor-macro.github.io/costs →</div>
               </a>
               <a class="channel-card" href="https://trifactormacro.substack.com" target="_blank" rel="noopener">
                 <div class="channel-title">Substack Archive</div>
                 <div class="channel-desc">Monthly EU26 housing dispatches and fortnightly 16-year country dossiers.</div>
                 <div class="channel-url">trifactormacro.substack.com →</div>
               </a>
+              <a class="channel-card" href="https://t.me/trifactormacro" target="_blank" rel="noopener">
+                <div class="channel-title">Telegram Broadcasts</div>
+                <div class="channel-desc">Unified read-only regime alerts across Markets, EU26 Housing, and Cost Radar.</div>
+                <div class="channel-url">t.me/trifactormacro →</div>
+              </a>
               <a class="channel-card" href="https://x.com/TrifactorMacro" target="_blank" rel="noopener">
                 <div class="channel-title">X (@TrifactorMacro)</div>
                 <div class="channel-desc">Monthly plumbing threads, mortgage-curve maps, and country breakdowns.</div>
                 <div class="channel-url">x.com/TrifactorMacro →</div>
               </a>
+              <a class="channel-card" href="https://discord.gg/RJkXCqnRQ" target="_blank" rel="noopener">
+                <div class="channel-title">Discord Signal Feed</div>
+                <div class="channel-desc">Automated regime notifications and community discussion.</div>
+                <div class="channel-url">discord.gg/RJkXCqnRQ →</div>
+              </a>
+              <a class="channel-card" href="https://www.tradingview.com/u/TrifactorMacro/" target="_blank" rel="noopener">
+                <div class="channel-title">TradingView Ideas</div>
+                <div class="channel-desc">Timestamped public chart ideas for BTC, QQQ, and Biotech divergences.</div>
+                <div class="channel-url">tradingview.com/u/TrifactorMacro →</div>
+              </a>
+              <a class="channel-card" href="https://www.tradingview.com/script/SCJp8Tn0-Trifactor-Fed-Net-Dollar-Liquidity-FRED/" target="_blank" rel="noopener">
+                <div class="channel-title">Open-Source Indicator</div>
+                <div class="channel-desc">Trifactor - Fed Net Dollar Liquidity [FRED] public Pine Script.</div>
+                <div class="channel-url">View on TradingView →</div>
+              </a>
             </div>
           </section>
 
           <footer>
-            <strong>Educational Research &amp; Scope Disclosure:</strong> Trifactor Macro publishes systematic European housing macro-plumbing telemetry strictly for educational and informational research. Nothing on this site constitutes financial, mortgage, legal, tax, or real-estate advice. All outputs are bank-agnostic, portal-agnostic, and generated mechanically from keyless public central-bank and statistical agency data.
+            <strong>Educational Research, Non-Guarantee &amp; Independence Disclosure:</strong> Trifactor Macro publishes systematic European housing macro-plumbing telemetry strictly for educational and informational research. Past plumbing cycles, historical spreads, and regime classifications are not predictive and do not guarantee future housing price, rent, or mortgage-rate outcomes. Nothing on this site constitutes financial, mortgage, legal, tax, or real-estate advice. All outputs are bank-agnostic, portal-agnostic, and generated mechanically from keyless public central-bank and statistical agency data; the author receives no compensation from any bank, lender, broker, or property portal.
           </footer>
         `;
 
         // Wire Header Buttons
         document.getElementById("copyShaBtn").addEventListener("click", () => {
-          copyText(meta.sha256 || "", "Head SHA-256 copied");
+          copyText(meta.sha256 || meta.genesis_anchor || "", meta.sha256 ? "Head SHA-256 copied" : "Genesis anchor copied");
         });
         document.getElementById("copyProofBtn").addEventListener("click", () => {
-          const line = `Trifactor Macro EU26 Housing (${meta.latest_ecb_month || "—"}) | Freeze Breadth: ${fmtNum(sum.freeze_breadth_pct, 1)}% (${sum.green || 0} GREEN / ${sum.orange_soft_freeze || 0} ORANGE / ${sum.deep_red_freeze || 0} DEEP RED) | SHA-256: ${meta.sha256 || "GENESIS"} | https://trifactor-macro.github.io/housing/`;
+          const line = `Trifactor Macro EU26 Housing (${meta.latest_ecb_month || "—"}) | Freeze Breadth: ${freezeBreadthDisp} (${sum.green || 0} GREEN / ${sum.orange_soft_freeze || 0} ORANGE / ${sum.deep_red_freeze || 0} DEEP RED) | SHA-256: ${meta.sha256 || meta.genesis_anchor || "GENESIS"} | https://trifactor-macro.github.io/housing/`;
           copyText(line, "EU26 proof citation copied");
         });
         document.getElementById("verifyBtn").addEventListener("click", () => {
@@ -1493,6 +1624,7 @@
         // Wire Country Selector & Loan Calculator
         document.getElementById("countrySelect").addEventListener("change", e => {
           STATE.selectedCc = e.target.value;
+          updateCountryUrl(STATE.selectedCc);
           renderCountryCard();
           renderHeatmap();
         });
