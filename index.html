@@ -7,6 +7,7 @@
   <meta name="description" content="Live weekly macro liquidity regime cockpit, dual-track systematic allocations, and cryptographically verified SHA-256 audit ledger for 3FM-ALL v1.1-B." />
   <link rel="canonical" href="https://trifactor-macro.github.io/" />
   <meta name="theme-color" content="#0B0F15" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230F1F1C' stroke='%2310B981' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='%2310B981' font-family='monospace' font-weight='800' font-size='20'%3E3FM%3C/text%3E%3C/svg%3E" />
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
@@ -77,6 +78,18 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
     .wrap {
       width: 100%;
       max-width: 1120px;
@@ -87,7 +100,7 @@
       gap: 18px;
     }
 
-    /* Unified 2-Tab Top Navigation */
+    /* Unified 3-Tab Top Navigation */
     .nav-tabs {
       display: inline-flex;
       gap: 6px;
@@ -104,13 +117,14 @@
       font-weight: 600;
       padding: 7px 13px;
       border-radius: 9px;
+      border: 1px solid transparent;
       color: var(--muted);
       transition: background 0.15s ease, color 0.15s ease;
     }
     .nav-tab:hover { color: var(--text); text-decoration: none; background: var(--elev); }
     .nav-tab.active {
       background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-color: rgba(16, 185, 129, 0.45);
       color: #34D399;
     }
 
@@ -240,6 +254,28 @@
     }
     .sha-explainer strong { color: var(--text); }
 
+    .inline-disclaimer {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 10px 0 0;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      line-height: 1.45;
+    }
+    .inline-disclaimer strong { color: var(--text); }
+
+    .backtest-disclaimer {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #FDE68A;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+    .backtest-disclaimer strong { color: #FEF3C7; }
+
     .action-row {
       display: flex;
       flex-wrap: wrap;
@@ -330,12 +366,23 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
     }
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 960px) {
+      .channels-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 900px) {
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 720px) {
       .grid-2, .grid-4, .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .channels-grid { grid-template-columns: 1fr; }
     }
 
     /* Delta Banner */
@@ -828,6 +875,7 @@
   <!-- Floating Glossary Modal -->
   <div class="modal-backdrop" id="glossaryModal" role="dialog" aria-modal="true" aria-labelledby="glossaryTitle">
     <div class="modal-box">
+      <h3 id="glossaryTitle" class="sr-only">Metric Definition</h3>
       <div class="modal-top">
         <div class="modal-tabs" id="glossaryTabs">
           <button type="button" class="tab-btn" data-term="maxdd">MaxDD</button>
@@ -948,42 +996,54 @@
         return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
       }
 
+      function isFiniteVal(v) {
+        if (v === null || v === undefined || v === "") return false;
+        return Number.isFinite(Number(v));
+      }
+
       function fmtNum(v, dec) {
-        const n = Number(v);
-        if (!Number.isFinite(n)) return "—";
-        return n.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+        if (!isFiniteVal(v)) return "—";
+        return Number(v).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
       }
 
       function fmtSigned(v, dec, suffix) {
+        if (!isFiniteVal(v)) return "—";
         const n = Number(v);
-        if (!Number.isFinite(n)) return "—";
         const sign = n > 0 ? "+" : "";
         return sign + fmtNum(n, dec) + (suffix || "");
       }
 
       function fmtPrice(v) {
+        if (!isFiniteVal(v)) return "—";
         const n = Number(v);
-        if (!Number.isFinite(n)) return "—";
         const dec = n >= 1000 ? 0 : 2;
         return "$" + fmtNum(n, dec);
+      }
+
+      // Exact stripped percentage formatter (up to 4 decimals) so 1/2, 1/4, 1/8, 1/16 weights sum to 100%
+      function fmtPct(v) {
+        if (!isFiniteVal(v)) return "—";
+        const n = Number(v);
+        if (Math.abs(n - Math.round(n)) < 1e-6) return String(Math.round(n));
+        return n.toFixed(4).replace(/0+$/, "").replace(/\.$/, "");
       }
 
       function formatWeightsLine(weights) {
         if (!weights) return "—";
         const parts = Object.entries(weights)
-          .filter(([, w]) => Number(w) > 0.01)
+          .filter(([, w]) => isFiniteVal(w) && Number(w) > 0.0001)
           .sort((a, b) => Number(b[1]) - Number(a[1]))
-          .map(([k, w]) => `${fmtNum(w, Number(w) % 1 === 0 ? 0 : 1)}% ${k}`);
+          .map(([k, w]) => `${fmtPct(w)}% ${k}`);
         return parts.length ? parts.join(" | ") : "0%";
       }
 
       function buildSegmentedBar(weights) {
-        const entries = Object.entries(weights || {}).filter(([, w]) => Number(w) > 0.01);
+        const entries = Object.entries(weights || {}).filter(([, w]) => isFiniteVal(w) && Number(w) > 0.0001);
         const segs = entries.map(([k, w]) =>
-          `<div class="seg" style="width:${Number(w)}%;background:${ASSET_COLORS[k] || "#64748B"}" title="${esc(k)}: ${fmtNum(w, 1)}%"></div>`
+          `<div class="seg" style="width:${Number(w)}%;background:${ASSET_COLORS[k] || "#64748B"}" title="${esc(k)}: ${fmtPct(w)}%"></div>`
         ).join("");
         const leg = entries.map(([k, w]) =>
-          `<span><span class="dot" style="background:${ASSET_COLORS[k] || "#64748B"}"></span>${esc(k)} ${fmtNum(w, Number(w) % 1 === 0 ? 0 : 1)}%</span>`
+          `<span><span class="dot" style="background:${ASSET_COLORS[k] || "#64748B"}"></span>${esc(k)} ${fmtPct(w)}%</span>`
         ).join("");
         return `<div class="seg-bar">${segs}</div><div class="seg-legend">${leg}</div>`;
       }
@@ -991,21 +1051,25 @@
       function calcMaxDD(series) {
         let peak = -Infinity;
         let maxDd = 0;
+        let hasPoint = false;
         for (const v of series) {
+          if (!isFiniteVal(v)) continue;
           const n = Number(v);
-          if (!Number.isFinite(n)) continue;
+          hasPoint = true;
           if (n > peak) peak = n;
           if (peak > 0) {
             const dd = ((n - peak) / peak) * 100;
             if (dd < maxDd) maxDd = dd;
           }
         }
-        return maxDd;
+        return hasPoint ? maxDd : null;
       }
 
       function openGlossary(term) {
         const key = GLOSSARY[term] ? term : "maxdd";
         const modal = document.getElementById("glossaryModal");
+        const titleEl = document.getElementById("glossaryTitle");
+        if (titleEl) titleEl.textContent = GLOSSARY[key].title;
         document.getElementById("glossaryBody").innerHTML = GLOSSARY[key].body;
         document.querySelectorAll("#glossaryTabs .tab-btn").forEach(btn => {
           btn.classList.toggle("active", btn.dataset.term === key);
@@ -1023,6 +1087,7 @@
             <nav class="nav-tabs" aria-label="Trifactor Macro Modules" style="margin-bottom:18px;">
               <a class="nav-tab active" href="./">Markets (3FM-ALL)</a>
               <a class="nav-tab" href="./housing/">EU26 Housing</a>
+              <a class="nav-tab" href="./costs/">Cost Radar</a>
             </nav>
             <div class="eyebrow">TRIFACTOR MACRO • 3FM-ALL v1.1-B</div>
             <h2>Awaiting First Monday Telemetry Lock</h2>
@@ -1030,7 +1095,9 @@
             <p class="mono" style="font-size:12px;color:#64748B;">Status: ${esc(reason || "telemetry.json not yet published")}</p>
             <div style="margin-top:16px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
               <a class="btn btn-primary" href="./housing/">EU26 Housing Radar</a>
+              <a class="btn" href="./costs/">Cost Radar</a>
               <a class="btn" href="https://trifactormacro.substack.com" target="_blank" rel="noopener">Substack Archive</a>
+              <a class="btn" href="https://t.me/trifactormacro" target="_blank" rel="noopener">Telegram</a>
               <a class="btn" href="https://x.com/TrifactorMacro" target="_blank" rel="noopener">X (@TrifactorMacro)</a>
               <a class="btn" href="https://github.com/trifactor-macro/trifactor-macro.github.io/commits/main" target="_blank" rel="noopener">GitHub Audit Log</a>
             </div>
@@ -1073,14 +1140,14 @@
           }
         }
 
-        const sumW = w => Object.values(w || {}).reduce((a, b) => a + Number(b || 0), 0);
+        const sumW = w => Object.values(w || {}).reduce((a, b) => a + (isFiniteVal(b) ? Number(b) : 0), 0);
         const t1Sum = sumW(d.track_1_growth && d.track_1_growth.weights);
         const t2Sum = sumW(d.track_2_tradfi && d.track_2_tradfi.weights);
         const bSum = sumW(d.balanced_50_50 && d.balanced_50_50.starting_blend);
         const weightsOk = Math.abs(t1Sum - 100) < 0.1 && Math.abs(t2Sum - 100) < 0.1 && Math.abs(bSum - 100) < 0.1;
         if (!weightsOk) {
           ok = false;
-          mismatchMsg = `Weight conservation check failed (T1 ${t1Sum.toFixed(1)}%, T2 ${t2Sum.toFixed(1)}%, 50/50 ${bSum.toFixed(1)}%)`;
+          mismatchMsg = `Weight conservation check failed (T1 ${fmtPct(t1Sum)}%, T2 ${fmtPct(t2Sum)}%, 50/50 ${fmtPct(bSum)}%)`;
         }
 
         STATE.lastVerifyOk = ok;
@@ -1095,7 +1162,7 @@
             <div><strong>Algorithm:</strong> ${esc(meta.hash_algorithm || "SHA-256-ROW-CHAIN-V1")} | <strong>Genesis:</strong> ${esc(genesis)}</div>
             <div><strong>Computed Head SHA-256:</strong> ${esc(lastRow.sha256 || meta.sha256 || "—")}</div>
             <div><strong>Snapshot SHA-256:</strong> ${esc(meta.snapshot_sha256 || "—")}</div>
-            <div><strong>Weight Conservation:</strong> Track 1 ${t1Sum.toFixed(1)}% | Track 2 ${t2Sum.toFixed(1)}% | 50/50 Blend ${bSum.toFixed(1)}%</div>
+            <div><strong>Weight Conservation:</strong> Track 1 ${fmtPct(t1Sum)}% | Track 2 ${fmtPct(t2Sum)}% | 50/50 Blend ${fmtPct(bSum)}%</div>
             <div style="margin-top:4px;"><a href="${esc(commitsUrl)}" target="_blank" rel="noopener">Inspect GitHub Commit History →</a></div>
           </div>
         `;
@@ -1117,7 +1184,7 @@
       }
 
       function renderEquityChart(ledger) {
-        const W = 760, H = 250, padL = 48, padR = 16, padT = 18, padB = 34;
+        const W = 760, H = 250, padL = 48, padR = 16, padT = 22, padB = 34;
         const innerW = W - padL - padR;
         const innerH = H - padT - padB;
         const n = ledger.length;
@@ -1130,10 +1197,9 @@
           { k: "nav_spy", label: "SPY", color: "#64748B", dash: "5 4" }
         ];
 
-        let allVals = [100];
+        const allVals = [100];
         ledger.forEach(r => keys.forEach(s => {
-          const v = Number(r[s.k]);
-          if (Number.isFinite(v)) allVals.push(v);
+          if (isFiniteVal(r[s.k])) allVals.push(Number(r[s.k]));
         }));
         let minV = Math.min(...allVals);
         let maxV = Math.max(...allVals);
@@ -1142,7 +1208,8 @@
         minV -= padV;
         maxV += padV;
 
-        const xFor = i => n === 1 ? (padL + innerW / 2) : (padL + (i / (n - 1)) * innerW);
+        const xCenter = padL + innerW / 2;
+        const xFor = i => n === 1 ? xCenter : (padL + (i / (n - 1)) * innerW);
         const yFor = v => padT + innerH - ((v - minV) / (maxV - minV)) * innerH;
 
         let yTicks = "";
@@ -1169,25 +1236,56 @@
         const xTicks = tickIndices.map(i => {
           const x = xFor(i);
           const lbl = ledger[i].monday_date || ledger[i].iso_key || "";
-          const anchor = i === 0 && n > 1 ? "start" : (i === n - 1 && n > 1 ? "end" : "middle");
+          const anchor = n === 1 ? "middle" : (i === 0 ? "start" : (i === n - 1 ? "end" : "middle"));
           return `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="${anchor}" fill="#64748B" font-family="monospace" font-size="11">${esc(lbl)}</text>`;
         }).join("");
 
-        const paths = keys.map(s => {
-          if (n === 1) {
-            const x = xFor(0), y = yFor(Number(ledger[0][s.k] || 100));
-            return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${s.color}" />`;
-          }
-          const pts = ledger.map((r, i) => `${xFor(i).toFixed(1)},${yFor(Number(r[s.k] || 100)).toFixed(1)}`).join(" ");
-          return `<polyline fill="none" stroke="${s.color}" stroke-width="${s.k === "nav_balanced" ? 2.6 : 1.9}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} points="${pts}" />`;
-        }).join("");
+        let paths = "";
+        if (n === 1) {
+          // Separate launch dots horizontally so all 4 series stay visible at Base 100
+          const spacing = Math.min(86, innerW / 5);
+          paths = keys.map((s, sIdx) => {
+            const raw = ledger[0][s.k];
+            if (!isFiniteVal(raw)) return "";
+            const val = Number(raw);
+            const x = xCenter + (sIdx - (keys.length - 1) / 2) * spacing;
+            const y = yFor(val);
+            return `
+              <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="${s.color}" stroke="#0B0F15" stroke-width="1.5" />
+              <text x="${x.toFixed(1)}" y="${(y - 11).toFixed(1)}" text-anchor="middle" fill="${s.color}" font-family="monospace" font-size="11" font-weight="700">${esc(s.label)}</text>
+              <text x="${x.toFixed(1)}" y="${(y + 18).toFixed(1)}" text-anchor="middle" fill="#9BA7B4" font-family="monospace" font-size="10">${val.toFixed(2)}</text>
+            `;
+          }).join("");
+        } else {
+          paths = keys.map(s => {
+            let d = "";
+            let penDown = false;
+            for (let i = 0; i < n; i++) {
+              const raw = ledger[i][s.k];
+              if (!isFiniteVal(raw)) {
+                penDown = false;
+                continue;
+              }
+              const x = xFor(i).toFixed(1);
+              const y = yFor(Number(raw)).toFixed(1);
+              d += (penDown ? ` L ${x},${y}` : `M ${x},${y}`);
+              penDown = true;
+            }
+            if (!d) return "";
+            return `<path fill="none" stroke="${s.color}" stroke-width="${s.k === "nav_balanced" ? 2.6 : 1.9}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} d="${d}" />`;
+          }).join("");
+        }
+
+        const cursorEl = n > 1
+          ? `<line id="chartCursor" x1="${xFor(n - 1).toFixed(1)}" y1="${padT}" x2="${xFor(n - 1).toFixed(1)}" y2="${H - padB}" stroke="#475569" stroke-width="1" stroke-dasharray="3 3" />`
+          : "";
 
         return `
-          <svg class="chart-svg" id="equitySvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Live Forward Equity Curve">
+          <svg class="chart-svg" id="equitySvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Live Forward Hypothetical Paper-NAV Curve">
             ${yTicks}
             ${baseLine}
             ${paths}
-            <line id="chartCursor" x1="${xFor(n - 1).toFixed(1)}" y1="${padT}" x2="${xFor(n - 1).toFixed(1)}" y2="${H - padB}" stroke="#475569" stroke-width="1" stroke-dasharray="3 3" />
+            ${cursorEl}
             ${xTicks}
             <rect id="chartHit" x="${padL}" y="${padT}" width="${innerW}" height="${innerH}" fill="transparent" style="cursor:crosshair" />
           </svg>
@@ -1256,7 +1354,7 @@
         else weights = (d.track_2_tradfi && d.track_2_tradfi.weights) || {};
 
         const entries = Object.entries(weights)
-          .filter(([, w]) => Number(w) > 0.01)
+          .filter(([, w]) => isFiniteVal(w) && Number(w) > 0.0001)
           .sort((a, b) => Number(b[1]) - Number(a[1]));
 
         out.innerHTML = entries.map(([asset, pct]) => {
@@ -1266,7 +1364,7 @@
             <div class="calc-card" style="border-top:2px solid ${col}">
               <div class="c-asset">${esc(asset)}</div>
               <div class="c-amt">${sym}${fmtNum(nom, 2)}</div>
-              <div class="c-pct" style="color:${col}">${fmtNum(pct, Number(pct) % 1 === 0 ? 0 : 1)}% Target</div>
+              <div class="c-pct" style="color:${col}">${fmtPct(pct)}% Target</div>
             </div>
           `;
         }).join("");
@@ -1390,18 +1488,18 @@
           : `${meta.execution_week}: Track 1 ${t1.action || "INIT"} | Track 2 ${t2.action || "INIT"}`;
 
         const t2w = t2.weights || {};
-        const t2SanctuaryPct = Number(t2w.XAU || 0) + Number(t2w.XLE || 0) + Number(t2w.Cash || 0);
-        const sanctuaryBannerHtml = t2SanctuaryPct > 0.01
-          ? `<strong>Active Sanctuary Mix (Deployed — ${fmtNum(t2SanctuaryPct, 0)}% of Track 2):</strong> ${esc(ds.resolved_sanctuary_mix || "—")}.`
+        const t2SanctuaryPct = ["XAU", "XLE", "Cash"].reduce((acc, k) => acc + (isFiniteVal(t2w[k]) ? Number(t2w[k]) : 0), 0);
+        const sanctuaryBannerHtml = t2SanctuaryPct > 0.0001
+          ? `<strong>Active Sanctuary Mix (Deployed — ${fmtPct(t2SanctuaryPct)}% of Track 2):</strong> ${esc(ds.resolved_sanctuary_mix || "—")}.`
           : `<strong>Resolved Sanctuary Recipe (Standby — 0% Allocated This Week):</strong> ${esc(ds.resolved_sanctuary_mix || "—")}. Because both tracks are currently deployed in offensive risk assets, this defensive mix sits on standby until a risk-off trigger fires.`;
 
         const launchRow = ledger[0] || {};
         const lastRow = ledger[ledger.length - 1] || {};
         const kpis = [
-          { title: "ALL-TERRAIN 50/50", color: "#10B981", val: Number(lastRow.nav_balanced || 100), dd: calcMaxDD(ledger.map(r => r.nav_balanced)) },
-          { title: "TRACK 1 — BTC", color: "#3B82F6", val: Number(lastRow.nav_track_1 || 100), dd: calcMaxDD(ledger.map(r => r.nav_track_1)) },
-          { title: "TRACK 2 — TRADFI", color: "#A78BFA", val: Number(lastRow.nav_track_2 || 100), dd: calcMaxDD(ledger.map(r => r.nav_track_2)) },
-          { title: meta.benchmark_label || "S&P 500 (SPY)", color: "#9BA7B4", val: Number(lastRow.nav_spy || 100), dd: calcMaxDD(ledger.map(r => r.nav_spy)) }
+          { title: "ALL-TERRAIN 50/50", color: "#10B981", val: isFiniteVal(lastRow.nav_balanced) ? Number(lastRow.nav_balanced) : null, dd: calcMaxDD(ledger.map(r => r.nav_balanced)) },
+          { title: "TRACK 1 — BTC", color: "#3B82F6", val: isFiniteVal(lastRow.nav_track_1) ? Number(lastRow.nav_track_1) : null, dd: calcMaxDD(ledger.map(r => r.nav_track_1)) },
+          { title: "TRACK 2 — TRADFI", color: "#A78BFA", val: isFiniteVal(lastRow.nav_track_2) ? Number(lastRow.nav_track_2) : null, dd: calcMaxDD(ledger.map(r => r.nav_track_2)) },
+          { title: meta.benchmark_label || "S&P 500 (SPY)", color: "#9BA7B4", val: isFiniteVal(lastRow.nav_spy) ? Number(lastRow.nav_spy) : null, dd: calcMaxDD(ledger.map(r => r.nav_spy)) }
         ];
 
         const weekOptions = [...ledger].reverse().map(r =>
@@ -1411,6 +1509,11 @@
         const dxyDir = (mp.dxy_direction || "").toUpperCase();
         const y10Dir = (mp.us10y_direction || "").toUpperCase();
         const macroHeadwind = dxyDir === "RISING" && y10Dir === "RISING";
+        const macroTailwind = dxyDir === "FALLING" && y10Dir === "FALLING";
+        const macroBadgeCls = macroHeadwind ? "pill-gold" : (macroTailwind ? "pill-emerald" : "pill-blue");
+        const macroBadgeTxt = macroHeadwind ? "HEADWIND" : (macroTailwind ? "TAILWIND" : "MIXED / NEUTRAL");
+
+        const shaHeadLabel = meta.sha256 ? meta.sha256.slice(0, 12) : (meta.genesis_anchor || "GENESIS").slice(0, 12);
 
         const app = document.getElementById("app");
         app.innerHTML = `
@@ -1419,6 +1522,7 @@
             <nav class="nav-tabs" aria-label="Trifactor Macro Modules">
               <a class="nav-tab active" href="./">Markets (3FM-ALL)</a>
               <a class="nav-tab" href="./housing/">EU26 Housing</a>
+              <a class="nav-tab" href="./costs/">Cost Radar</a>
             </nav>
 
             <div class="brand-row">
@@ -1449,7 +1553,7 @@
             </div>
 
             <div class="action-row">
-              <button type="button" class="btn" id="copyShaBtn">SHA-256: ${esc((meta.sha256 || "").slice(0, 12))}</button>
+              <button type="button" class="btn" id="copyShaBtn">SHA-256: ${esc(shaHeadLabel)}</button>
               <button type="button" class="btn" id="copyProofBtn">Copy Proof</button>
               <button type="button" class="btn btn-primary" id="verifyBtn">Verify Chain</button>
             </div>
@@ -1557,6 +1661,7 @@
                   </div>
                 </div>
                 <div class="calc-grid" id="calcOutput"></div>
+                <p class="inline-disclaimer"><strong>Arithmetic Helper Only:</strong> Pure percentage-to-amount calculator running locally in your browser. Not personalized trade-sizing, tax, or financial advice.</p>
               </div>
             </details>
           </section>
@@ -1573,18 +1678,18 @@
                   <span class="kpi-label">Net Liquidity</span>
                   <span class="pill ${mp.tap_open ? "pill-emerald" : "pill-gold"}">${mp.tap_open ? "TAP OPEN" : "TAP CLOSED"}</span>
                 </div>
-                <div class="kpi-val">$${fmtNum(mp.net_liquidity_t, 3)}T</div>
-                <div class="sub mono" style="font-size:12px;">vs $${fmtNum(mp.net_liquidity_baseline_t, 3)}T (${fmtSigned(mp.net_liquidity_spread_b, 1, "B")})</div>
+                <div class="kpi-val">${isFiniteVal(mp.net_liquidity_t) ? "$" + fmtNum(mp.net_liquidity_t, 3) + "T" : "—"}</div>
+                <div class="sub mono" style="font-size:12px;">vs ${isFiniteVal(mp.net_liquidity_baseline_t) ? "$" + fmtNum(mp.net_liquidity_baseline_t, 3) + "T" : "—"} (${fmtSigned(mp.net_liquidity_spread_b, 1, "B")})</div>
                 <p class="sub" style="margin-top:8px;">${esc(mp.macro_regime_note || "")}</p>
               </div>
 
               <div class="card">
                 <div class="kpi-top">
                   <span class="kpi-label">Dollar &amp; 10Y Yield</span>
-                  <span class="pill ${macroHeadwind ? "pill-gold" : "pill-blue"}">${macroHeadwind ? "HEADWIND" : "NEUTRAL"}</span>
+                  <span class="pill ${macroBadgeCls}">${macroBadgeTxt}</span>
                 </div>
-                <div class="kpi-val">${fmtNum(mp.dxy, 2)} | ${fmtNum(mp.us10y, 2)}%</div>
-                <div class="sub mono" style="font-size:12px;">Base: ${fmtNum(mp.dxy_baseline, 2)} | ${fmtNum(mp.us10y_baseline, 2)}%</div>
+                <div class="kpi-val">${fmtNum(mp.dxy, 2)} | ${isFiniteVal(mp.us10y) ? fmtNum(mp.us10y, 2) + "%" : "—"}</div>
+                <div class="sub mono" style="font-size:12px;">Base: ${fmtNum(mp.dxy_baseline, 2)} | ${isFiniteVal(mp.us10y_baseline) ? fmtNum(mp.us10y_baseline, 2) + "%" : "—"}</div>
                 <p class="sub" style="margin-top:8px;">DXY ${esc(mp.dxy_direction || "—")} • US10Y ${esc(mp.us10y_direction || "—")}</p>
               </div>
 
@@ -1614,8 +1719,10 @@
               <h3>Next-Week Trigger Distance Radar</h3>
               <div class="radar-list">
                 ${radar.map(item => {
-                  const dist = Number(item.distance_pct || 0);
-                  const absDist = Math.min(100, Math.abs(dist) * 8);
+                  const hasDist = isFiniteVal(item.distance_pct);
+                  const dist = hasDist ? Number(item.distance_pct) : 0;
+                  // Closer triggers fill more of the proximity bar (0% away = 100%, >=23.5% away = 6% floor)
+                  const proxWidth = hasDist ? Math.max(6, Math.min(100, 100 - Math.abs(dist) * 4)) : 0;
                   const col = dist >= 0 ? "#10B981" : "#F59E0B";
                   return `
                     <div class="radar-row">
@@ -1626,9 +1733,9 @@
                       <div>
                         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
                           <span class="mono" style="font-weight:700;">${fmtPrice(item.trigger_price)}</span>
-                          <span class="pill ${dist >= 0 ? "pill-emerald" : "pill-gold"}" style="padding:2px 8px;font-size:11px;">${fmtSigned(dist, 2, "%")}</span>
+                          <span class="pill ${dist >= 0 ? "pill-emerald" : "pill-gold"}" style="padding:2px 8px;font-size:11px;">${hasDist ? fmtSigned(dist, 2, "%") : "—"}</span>
                         </div>
-                        <div class="prox-bar"><div class="prox-fill" style="width:${absDist.toFixed(0)}%;background:${col}"></div></div>
+                        <div class="prox-bar"><div class="prox-fill" style="width:${proxWidth.toFixed(0)}%;background:${col}"></div></div>
                       </div>
                       <div class="sub" style="font-size:12.5px;">${esc(item.impact)}</div>
                     </div>
@@ -1650,8 +1757,8 @@
                   <div class="kpi-label" style="color:${k.color};margin-bottom:4px;">${esc(k.title)}</div>
                   <div class="kpi-val">${fmtNum(k.val, 2)}</div>
                   <div class="sub mono" style="font-size:12px;line-height:1.6;">
-                    <span>${fmtSigned(k.val - 100, 2, "%")} Total Return</span> |
-                    <span class="metric-pair"><button type="button" class="glossary-btn" data-term="maxdd">MaxDD <span class="info-icon">i</span></button>: ${fmtNum(k.dd, 2)}%</span>
+                    <span>${k.val !== null ? fmtSigned(k.val - 100, 2, "%") : "—"} Total Return</span> |
+                    <span class="metric-pair"><button type="button" class="glossary-btn" data-term="maxdd">MaxDD <span class="info-icon">i</span></button>: ${k.dd !== null ? fmtNum(k.dd, 2) + "%" : "—"}</span>
                   </div>
                   <div class="sub mono" style="font-size:11px;margin-top:4px;">Weeks Tracked: ${ledger.length}</div>
                 </div>
@@ -1661,6 +1768,7 @@
             <div class="chart-wrap">
               <div class="chart-readout" id="chartReadout"></div>
               ${renderEquityChart(ledger)}
+              <p class="inline-disclaimer"><strong>Hypothetical Paper-NAV Disclosure:</strong> Simulated forward tracking from weekly closed bars (base 100, excludes taxes and live brokerage variance). Not actual brokerage results, not predictive, and no guarantee of future performance.</p>
             </div>
 
             <!-- Collapsible Simulated Historical Reference -->
@@ -1704,6 +1812,9 @@
                     </div>
                     <div class="sub" style="font-size:12px;">Navigated both the 2008 GFC and 2022 bear market via Active-100 rotation and Dual Shields.</div>
                   </div>
+                </div>
+                <div class="backtest-disclaimer">
+                  <strong>Simulated Backtest &amp; Personal-Use Disclosure:</strong> Hypothetical historical results have inherent limitations (including hindsight bias, simplified execution, and exclusion of taxes or live brokerage variance) and do not represent actual trading. Past simulated or live results are not predictive and do not guarantee future performance. The author runs personal capital aligned with the 3FM-ALL v1.1-B model and receives no compensation from any issuer, exchange, or broker.
                 </div>
                 <div style="margin-top:12px;font-size:12.5px;">
                   <a href="https://trifactormacro.substack.com" target="_blank" rel="noopener">Read the Full Methodology Dossier on Substack →</a>
@@ -1794,16 +1905,26 @@
               </div>
             </details>
 
-            <div class="grid-3">
+            <div class="channels-grid">
               <a class="channel-card" href="./housing/">
                 <div class="channel-title">EU26 Housing Radar</div>
                 <div class="channel-desc">26 EU housing regimes, Lock vs. Float mortgage curves, and SHA-256 ledger.</div>
                 <div class="channel-url">trifactor-macro.github.io/housing →</div>
               </a>
+              <a class="channel-card" href="./costs/">
+                <div class="channel-title">Real-Economy Cost Radar</div>
+                <div class="channel-desc">US &amp; EU27 construction materials and food supply-chain plumbing with SHA-256 ledger.</div>
+                <div class="channel-url">trifactor-macro.github.io/costs →</div>
+              </a>
               <a class="channel-card" href="https://trifactormacro.substack.com" target="_blank" rel="noopener">
                 <div class="channel-title">Substack Archive</div>
                 <div class="channel-desc">Weekly macro dispatches, methodology dossiers, and monthly ledgers.</div>
                 <div class="channel-url">trifactormacro.substack.com →</div>
+              </a>
+              <a class="channel-card" href="https://t.me/trifactormacro" target="_blank" rel="noopener">
+                <div class="channel-title">Telegram Broadcasts</div>
+                <div class="channel-desc">Unified read-only regime alerts across Markets, EU26 Housing, and Cost Radar.</div>
+                <div class="channel-url">t.me/trifactormacro →</div>
               </a>
               <a class="channel-card" href="https://x.com/TrifactorMacro" target="_blank" rel="noopener">
                 <div class="channel-title">X (@TrifactorMacro)</div>
@@ -1829,16 +1950,16 @@
           </section>
 
           <footer>
-            <strong>Educational Research, Risk &amp; Position Disclosure:</strong> Trifactor Macro publishes systematic macroeconomic research, simulated historical backtests, and hypothetical Paper-NAV telemetry strictly for educational and informational purposes. Simulated and hypothetical results have inherent limitations and do not represent actual trading or guarantee future performance. Crypto-assets and equities are high-risk investments and carry the risk of substantial or total capital loss. Nothing published constitutes personalized investment, financial, tax, or legal advice. The author holds personal positions aligned with the 3FM-ALL v1.1-B model and receives no compensation from any issuer, exchange, or broker.
+            <strong>Educational Research, Risk &amp; Position Disclosure:</strong> Trifactor Macro publishes systematic macroeconomic research, simulated historical backtests, and hypothetical Paper-NAV telemetry strictly for educational and informational purposes. Simulated and hypothetical results have inherent limitations and do not represent actual trading, are not predictive, and do not guarantee future performance. Crypto-assets and equities are high-risk investments and carry the risk of substantial or total capital loss. Nothing published constitutes personalized investment, financial, tax, or legal advice. The author holds personal positions aligned with the 3FM-ALL v1.1-B model and receives no compensation from any issuer, exchange, or broker.
           </footer>
         `;
 
         // Wire Header Buttons
         document.getElementById("copyShaBtn").addEventListener("click", () => {
-          copyText(meta.sha256 || "", "Head SHA-256 copied");
+          copyText(meta.sha256 || meta.genesis_anchor || "", "Head SHA-256 copied");
         });
         document.getElementById("copyProofBtn").addEventListener("click", () => {
-          const line = `Trifactor Macro ${meta.execution_week} (${meta.monday_execution_date}) | T1: ${formatWeightsLine(t1.weights)} | T2: ${formatWeightsLine(t2.weights)} | SHA-256: ${meta.sha256} | https://trifactor-macro.github.io/`;
+          const line = `Trifactor Macro ${meta.execution_week} (${meta.monday_execution_date}) | T1: ${formatWeightsLine(t1.weights)} | T2: ${formatWeightsLine(t2.weights)} | SHA-256: ${meta.sha256 || meta.genesis_anchor || "GENESIS"} | https://trifactor-macro.github.io/`;
           copyText(line, "Weekly proof citation copied");
         });
         document.getElementById("verifyBtn").addEventListener("click", () => {
