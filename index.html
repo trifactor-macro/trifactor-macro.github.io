@@ -1099,7 +1099,6 @@
               <a class="btn" href="https://trifactormacro.substack.com" target="_blank" rel="noopener">Substack Archive</a>
               <a class="btn" href="https://t.me/trifactormacro" target="_blank" rel="noopener">Telegram</a>
               <a class="btn" href="https://x.com/TrifactorMacro" target="_blank" rel="noopener">X (@TrifactorMacro)</a>
-              <a class="btn" href="https://github.com/trifactor-macro/trifactor-macro.github.io/commits/main" target="_blank" rel="noopener">GitHub Audit Log</a>
             </div>
           </section>
         `;
@@ -1152,7 +1151,6 @@
 
         STATE.lastVerifyOk = ok;
         STATE.verifyOpen = true;
-        const commitsUrl = meta.commits_url || "https://github.com/trifactor-macro/trifactor-macro.github.io/commits/main";
         STATE.lastVerifyHtml = `
           <div class="verify-head">
             <span class="verify-status">${ok ? `VERIFIED — All ${ledger.length} of ${ledger.length} Weekly Hashes Match Back to Genesis` : `VERIFICATION FAILED — ${esc(mismatchMsg)}`}</span>
@@ -1163,7 +1161,6 @@
             <div><strong>Computed Head SHA-256:</strong> ${esc(lastRow.sha256 || meta.sha256 || "—")}</div>
             <div><strong>Snapshot SHA-256:</strong> ${esc(meta.snapshot_sha256 || "—")}</div>
             <div><strong>Weight Conservation:</strong> Track 1 ${fmtPct(t1Sum)}% | Track 2 ${fmtPct(t2Sum)}% | 50/50 Blend ${fmtPct(bSum)}%</div>
-            <div style="margin-top:4px;"><a href="${esc(commitsUrl)}" target="_blank" rel="noopener">Inspect GitHub Commit History →</a></div>
           </div>
         `;
 
@@ -1549,7 +1546,7 @@
             </div>
 
             <div class="sha-explainer">
-              <strong>Tamper-Evident Audit Chain:</strong> Every Monday's regime and Paper-NAV row is sealed with a SHA-256 fingerprint linked to the prior week, proving past results were never edited after the fact.
+              <strong>Tamper-Evident Track Record:</strong> Every Monday, the weekly allocation and Paper-NAV result are sealed with a digital fingerprint (SHA-256) linked to the prior week so past calls can never be edited after the fact.
             </div>
 
             <div class="action-row">
