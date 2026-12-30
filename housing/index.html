@@ -821,6 +821,8 @@
           borrower = `Flat mortgage curve (${fmtSigned(sp, 2, " pp")}): long-term rate certainty carries minimal upfront cost compared to floating.`;
         } else if (cl === "STEEP_FLOAT_DISC" && sp !== null) {
           borrower = `Steep float-discount curve (${fmtSigned(sp, 2, " pp")}): floating offers lower upfront monthly payments, but borrowers should stress-test household budgets against future rate resets.`;
+        } else if (cl === "NEUTRAL" && sp !== null) {
+          borrower = `Mildly upward mortgage curve (${fmtSigned(sp, 2, " pp")}): floating carries a modest upfront discount, while locking long-term fixed buys rate certainty for a small monthly premium.`;
         } else if (cl === "THIN_BUCKET_GUARD") {
           borrower = "Long-fixation spread is suppressed by the thin-bucket outlier guard due to niche long-fix loan volume. Compare local bank offers directly across standard fixation terms.";
         } else {
@@ -1212,10 +1214,11 @@
         const auditSum = audit.summary || {};
         const ledger = audit.ledger || [];
 
-        // Monthly staleness guard (> 38 days since generated_utc)
+        // Monthly staleness guard (> 38 days since updated_utc / generated_utc)
         let isStale = false;
-        if (meta.generated_utc) {
-          const genDt = new Date(meta.generated_utc);
+        const metaTs = meta.updated_utc || meta.generated_utc;
+        if (metaTs) {
+          const genDt = new Date(metaTs);
           const ageDays = (Date.now() - genDt.getTime()) / 86400000;
           if (Number.isFinite(ageDays) && ageDays > 38) isStale = true;
         }
