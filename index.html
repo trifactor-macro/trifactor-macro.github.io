@@ -219,6 +219,7 @@
     .pill-blue { border-color: rgba(59,130,246,0.5); background: rgba(59,130,246,0.12); color: #60A5FA; }
     .pill-violet { border-color: rgba(167,139,250,0.5); background: rgba(167,139,250,0.12); color: #C4B5FD; }
     .pill-slate { border-color: rgba(100,116,139,0.5); background: rgba(100,116,139,0.14); color: #CBD5E1; }
+    .pill-danger { border-color: rgba(239,68,68,0.55); background: rgba(239,68,68,0.14); color: #F87171; }
 
     /* Stacked Locked Dates (Never Wraps Mid-Date) */
     .locked-dates {
@@ -582,6 +583,13 @@
       font-weight: 700;
       margin-bottom: 4px;
     }
+    .kpi-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
     .sanctuary-banner {
       margin-top: 14px;
       background: var(--well);
@@ -607,7 +615,7 @@
       border-radius: 12px;
       padding: 12px 14px;
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) minmax(0, 1.5fr);
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.85fr) minmax(0, 1.55fr);
       gap: 12px;
       align-items: center;
     }
@@ -903,6 +911,19 @@
         XLE: "#FB923C",
         Cash: "#64748B"
       };
+
+      const PROXIMITY_TIERS = {
+        "Knife-Edge": { pillCls: "pill-danger", barColor: "#EF4444", barWidth: 94 },
+        "Watch Zone": { pillCls: "pill-gold", barColor: "#F59E0B", barWidth: 66 },
+        "Moderate": { pillCls: "pill-blue", barColor: "#3B82F6", barWidth: 38 },
+        "Far from Flip": { pillCls: "pill-emerald", barColor: "#10B981", barWidth: 14 }
+      };
+
+      function getProximityMeta(band) {
+        const key = String(band || "").trim();
+        if (PROXIMITY_TIERS[key]) return { label: key, ...PROXIMITY_TIERS[key] };
+        return { label: key || "—", pillCls: "pill-slate", barColor: "#64748B", barWidth: 10 };
+      }
 
       const GLOSSARY = {
         maxdd: {
@@ -1526,6 +1547,13 @@
         const macroBadgeCls = macroHeadwind ? "pill-gold" : (macroTailwind ? "pill-emerald" : "pill-blue");
         const macroBadgeTxt = macroHeadwind ? "HEADWIND" : (macroTailwind ? "TAILWIND" : "MIXED / NEUTRAL");
 
+        const nlProx = getProximityMeta(mp.net_liquidity_proximity);
+        const goldProx = getProximityMeta(mp.gold_proximity);
+        const btcGoldProxLabel = t1.btc_gold_proximity ? ` • ${esc(t1.btc_gold_proximity)}` : "";
+        const wowText = isFiniteVal(mp.net_liquidity_wow_b)
+          ? `WoW ${fmtSigned(mp.net_liquidity_wow_b, 1, "B")}${isFiniteVal(mp.net_liquidity_wow_pct) ? " (" + fmtSigned(mp.net_liquidity_wow_pct, 2, "%") + ")" : ""}`
+          : "WoW —";
+
         const shaHeadLabel = meta.sha256 ? meta.sha256.slice(0, 12) : (meta.genesis_anchor || "GENESIS").slice(0, 12);
 
         const app = document.getElementById("app");
@@ -1602,7 +1630,7 @@
                   </div>
                   <div class="mini-cell">
                     <div class="mini-k">BTC / Gold Ratio</div>
-                    <div class="mini-v">${fmtNum(t1.btc_gold_ratio, 2)} vs ${fmtNum(t1.btc_gold_baseline, 2)} (${t1.undervalued ? "Value" : "Extended"})</div>
+                    <div class="mini-v">${fmtNum(t1.btc_gold_ratio, 2)} (${t1.undervalued ? "Value" : "Extended"}${btcGoldProxLabel})</div>
                   </div>
                 </div>
                 <div class="rationale">${esc(t1.causal_note || "")}</div>
@@ -1684,7 +1712,7 @@
           <section class="band">
             <div class="eyebrow">BAND 02 • MACRO PLUMBING &amp; DEFENSIVE SHIELDS</div>
             <h2>Liquidity Engine, Dual Shields &amp; Next-Week Radar</h2>
-            <p class="sub" style="margin-bottom:14px;">Shared macro gating conditions and exact price thresholds for the upcoming close.</p>
+            <p class="sub" style="margin-bottom:14px;">Shared macro gating conditions and proximity bands for the upcoming close.</p>
 
             <div class="grid-4">
               <div class="card">
@@ -1693,7 +1721,10 @@
                   <span class="pill ${mp.tap_open ? "pill-emerald" : "pill-gold"}">${mp.tap_open ? "TAP OPEN" : "TAP CLOSED"}</span>
                 </div>
                 <div class="kpi-val">${isFiniteVal(mp.net_liquidity_t) ? "$" + fmtNum(mp.net_liquidity_t, 3) + "T" : "—"}</div>
-                <div class="sub mono" style="font-size:12px;">vs ${isFiniteVal(mp.net_liquidity_baseline_t) ? "$" + fmtNum(mp.net_liquidity_baseline_t, 3) + "T" : "—"} (${fmtSigned(mp.net_liquidity_spread_b, 1, "B")})</div>
+                <div class="kpi-meta-row">
+                  <span class="sub mono" style="font-size:11.5px;">${esc(wowText)}</span>
+                  <span class="pill ${nlProx.pillCls}" style="padding:2px 8px;font-size:11px;">${esc(nlProx.label)}</span>
+                </div>
                 <p class="sub" style="margin-top:8px;">${esc(mp.macro_regime_note || "")}</p>
               </div>
 
@@ -1703,8 +1734,11 @@
                   <span class="pill ${macroBadgeCls}">${macroBadgeTxt}</span>
                 </div>
                 <div class="kpi-val">${fmtNum(mp.dxy, 2)} | ${isFiniteVal(mp.us10y) ? fmtNum(mp.us10y, 2) + "%" : "—"}</div>
-                <div class="sub mono" style="font-size:12px;">Base: ${fmtNum(mp.dxy_baseline, 2)} | ${isFiniteVal(mp.us10y_baseline) ? fmtNum(mp.us10y_baseline, 2) + "%" : "—"}</div>
-                <p class="sub" style="margin-top:8px;">DXY ${esc(mp.dxy_direction || "—")} • US10Y ${esc(mp.us10y_direction || "—")}</p>
+                <div class="kpi-meta-row">
+                  <span class="pill ${dxyDir === "FALLING" ? "pill-emerald" : (dxyDir === "RISING" ? "pill-gold" : "pill-slate")}" style="padding:2px 8px;font-size:11px;">DXY ${esc(dxyDir || "—")}</span>
+                  <span class="pill ${y10Dir === "FALLING" ? "pill-emerald" : (y10Dir === "RISING" ? "pill-gold" : "pill-slate")}" style="padding:2px 8px;font-size:11px;">US10Y ${esc(y10Dir || "—")}</span>
+                </div>
+                <p class="sub" style="margin-top:8px;">${macroHeadwind ? "Rising Dollar and yields act as a macro drag when liquidity contracts." : (macroTailwind ? "Falling Dollar and easing yields provide a macro tailwind if liquidity contracts." : "Mixed currency and yield direction leaves relative valuation to guide defense.")}</p>
               </div>
 
               <div class="card">
@@ -1722,7 +1756,10 @@
                   <span class="pill ${ds.sanctuary_cash_active ? "pill-gold" : "pill-emerald"}">${ds.sanctuary_cash_active ? "ON" : "OFF"}</span>
                 </div>
                 <div class="kpi-val">${fmtPrice(mp.gold_close)}</div>
-                <div class="sub mono" style="font-size:12px;">vs ${fmtPrice(mp.gold_baseline)} • Wk ${esc(ds.sanctuary_cash_streak || 1)}</div>
+                <div class="kpi-meta-row">
+                  <span class="sub mono" style="font-size:11.5px;">Wk ${esc(ds.sanctuary_cash_streak || 1)}</span>
+                  <span class="pill ${goldProx.pillCls}" style="padding:2px 8px;font-size:11px;">${esc(goldProx.label)}</span>
+                </div>
                 <p class="sub" style="margin-top:6px;">${esc(ds.sanctuary_cash_note || "")}</p>
               </div>
             </div>
@@ -1730,14 +1767,10 @@
             <div class="sanctuary-banner">${sanctuaryBannerHtml}</div>
 
             <div style="margin-top:18px;">
-              <h3>Next-Week Trigger Distance Radar</h3>
+              <h3>Next-Week Trigger Proximity Radar</h3>
               <div class="radar-list">
                 ${radar.map(item => {
-                  const hasDist = isFiniteVal(item.distance_pct);
-                  const dist = hasDist ? Number(item.distance_pct) : 0;
-                  // Closer triggers fill more of the proximity bar (0% away = 100%, >=23.5% away = 6% floor)
-                  const proxWidth = hasDist ? Math.max(6, Math.min(100, 100 - Math.abs(dist) * 4)) : 0;
-                  const col = dist >= 0 ? "#10B981" : "#F59E0B";
+                  const prox = getProximityMeta(item.proximity_band);
                   return `
                     <div class="radar-row">
                       <div>
@@ -1746,10 +1779,10 @@
                       </div>
                       <div>
                         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                          <span class="mono" style="font-weight:700;">${fmtPrice(item.trigger_price)}</span>
-                          <span class="pill ${dist >= 0 ? "pill-emerald" : "pill-gold"}" style="padding:2px 8px;font-size:11px;">${hasDist ? fmtSigned(dist, 2, "%") : "—"}</span>
+                          <span class="sub mono" style="font-size:11px;">Proximity</span>
+                          <span class="pill ${prox.pillCls}" style="padding:2px 9px;font-size:11px;">${esc(prox.label)}</span>
                         </div>
-                        <div class="prox-bar"><div class="prox-fill" style="width:${proxWidth.toFixed(0)}%;background:${col}"></div></div>
+                        <div class="prox-bar"><div class="prox-fill" style="width:${prox.barWidth}%;background:${prox.barColor}"></div></div>
                       </div>
                       <div class="sub" style="font-size:12.5px;">${esc(item.impact)}</div>
                     </div>
