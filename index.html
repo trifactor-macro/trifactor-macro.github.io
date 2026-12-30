@@ -230,10 +230,11 @@
     .locked-date-pill {
       display: inline-flex;
       align-items: center;
+      flex-wrap: wrap;
       width: fit-content;
-      white-space: nowrap;
+      max-width: 100%;
       padding: 5px 11px;
-      border-radius: 999px;
+      border-radius: 14px;
       font-family: var(--mono);
       font-size: 12px;
       border: 1px solid var(--border);
@@ -1484,11 +1485,26 @@
           ? `${meta.execution_week} vs ${prevRow.week}: Track 1 ${t1.action || "HOLD"} | Track 2 ${t2.action || "HOLD"}`
           : `${meta.execution_week}: Track 1 ${t1.action || "INIT"} | Track 2 ${t2.action || "INIT"}`;
 
+        const t1w = t1.weights || {};
+        const t1DefPct = ["XAU", "Cash"].reduce((acc, k) => acc + (isFiniteVal(t1w[k]) ? Number(t1w[k]) : 0), 0);
         const t2w = t2.weights || {};
         const t2SanctuaryPct = ["XAU", "XLE", "Cash"].reduce((acc, k) => acc + (isFiniteVal(t2w[k]) ? Number(t2w[k]) : 0), 0);
-        const sanctuaryBannerHtml = t2SanctuaryPct > 0.0001
-          ? `<strong>Active Sanctuary Mix (Deployed — ${fmtPct(t2SanctuaryPct)}% of Track 2):</strong> ${esc(ds.resolved_sanctuary_mix || "—")}.`
-          : `<strong>Resolved Sanctuary Recipe (Standby — 0% Allocated This Week):</strong> ${esc(ds.resolved_sanctuary_mix || "—")}. Because both tracks are currently deployed in offensive risk assets, this defensive mix sits on standby until a risk-off trigger fires.`;
+        let sanctuaryBannerHtml = "";
+        if (t2SanctuaryPct > 0.0001) {
+          sanctuaryBannerHtml = `<strong>Active Sanctuary Mix (Deployed — ${fmtPct(t2SanctuaryPct)}% of Track 2):</strong> ${esc(ds.resolved_sanctuary_mix || "—")}.${t1DefPct > 0.0001 ? ` Track 1 also holds ${fmtPct(t1DefPct)}% in defensive Gold/Cash.` : ""}`;
+        } else if (t1DefPct > 0.0001) {
+          sanctuaryBannerHtml = `<strong>Resolved Track 2 Sanctuary Recipe (Standby — 0% in Track 2):</strong> ${esc(ds.resolved_sanctuary_mix || "—")}. Track 2 is fully deployed in equities this week, while Track 1 holds ${fmtPct(t1DefPct)}% in defensive Gold/Cash (Track 1 excludes XLE).`;
+        } else {
+          sanctuaryBannerHtml = `<strong>Resolved Sanctuary Recipe (Standby — 0% Allocated This Week):</strong> ${esc(ds.resolved_sanctuary_mix || "—")}. Because both tracks are currently deployed in offensive risk assets, this defensive mix sits on standby until a risk-off trigger fires.`;
+        }
+
+        const holidayCloseNote = (
+          meta.nyse_friday_holiday &&
+          meta.effective_tradfi_close_date &&
+          meta.effective_tradfi_close_date !== meta.locked_friday_close
+        )
+          ? ` <span style="color:#FBBF24;margin-left:6px;">(Thu ${esc(meta.effective_tradfi_close_date)} close — ${esc(meta.nyse_friday_holiday)})</span>`
+          : "";
 
         const launchRow = ledger[0] || {};
         const lastRow = ledger[ledger.length - 1] || {};
@@ -1541,7 +1557,7 @@
             </div>
 
             <div class="locked-dates">
-              <span class="locked-date-pill">Locked Fri:<strong>${esc(meta.locked_friday_close || "—")}</strong></span>
+              <span class="locked-date-pill">Locked Fri:<strong>${esc(meta.locked_friday_close || "—")}</strong>${holidayCloseNote}</span>
               <span class="locked-date-pill">Locked Sun:<strong>${esc(meta.locked_sunday_close || "—")}</strong></span>
             </div>
 
@@ -1573,6 +1589,7 @@
                   <span class="pill ${t1.action === "REBALANCE" ? "pill-gold" : "pill-emerald"}">${esc(t1.action || "HOLD")}</span>
                   <span class="pill pill-slate">Wk ${esc(t1.streak_weeks || 1)}</span>
                   <span class="pill pill-blue">${esc(t1.volatility_mode || "Standard")}</span>
+                  ${t1.pending_confirmation ? `<span class="pill pill-gold">Pending Confirmation</span>` : ``}
                 </div>
                 <h3>Track 1 — Growth (Bitcoin — BTC)</h3>
                 <div class="sub">${esc(t1.signal_name || "—")}</div>
